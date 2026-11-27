@@ -1,0 +1,5 @@
+# Lo que no forma parte de la clase publicada
+salida/
+_flow/
+README.md
+IMAGENES.md

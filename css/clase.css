@@ -1,0 +1,60 @@
+/* =====================================================================
+   ESTILOS PROPIOS DE ESTA CLASE
+   Aquí va solo lo que no existe en motor.css: un diagrama hecho a medida,
+   un ajuste de tamaño para una lámina puntual, una pieza nueva.
+   Usa las variables de marca.css (var(--ce), rgba(var(--fu-rgb),.2)…)
+   para que la pieza siga la identidad. Si una pieza sirve para otras
+   clases, pásala a motor.css de la skill.
+   ===================================================================== */
+
+/* ---------- Espacio por completar ----------
+   Lámina con su título y lo que debe llevar, para rellenar con más tiempo.
+   Borde punteado y neutro: se ve que falta, sin usar el ámbar (que en la marca significa tiempo). */
+.por-completar{
+  display:flex;flex-direction:column;justify-content:center;gap:16px;
+  padding:28px 34px;border-radius:22px;
+  border:1.5px dashed rgba(var(--ce-claro-rgb),.55);
+  background:repeating-linear-gradient(135deg,rgba(var(--ce-claro-rgb),.035) 0 14px,transparent 14px 28px),
+             rgba(var(--noche-2-rgb),.45);
+}
+.pc-chip{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:9px;
+  padding:7px 16px;border-radius:999px;border:1px dashed rgba(var(--ce-claro-rgb),.8);
+  color:var(--ce-claro);font:700 13px/1 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;
+}
+.pc-chip .i{width:17px;height:17px}
+.por-completar .pc-que{font-size:21px;line-height:1.45;color:var(--tx);max-width:980px}
+.por-completar .lista li{font-size:17.5px}
+
+/* ---------- Lámina de la entrega: «Lo que entregas» textual del aula ---------- */
+.entrega-txt{font-size:19px;line-height:1.5;color:var(--tx)}
+.donde-aula{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:auto;font-size:14.5px;color:var(--tx-2)}
+.donde-aula .tag{margin:0}
+.criterio{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:14px 0;
+  border-bottom:1px solid var(--linea)}
+.criterio:last-of-type{border-bottom:0}
+.criterio .peso{font-family:var(--titulo);font-size:30px;color:var(--ce);line-height:1;white-space:nowrap}
+.criterio p{font-size:17px;line-height:1.4;color:var(--tx)}
+
+/* ---------- Contenido centrado en el alto que sobra (láminas con poco contenido) ---------- */
+.centro{display:flex;flex-direction:column;justify-content:center;gap:26px}
+
+/* ---------- Tabla con pocas filas: letra y aire más grandes ---------- */
+.tabla.amplia th{padding:14px 22px}
+.tabla.amplia td{padding:17px 22px;font-size:18px}
+.tabla.amplia .tp-n{font-size:19px;white-space:nowrap}
+
+/* ---------- Etapas con texto corriente (no un texto exacto en letra de máquina) ---------- */
+.etapa > p.txt{font-size:18px;line-height:1.45;color:var(--tx-2)}
+
+/* ---------- Las cuatro entregas: tarjeta con número y tema ---------- */
+.obj .tema-de{margin-top:auto;font:600 13px/1.2 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--ce)}
+.grid-4 .obj{padding:28px 24px 24px}
+.grid-4 .obj .txt{font-size:21px}
+.p2 .criterio .peso{color:var(--fr-claro)} .p3 .criterio .peso{color:var(--p3)} .p4 .criterio .peso{color:var(--ce-claro)}
+
+/* ---------- «Encuentra los errores»: la respuesta que hay que revisar ---------- */
+.respuesta-ia .cc-cod{font-family:var(--cuerpo);font-size:17px;line-height:1.6;color:var(--tx)}
+
+/* ---------- Portada: aviso de grabación ---------- */
+.portada .aviso{margin-top:18px}

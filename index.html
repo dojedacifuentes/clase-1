@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IA generativa y prompt básico · Taller 1 · Módulo 1</title>
+<meta name="description" content="Taller 1 del curso Inteligencia artificial (IA) generativa para entornos laborales (Módulo 1, Empoderatech): fundamentos, prompts efectivos, parámetros de generación y validación de resultados, con las cuatro prácticas evaluadas del aula.">
+<meta name="theme-color" content="#00060F">
+<meta property="og:title" content="IA generativa y prompt básico · Taller 1">
+<meta property="og:description" content="Taller 1 · Módulo 1 · Empoderatech">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="css/motor.css">
+<link rel="stylesheet" href="css/clase.css">
+<script src="js/motor.js" defer></script>
+</head>
+<body>
+<!-- Taller 1 del curso «IA generativa para entornos laborales» (módulo 1, aprendizajes esperados 1 a 4), 4 horas.
+     Los temas 1 y 2 son las láminas de la clase de prueba (17-11-2026); los temas 3 y 4 siguen su estructura con el
+     contenido del aula. Las láminas con class="por-completar" son espacios con título para rellenar después. -->
+<script type="application/json" id="config-clase">
+{
+  "id": "taller-1-modulo-1",
+  "titulo": "IA generativa y prompt básico · Taller 1",
+  "pie": {"logo": "img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 1"},
+  "plan": [
+    {"bloque": "Apertura", "min": 15},
+    {"bloque": "Tema 1 · Fundamentos de IA generativa", "min": 20, "corto": "Tema 1"},
+    {"bloque": "Tema 2 · Prompts efectivos", "min": 20, "color": "p2", "corto": "Tema 2"},
+    {"bloque": "Salas 1 · Entregas 1 y 2", "min": 40, "color": "p3", "tipo": "actividad", "corto": "Salas 1"},
+    {"bloque": "Plenaria 1", "min": 10, "color": "p3", "corto": "Plenaria"},
+    {"bloque": "Receso", "min": 20, "tipo": "receso", "corto": "Receso"},
+    {"bloque": "Tema 3 · Parámetros de generación", "min": 20, "color": "p4", "corto": "Tema 3"},
+    {"bloque": "Tema 4 · Validación de resultados", "min": 20, "color": "p2", "corto": "Tema 4"},
+    {"bloque": "Salas 2 · Entregas 3 y 4", "min": 45, "color": "p3", "tipo": "actividad", "corto": "Salas 2"},
+    {"bloque": "Plenaria 2", "min": 15, "color": "p3", "corto": "Plenaria"},
+    {"bloque": "Cierre", "min": 15}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Presentación: IA generativa y prompt básico, taller 1">
+<div class="escenario" id="escenario">
+
+<!-- ═════════════════════════════ APERTURA ═════════════════════════════ -->
+
+<!-- 1 · Portada -->
+<section class="slide portada" data-titulo="Portada" data-parte="Apertura">
+  <img class="fondo-img" src="img/portada.jpg" alt="">
+  <div class="velo-izq"></div>
+  <div class="portada-txt">
+    <p class="kicker anim">Taller 1 · Módulo 1</p>
+    <h1 class="titulo-xl anim" style="--d:1">IA generativa y prompt básico</h1>
+    <p class="lead anim" style="--d:2">Cómo pedirle bien a la IA, ajustar lo que entrega y revisarlo antes de usarlo</p>
+    <div class="portada-meta anim" style="--d:3">
+      <div><p class="meta-et">Curso</p><p class="meta-tx">Inteligencia artificial (IA) generativa para entornos laborales</p></div>
+      <div><p class="meta-et">Relator</p><p class="meta-tx">Diego Ojeda Cifuentes</p></div>
+    </div>
+    <p class="aviso anim" style="--d:4"><svg class="i"><use href="#i-video"/></svg><span>Esta sesión se graba</span></p>
+  </div>
+  <img class="logo-portada" src="img/etech-logo-blanco.svg" alt="Empoderatech">
+  <aside class="notas"><p>Bienvenida y presentación. Avisa que la sesión se graba y para qué se usa la grabación.</p><p>Hoy son 4 horas: los cuatro temas del módulo 1 y las cuatro entregas del aula. Pide que tengan el chat a mano.</p></aside>
+</section>
+
+<!-- 2 · Gancho -->
+<section class="slide" data-pie="no" data-titulo="¿Qué le pedí a la IA?" data-parte="Apertura">
+  <div class="split">
+    <figure class="media alta hud anim" style="--foco:62% 50%"><img src="img/taco.jpg" alt="Imagen generada por IA: un taco en una plaza de Ciudad de México al atardecer"></figure>
+    <div class="col">
+      <p class="kicker anim">Para partir · Adivina</p>
+      <h1 class="anim" style="--d:1">¿Qué le pedí a la IA?</h1>
+      <p class="lead anim" style="--d:2">Esta foto la creó una IA con un pedido mío de <b>11 palabras</b>.</p>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>Escribe en el chat qué crees que le pedí.</span></div>
+      <p class="pista anim" style="--d:4">Pista: es algo que te pasa al volver de la pega. 🚗</p>
+      <button class="btn anim" style="--d:5" type="button" data-popup="gancho"><svg class="i"><use href="#i-eye"/></svg><span>Ver qué le pedí</span></button>
+      <p class="credito">Imagen generada con Google Flow para esta clase.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>Deja un minuto para las respuestas en el chat y luego abre «Ver qué le pedí».</p><p>El pedido real fue «Un taco en la Alameda a las 6 de la tarde»: la IA hizo lo más probable con lo que le di. Hoy aprendemos a darle contexto y a revisar lo que entrega.</p></aside>
+</section>
+
+<!-- 3 · ¿Dónde estamos? -->
+<section class="slide" data-titulo="¿Dónde estamos?" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Curso · Inteligencia artificial (IA) generativa para entornos laborales</p><h1>¿Dónde estamos?</h1></header>
+  <div class="donde crece">
+    <ol class="modulos anim" style="--d:1">
+      <li class="activo"><span class="mod-n">1</span><p>Introducción a la IA generativa y prompt básico</p><span class="aqui">Estás aquí</span></li>
+      <li><span class="mod-n">2</span><p>Comunicación y redacción profesional</p></li>
+      <li><span class="mod-n">3</span><p>Investigación y análisis de información</p></li>
+      <li><span class="mod-n">4</span><p>Contenido visual, sonoro y audiovisual</p></li>
+      <li><span class="mod-n">5</span><p>Automatización de tareas repetitivas</p></li>
+      <li><span class="mod-n">6</span><p>Taller de IA generativa para entornos laborales</p></li>
+    </ol>
+    <article class="card modulo anim" style="--d:2">
+      <p class="mini-et">Módulo 1</p>
+      <h2>Introducción a la IA generativa y prompt básico</h2>
+      <p class="pregunta">¿Cómo se le pide bien a la IA y cómo se revisa lo que entrega?</p>
+      <ul class="temas">
+        <li class="hoy"><span class="tema-n">1</span><p>Fundamentos de IA generativa</p><span class="chip-hoy">Hoy</span></li>
+        <li class="hoy"><span class="tema-n">2</span><p>Prompts efectivos</p><span class="chip-hoy">Hoy</span></li>
+        <li class="hoy"><span class="tema-n">3</span><p>Parámetros de generación</p><span class="chip-hoy">Hoy</span></li>
+        <li class="hoy"><span class="tema-n">4</span><p>Validación de resultados</p><span class="chip-hoy">Hoy</span></li>
+      </ul>
+    </article>
+  </div>
+  <aside class="notas"><p>Ubica el módulo 1 dentro del curso: hoy vemos sus cuatro temas.</p><p>Competencia del módulo: interactuar con modelos de IA generativa mediante prompts efectivos y validación de resultados, para apoyar tareas de oficina de forma verificada.</p></aside>
+</section>
+
+<!-- 4 · Objetivos -->
+<section class="slide" data-titulo="Objetivos de la clase" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Lo que vamos a lograr hoy</p><h1>Objetivos de la clase</h1></header>
+  <div class="grid-3 crece">
+    <article class="card obj anim" style="--d:1"><span class="ico"><svg class="i"><use href="#i-brain"/></svg></span><p class="num no-pptx" aria-hidden="true">01</p><p class="txt">Entender cómo funciona la IA generativa, qué tipos hay y cuáles son sus límites.</p></article>
+    <article class="card obj anim" style="--d:2"><span class="ico fra"><svg class="i"><use href="#i-pen-line"/></svg></span><p class="num no-pptx" aria-hidden="true">02</p><p class="txt">Pedirle bien, con rol, contexto, tarea y formato, y ajustar su respuesta.</p></article>
+    <article class="card obj anim" style="--d:3"><span class="ico fu"><svg class="i"><use href="#i-clipboard-check"/></svg></span><p class="num no-pptx" aria-hidden="true">03</p><p class="txt">Validar antes de usar y salir con tus cuatro entregas del aula avanzadas.</p></article>
+  </div>
+  <aside class="notas"><p>Destaca el tercero: todo lo de hoy apunta a las cuatro entregas del aula.</p></aside>
+</section>
+
+<!-- 5 · Aprendizajes esperados 1 y 2 -->
+<section class="slide" data-titulo="Aprendizajes esperados 1 y 2" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Con qué se relaciona la clase · 1 y 2</p><h1>Los aprendizajes esperados de hoy</h1></header>
+  <div class="grid-2 crece">
+    <article class="card ae anim" style="--d:1">
+      <div class="ae-top"><span class="ico"><svg class="i"><use href="#i-brain"/></svg></span><p class="mini-et">Aprendizaje esperado 1</p></div>
+      <h2>Fundamentos de IA generativa</h2>
+      <p class="txt">Explicar el funcionamiento general, los tipos y los límites de la IA generativa, ejemplificando sus usos en tareas laborales cotidianas.</p>
+      <p class="ae-va"><svg class="i"><use href="#i-arrow-right"/></svg><span>Tema 1 y entrega 1</span></p>
+    </article>
+    <article class="card ae c-fra anim" style="--d:2">
+      <div class="ae-top"><span class="ico fra"><svg class="i"><use href="#i-pen-line"/></svg></span><p class="mini-et">Aprendizaje esperado 2</p></div>
+      <h2>Prompts efectivos</h2>
+      <p class="txt">Formular prompts efectivos con rol, contexto, tarea y formato para obtener respuestas útiles en tareas laborales simples.</p>
+      <p class="ae-va"><svg class="i"><use href="#i-arrow-right"/></svg><span>Tema 2 y entrega 2</span></p>
+    </article>
+  </div>
+  <aside class="notas"><p>Cada aprendizaje esperado tiene su tema y su entrega en el aula.</p></aside>
+</section>
+
+<!-- 6 · Aprendizajes esperados 3 y 4 -->
+<section class="slide" data-titulo="Aprendizajes esperados 3 y 4" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Con qué se relaciona la clase · 3 y 4</p><h1>Los aprendizajes esperados de hoy</h1></header>
+  <div class="grid-2 crece">
+    <article class="card ae anim" style="--d:1">
+      <div class="ae-top"><span class="ico"><svg class="i"><use href="#i-gauge"/></svg></span><p class="mini-et">Aprendizaje esperado 3</p></div>
+      <h2>Parámetros de generación</h2>
+      <p class="txt">Ajustar parámetros de generación (temperatura, longitud o iteración) para adecuar las respuestas a distintos objetivos de una tarea.</p>
+      <p class="ae-va"><svg class="i"><use href="#i-arrow-right"/></svg><span>Tema 3 y entrega 3</span></p>
+    </article>
+    <article class="card ae c-fra anim" style="--d:2">
+      <div class="ae-top"><span class="ico fra"><svg class="i"><use href="#i-shield-check"/></svg></span><p class="mini-et">Aprendizaje esperado 4</p></div>
+      <h2>Validación de resultados</h2>
+      <p class="txt">Validar resultados generados por IA, contrastándolos con fuentes confiables, para detectar alucinaciones, errores y sesgos.</p>
+      <p class="ae-va"><svg class="i"><use href="#i-arrow-right"/></svg><span>Tema 4 y entrega 4</span></p>
+    </article>
+  </div>
+  <aside class="notas"><p>Los temas 3 y 4 van después del receso, con su segunda ronda de salas.</p></aside>
+</section>
+
+<!-- 7 · Ruta de la clase -->
+<section class="slide" data-titulo="La ruta de hoy" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Índice · Los puntos que vamos a abordar</p><h1>La ruta de hoy</h1></header>
+  <div class="ruta crece" style="--n:5">
+    <div class="ruta-linea no-pptx" aria-hidden="true"></div>
+    <article class="estacion c1 anim" style="--d:1">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Apertura</p>
+      <h3>Bienvenida</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="Apertura">15 min</span></p>
+      <ol class="est-lista">
+        <li>El aula y las reglas del día</li>
+      </ol>
+    </article>
+    <article class="estacion c2 anim" style="--d:2">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Primera parte</p>
+      <h3>Temas 1 y 2</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="Tema 1 · Fundamentos de IA generativa + Tema 2 · Prompts efectivos + Salas 1 · Entregas 1 y 2 + Plenaria 1">90 min</span></p>
+      <ol class="est-lista" style="--ini:1">
+        <li>Fundamentos de IA generativa</li>
+        <li>Prompts efectivos</li>
+        <li>Salas: entregas 1 y 2</li>
+        <li>Plenaria</li>
+      </ol>
+    </article>
+    <article class="estacion pausa anim" style="--d:3">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Receso</p>
+      <h3>Pausa</h3>
+      <p class="est-min"><svg class="i"><use href="#i-coffee"/></svg><span data-min="Receso">20 min</span></p>
+    </article>
+    <article class="estacion c3 anim" style="--d:4">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Segunda parte</p>
+      <h3>Temas 3 y 4</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="Tema 3 · Parámetros de generación + Tema 4 · Validación de resultados + Salas 2 · Entregas 3 y 4 + Plenaria 2">100 min</span></p>
+      <ol class="est-lista" style="--ini:5">
+        <li>Parámetros de generación</li>
+        <li>Validación de resultados</li>
+        <li>Salas: entregas 3 y 4</li>
+        <li>Plenaria</li>
+      </ol>
+    </article>
+    <article class="estacion c4 anim" style="--d:5">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Cierre</p>
+      <h3>Lo que sigue</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="Cierre">15 min</span></p>
+      <ol class="est-lista" style="--ini:9">
+        <li>Lo que nos llevamos y ticket de salida</li>
+      </ol>
+    </article>
+  </div>
+  <div class="banda anim" style="--d:6"><span class="ico-b">🎈</span><p>Entremedio: preguntas al chat, votaciones contra el reloj y dos rondas de salas. ¡Ten el chat a mano!</p></div>
+  <aside class="notas"><p>Recorre la ruta: 15 minutos de apertura, una primera parte de 90 con los temas 1 y 2 y sus salas, receso a las 19:45, una segunda parte de 100 con los temas 3 y 4, y 15 de cierre.</p></aside>
+</section>
+
+<!-- 8 · El aula -->
+<section class="slide" data-titulo="El aula: dónde está cada entrega" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Apertura · El aula del curso</p><h1>El aula: dónde está cada entrega</h1><p class="lead">Todo se sube en el aula, en el tema que corresponde.</p></header>
+  <div class="crece centro">
+  <div class="pipeline anim" style="--d:2">
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-folder-open"/></svg></span><p class="pipe-t">Módulo 1</p><p class="pipe-d">Entra al módulo en el aula del curso</p></div>
+    <div class="flecha" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-book-open"/></svg></span><p class="pipe-t">El tema</p><p class="pipe-d">Cada tema tiene su contenido y su quiz</p></div>
+    <div class="flecha" style="--d:1" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-clipboard-list"/></svg></span><p class="pipe-t">Práctica evaluada</p><p class="pipe-d">La consigna y su rúbrica</p></div>
+    <div class="flecha" style="--d:2" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-upload"/></svg></span><p class="pipe-t">Entrega y revisión docente</p><p class="pipe-d">Ahí subes tu PDF o Word</p></div>
+    <div class="flecha" style="--d:3" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso final"><span class="pipe-ico"><svg class="i"><use href="#i-message-square-text"/></svg></span><p class="pipe-t">Nota y comentario</p><p class="pipe-d">En hasta 3 días hábiles</p></div>
+  </div>
+  <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Ya entraste al aula? Escribe en el chat si ves el módulo 1.</span></div>
+  </div>
+  <aside class="notas"><p>Muéstralo en vivo en el aula, con la vista de estudiante: entra al módulo 1, abre la práctica evaluada del tema 1 y muestra «Entrega y revisión docente», justo debajo.</p><p>Aula: formacion.empoderatech.com.</p></aside>
+</section>
+
+<!-- 9 · Las cuatro entregas -->
+<section class="slide" data-titulo="Hoy te llevas cuatro entregas" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Apertura · La dinámica de hoy</p><h1>Hoy te llevas cuatro entregas</h1></header>
+  <div class="grid-4 crece">
+    <article class="card obj anim" style="--d:1"><span class="ico"><svg class="i"><use href="#i-brain"/></svg></span><p class="num no-pptx" aria-hidden="true">1</p><p class="txt">Tres usos y dos límites en tu cargo</p><p class="tema-de">Tema 1 · Fundamentos</p></article>
+    <article class="card obj anim" style="--d:2"><span class="ico fra"><svg class="i"><use href="#i-pen-line"/></svg></span><p class="num no-pptx" aria-hidden="true">2</p><p class="txt">Una plantilla para la tarea que más repites</p><p class="tema-de">Tema 2 · Prompts</p></article>
+    <article class="card obj anim" style="--d:3"><span class="ico"><svg class="i"><use href="#i-gauge"/></svg></span><p class="num no-pptx" aria-hidden="true">3</p><p class="txt">La configuración de una tarea de tu cargo</p><p class="tema-de">Tema 3 · Parámetros</p></article>
+    <article class="card obj anim" style="--d:4"><span class="ico fra"><svg class="i"><use href="#i-shield-check"/></svg></span><p class="num no-pptx" aria-hidden="true">4</p><p class="txt">Valida antes de usarlo en tu trabajo</p><p class="tema-de">Tema 4 · Validación</p></article>
+  </div>
+  <div class="banda anim" style="--d:5"><span class="ico-b">🔁</span><p><b>Cómo trabajamos:</b> explico, haces tu entrega en una sala y la compartimos. Dos veces.</p></div>
+  <aside class="notas"><p>Son las cuatro prácticas evaluadas del módulo 1, con su nombre en el aula. Cada tema termina en su entrega.</p><p>En la sala no se terminan todas: lo que falte se termina y se sube después.</p></aside>
+</section>
+
+<!-- 10 · Reglas de las entregas -->
+<section class="slide" data-titulo="Reglas de las entregas" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Apertura · Instrucciones generales</p><h1>Reglas de las entregas</h1></header>
+  <div class="grid-3 crece">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-file-text"/></svg></span><h3>Una página</h3><p>En PDF o Word, armada en Word o en Google Docs.</p></article>
+    <article class="card tarjeta-ico clave anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-lock"/></svg></span><h3>Solo datos inventados</h3><p>Con nombres, RUT o montos reales queda en 0 puntos y se reenvía.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-list-checks"/></svg></span><h3>Rúbrica de tres criterios</h3><p>Dos de 45 % sobre lo que pide el tema y uno de 10 % sobre los datos.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-badge-check"/></svg></span><h3>Se aprueba con 60 puntos</h3><p>Y tienes un reenvío si no llegas.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:5"><span class="pipe-ico"><svg class="i"><use href="#i-upload"/></svg></span><h3>En su tema</h3><p>Cada entrega va en «Entrega y revisión docente» de su tema.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:6"><span class="pipe-ico"><svg class="i"><use href="#i-message-square-text"/></svg></span><h3>Nota y comentario</h3><p>El facilitador revisa en hasta 3 días hábiles.</p></article>
+  </div>
+  <aside class="notas"><p>La regla que más pesa: con datos reales, la entrega no se evalúa y queda en 0 puntos hasta que se reenvía sin ellos.</p></aside>
+</section>
+
+<!-- 11 · Normas de la sesión -->
+<section class="slide" data-titulo="Acuerdos de la sesión" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Apertura · Normas del aula</p><h1>Acuerdos de la sesión</h1></header>
+  <div class="grid-3 crece">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-camera"/></svg></span><h3>Cámara encendida</h3><p>Nos ayuda a conversar mejor. Micrófono en silencio mientras no hables.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-message-circle"/></svg></span><h3>El chat a mano</h3><p>Preguntas, votos y respuestas van por el chat. Si te trabas, escríbelo.</p></article>
+    <article class="card tarjeta-ico clave anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-users"/></svg></span><h3>Lo de la sala, queda en la sala</h3><p>Compartimos borradores con respeto y sin difundirlos.</p></article>
+  </div>
+  <aside class="notas"><p>Di los acuerdos en voz alta y pide un pulgar arriba en el chat para confirmar.</p></aside>
+</section>
+
+<!-- 12 · Abre Gemini -->
+<section class="slide" data-titulo="Abre Gemini" data-parte="Apertura">
+  <div class="abre">
+    <div class="col">
+      <p class="kicker anim">Antes de empezar · Con tu cuenta de Google</p>
+      <h1 class="titulo-xl anim" style="--d:1">Abre Gemini</h1>
+      <a class="url-grande anim" style="--d:2" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg><span>gemini.google.com</span></a>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Ya lo tienes abierto? Escribe 👍 en el chat. También sirven ChatGPT o Claude.</span></div>
+    </div>
+    <figure class="card qr anim" style="--d:3"><img src="img/qr-gemini.png" alt="Código QR que abre gemini.google.com"><figcaption>o escanéalo con tu celular</figcaption></figure>
+  </div>
+  <aside class="notas"><p>Lo ideal es que lleguen con la cuenta de Google creada (va en el mensaje de bienvenida). Si alguien no la tiene, que use ChatGPT o Claude por hoy y la cree en el receso.</p><p>Espera los 👍 antes de pasar al tema 1.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ TEMA 1 ═════════════════════════════ -->
+
+<!-- 13 · Portadilla del tema 1 -->
+<section class="slide seccion" data-titulo="Tema 1 · Fundamentos de IA generativa" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <img class="fondo-img tenue" src="img/ia-red-neuronal.jpg" alt="">
+  <div class="sec-cont">
+    <p class="sec-num no-pptx anim" aria-hidden="true">01</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Tema 1 de 4 · Aprendizaje esperado 1</p>
+      <h1 class="titulo-xl anim" style="--d:2">Fundamentos de IA generativa</h1>
+      <p class="lead anim" style="--d:3">Qué es, cómo funciona, qué tipos hay y cuáles son sus límites</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · Pregunta: ¿qué es la IA? -->
+<section class="slide pregunta-sola" data-titulo="¿Qué entiendes por inteligencia artificial?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <div class="ps">
+    <p class="ps-signo no-pptx" aria-hidden="true">?</p>
+    <h1 class="ps-q anim">¿Qué entiendes por inteligencia artificial?</h1>
+    <p class="ps-chat anim" style="--d:1"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+  </div>
+  <aside class="notas"><p>Antes de explicar nada: que respondan en el chat con sus palabras. Si no saben, no importa; basta una noción.</p></aside>
+</section>
+
+<!-- 15 · ¿Qué es la IA? -->
+<section class="slide" data-titulo="¿Qué es la inteligencia artificial?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <figure class="media-der"><img src="img/ia-red-neuronal.jpg" alt="Visualización de una red neuronal: nodos en capas unidos por líneas de luz"></figure>
+  <div class="col ancho-txt">
+    <p class="kicker anim">Tema 1 · Desde el principio</p>
+    <h1 class="anim" style="--d:1">¿Qué es la inteligencia artificial?</h1>
+    <p class="lead anim" style="--d:2">Suena poco romántico, pero el nombre nació como una metáfora para atraer financiamiento: lo de <b>«inteligente»</b> es más marketing que realidad tecnológica.</p>
+    <div class="destacado anim" style="--d:3"><svg class="i"><use href="#i-cpu"/></svg><p>Hoy, en sentido estricto, «IA» alude a <b>machine learning</b>: algoritmos que aprenden de los datos.</p></div>
+    <p class="humor anim" style="--d:4">😄 No es magia ni un cerebro: son matemáticas con muchísimos ejemplos.</p>
+  </div>
+  <aside class="notas"><p>La etiqueta «inteligencia artificial» nació como metáfora para atraer financiamiento, en una época sin datos ni cómputo suficientes para los algoritmos de machine learning.</p><p>Idea clave: hoy, en sentido estricto, «IA» es machine learning.</p><p>Pregunta al chat: ¿qué IA usaste esta semana sin darte cuenta?</p></aside>
+</section>
+
+<!-- 16 · Machine learning -->
+<section class="slide" data-titulo="¿Qué es el machine learning?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <div class="cab-media">
+    <header class="cab">
+      <p class="kicker anim">Tema 1 · Machine learning</p>
+      <h1 class="anim" style="--d:1">¿Qué es el machine learning?</h1>
+      <p class="lead anim" style="--d:2">La máquina aprende de <b>ejemplos</b>, no de reglas que alguien escribió a mano.</p>
+    </header>
+    <figure class="media baja hud anim" style="--d:2"><img src="img/ml-robot-correo.jpg" alt="Robot que ordena sobres de correo en dos bandejas"></figure>
+  </div>
+  <div class="pipeline anim" style="--d:3">
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-mails"/></svg></span><p class="pipe-t">Ejemplos</p><p class="pipe-d">Miles de correos marcados «spam» o «no spam»</p></div>
+    <div class="flecha" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-repeat"/></svg></span><p class="pipe-t">Entrenamiento</p><p class="pipe-d">Busca los patrones que se repiten</p></div>
+    <div class="flecha" style="--d:1" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-brain-circuit"/></svg></span><p class="pipe-t">Modelo</p><p class="pipe-d">Lo que aprendió, listo para usar</p></div>
+    <div class="flecha" style="--d:2" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso final"><span class="pipe-ico"><svg class="i"><use href="#i-mail-warning"/></svg></span><p class="pipe-t">Predicción</p><p class="pipe-d">Correo nuevo: <b>97 % spam</b></p></div>
+  </div>
+  <div class="chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Dónde te topas con machine learning? Pista: tu correo, tu banco, tu app de música.</span></div>
+  <aside class="notas"><p>Ejemplo del spam: nadie le escribió reglas; aprendió de miles de correos que las personas marcaron.</p><p>Pide ejemplos en el chat: filtros de correo, alertas de fraude del banco, recomendaciones de música.</p></aside>
+</section>
+
+<!-- 17 · Tipos de IA -->
+<section class="slide" data-titulo="Tipos de IA" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · Tipos de IA</p><h1>Tipos de IA, según lo que hacen</h1></header>
+  <div class="diagrama-lado crece">
+    <figure class="anidado anim" style="--d:1" aria-label="La IA generativa está dentro de las redes neuronales, que están dentro del machine learning, que está dentro de la inteligencia artificial">
+      <svg viewBox="0 0 440 440" role="img" aria-hidden="true">
+        <defs>
+          <radialGradient id="gGen" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--fu);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--fr);stop-opacity:.55"/></radialGradient>
+          <filter id="fBrillo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        </defs>
+        <circle cx="220" cy="220" r="210" style="fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.28);stroke-width:1.5"/>
+        <circle cx="220" cy="264" r="166" style="fill:rgba(var(--ce-rgb),.06);stroke:rgba(var(--ce-rgb),.55);stroke-width:1.8"/>
+        <circle cx="220" cy="306" r="124" style="fill:rgba(var(--ce-rgb),.1);stroke:rgba(var(--ce-rgb),.9);stroke-width:2"/>
+        <circle class="an-c" cx="220" cy="346" r="84" fill="url(#gGen)" filter="url(#fBrillo)" opacity=".55"/>
+        <circle cx="220" cy="346" r="84" fill="url(#gGen)" style="stroke:var(--fu-claro);stroke-width:2"/>
+        <text class="an-t" x="220" y="62" font-size="19">Inteligencia artificial</text>
+        <text class="an-t" x="220" y="146" font-size="18">Machine learning</text>
+        <text class="an-t" x="220" y="228" font-size="17">Redes neuronales</text>
+        <text class="an-t" x="220" y="342" font-size="20">IA generativa</text>
+        <text class="an-t" x="220" y="372" font-size="20">✨</text>
+      </svg>
+    </figure>
+    <div class="grid-2 movil-2">
+      <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-filter"/></svg></span><h3>Clasifica y predice</h3><p>¿Es spam? ¿Cuánto venderemos en diciembre?</p></article>
+      <article class="card tarjeta-ico anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-scan-eye"/></svg></span><h3>Reconoce</h3><p>Rostros, voces y el texto de una foto.</p></article>
+      <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-thumbs-up"/></svg></span><h3>Recomienda</h3><p>La serie, la canción o el producto que te puede gustar.</p></article>
+      <article class="card tarjeta-ico clave anim" style="--d:5"><span class="pipe-ico"><svg class="i"><use href="#i-sparkles"/></svg></span><h3>Genera</h3><p>Textos, imágenes, audio y código nuevos.</p><p class="etiqueta">IA generativa · hoy nos enfocamos aquí</p></article>
+    </div>
+  </div>
+  <aside class="notas"><p>La IA generativa es un tipo de IA: está dentro del machine learning y usa redes neuronales.</p><p>Hoy nos quedamos con la que genera.</p></aside>
+</section>
+
+<!-- 18 · Akita (solo la foto) -->
+<section class="slide foto-sola" data-titulo="Un perrito atento" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <img class="fondo-img" style="--foco:50% 42%" src="img/akita.jpg" alt="Perro akita sentado en un living, mirando atento a la cámara con la cabeza ladeada">
+  <aside class="notas"><p>Solo muestra la foto y pregunta: ¿qué quiere este perrito?</p><p>Momento de asistencia: esta lámina cae cerca del minuto 20 de la clase. Pasa lista mientras la miran.</p></aside>
+</section>
+
+<!-- 19 · Paper -->
+<section class="slide" data-titulo="Attention Is All You Need" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <div class="split doc">
+    <figure class="doc-3d anim"><img src="img/paper-attention.jpg" alt="Primera página del artículo «Attention Is All You Need» (Vaswani y otros, 2017)"><figcaption class="doc-tag no-pptx">arXiv · 2017</figcaption></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">El paper que lo cambió todo</p>
+      <h1 class="titulo-l anim" style="--d:2">«Attention Is All You Need»</h1>
+      <p class="meta-mono anim" style="--d:3">Vaswani y otros · Google · 2017</p>
+      <div class="card cita-foto anim" style="--d:4"><img class="foto-mini" style="--foco:52% 26%" src="img/akita.jpg" alt=""><p>Yo, igual que mi perrito: <b>solo necesito atención</b>.</p></div>
+      <p class="txt anim" style="--d:5">De aquí nacen los <b>transformers</b>: la «T» de Chat<b>GPT</b>.</p>
+    </div>
+  </div>
+  <aside class="notas"><p>2017: investigadores de Google publicaron este artículo y presentaron el transformer.</p><p>Su idea central es la atención: para entender cada palabra, el modelo mira todas las demás palabras del texto a la vez.</p></aside>
+</section>
+
+<!-- 20 · IA generativa -->
+<section class="slide fondo-der" data-titulo="La IA que crea" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <img class="fondo-img" src="img/transformer-robot.jpg" alt="">
+  <div class="velo-izq"></div>
+  <div class="col col-izq">
+    <p class="kicker anim">Tema 1 · IA generativa</p>
+    <h1 class="titulo-xl anim" style="--d:1">La IA que crea</h1>
+    <p class="lead anim" style="--d:2">Crea contenido nuevo —textos, imágenes, audio o código— a partir de los patrones que aprendió.</p>
+    <div class="sigla">
+      <div class="sigla-fila anim" style="--d:3"><span class="sigla-l">G</span><p><b>Generative</b> · genera contenido nuevo</p></div>
+      <div class="sigla-fila anim" style="--d:4"><span class="sigla-l">P</span><p><b>Pre-trained</b> · preentrenado con millones de textos</p></div>
+      <div class="sigla-fila clave anim" style="--d:5"><span class="sigla-l">T</span><p><b>Transformer</b> · presta atención a todo tu texto</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>GPT significa Generative Pre-trained Transformer.</p><p>Los transformers son la base de Gemini, ChatGPT, Claude y Copilot.</p></aside>
+</section>
+
+<!-- 21 · Tipos de IA generativa -->
+<section class="slide" data-titulo="Tipos de IA generativa" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · Tipos de IA generativa</p><h1>Tipos de IA generativa, según lo que crean</h1></header>
+  <div class="grid-4 crece">
+    <article class="card tarjeta-ico clave anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-message-square-text"/></svg></span><h3>Lenguaje</h3><p>Texto: redacta, resume y ordena. Un correo o una minuta.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-image"/></svg></span><h3>Imagen</h3><p>Imágenes desde una descripción. La ilustración de un aviso.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-volume-2"/></svg></span><h3>Audio</h3><p>Voz, música o efectos. La locución de un video.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-layers"/></svg></span><h3>Multimodal</h3><p>Combina tipos: de la foto de una factura, una tabla.</p></article>
+  </div>
+  <div class="chat anim" style="--d:5"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Cuál has usado? Escríbelo en el chat.</span></div>
+  <p class="fuente">Fuentes: Miao y Holmes (2024), UNESCO; Google (s. f.-a), «¿Qué es la IA multimodal?».</p>
+  <aside class="notas"><p>Es la parte «qué tipos hay» de la entrega 1: cada tipo, con lo que produce.</p><p>Muchas herramientas actuales son multimodales: reciben o entregan más de un tipo de contenido. Entra una foto de una factura y sale texto.</p></aside>
+</section>
+
+<!-- 22 · Qué es y qué no es -->
+<section class="slide" data-titulo="¿Qué es (y qué no es) la IA generativa?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · IA generativa</p><h1>¿Qué es (y qué no es) la IA generativa?</h1></header>
+  <div class="grid-2 sino crece">
+    <article class="card si anim" style="--d:1">
+      <div class="sino-cab"><span class="ico"><svg class="i"><use href="#i-check"/></svg></span><h2>Sí es</h2></div>
+      <ul class="lista">
+        <li>Un <b>asistente para borradores</b>: redactar, resumir, ordenar y reformular.</li>
+        <li>Ejemplos: Gemini, ChatGPT y Copilot.</li>
+      </ul>
+    </article>
+    <article class="card no anim" style="--d:2">
+      <div class="sino-cab"><span class="ico fra"><svg class="i"><use href="#i-x"/></svg></span><h2>No es</h2></div>
+      <ul class="lista">
+        <li><b>Una persona:</b> no entiende ni tiene intenciones.</li>
+        <li><b>Un buscador:</b> no siempre consulta fuentes.</li>
+        <li><b>Infalible:</b> puede inventar con total seguridad.</li>
+        <li><b>Tu reemplazo:</b> no conoce tu oficina ni tu criterio.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="banda anim" style="--d:3"><span class="ico-b">💡</span><p><b>La IA propone, tú decides.</b></p></div>
+  <p class="fuente">Fuentes: Miao y Holmes (2024), UNESCO; National Institute of Standards and Technology (2024).</p>
+  <aside class="notas"><p>Cierra con la frase: la IA propone, tú decides.</p></aside>
+</section>
+
+<!-- 23 · Mito o realidad -->
+<section class="slide" data-titulo="¿Mito o realidad?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Interactivo · Vota en el chat: 👍 realidad o 👎 mito</p><h1>¿Mito o realidad?</h1></header>
+  <div class="grid-3 crece">
+    <article class="card contra-reloj anim" style="--d:1" data-segundos="15">
+      <p class="mini-et">Afirmación 1</p>
+      <p class="frase">«Si la IA lo dice con seguridad, es porque es verdad.»</p>
+      <div class="respuesta" hidden><p class="veredicto-chip chip-no">Mito</p><p class="explica">Puede inventar datos, fechas o fuentes con total seguridad: se llama alucinación. Siempre revisa.</p></div>
+    </article>
+    <article class="card contra-reloj anim" style="--d:2" data-segundos="15">
+      <p class="mini-et">Afirmación 2</p>
+      <p class="frase">«La IA sabe lo que pasó ayer.»</p>
+      <div class="respuesta" hidden><p class="veredicto-chip chip-no">Mito (casi siempre)</p><p class="explica">Aprendió hasta una fecha de corte. Solo sabe lo reciente si busca en internet, y no siempre lo hace.</p></div>
+    </article>
+    <article class="card contra-reloj anim" style="--d:3" data-segundos="15">
+      <p class="mini-et">Afirmación 3</p>
+      <p class="frase">«Me puede ahorrar tiempo redactando un correo.»</p>
+      <div class="respuesta" hidden><p class="veredicto-chip chip-si">Realidad</p><p class="explica">Redactar borradores es uno de sus mejores usos. Igual lo lees y lo ajustas: el correo lo firmas tú.</p></div>
+    </article>
+  </div>
+  <p class="fuente">Fuentes: OpenAI (2025); National Institute of Standards and Technology (2024).</p>
+  <aside class="notas"><p>Lee la afirmación y haz clic en su reloj: tienen 15 segundos para votar en el chat con 👍 o 👎. Al terminar, la respuesta aparece sola (un clic en el reloj la muestra antes).</p></aside>
+</section>
+
+<!-- 24 · Cómo funciona -->
+<section class="slide" data-titulo="¿Cómo funciona?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · ¿Cómo funciona?</p><h1>Predice la palabra más probable, una tras otra</h1></header>
+  <div class="dos-col crece">
+    <article class="card col anim" style="--d:1">
+      <div class="chat"><svg class="i"><use href="#i-message-circle"/></svg><span>Completa la frase en el chat</span></div>
+      <p class="frase-grande">«Hoy es lunes y tengo que ir al…»</p>
+      <div class="barras">
+        <div class="barra top" style="--w:88%"><p class="b-pal">trabajo</p><div class="b-pista"><i></i></div><p class="b-et">muy probable</p></div>
+        <div class="barra" style="--w:44%;--d:1"><p class="b-pal">médico</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
+        <div class="barra" style="--w:32%;--d:2"><p class="b-pal">banco</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
+        <div class="barra" style="--w:8%;--d:3"><p class="b-pal">gimnasio</p><div class="b-pista"><i></i></div><p class="b-et">poco probable 😅</p></div>
+      </div>
+    </article>
+    <ol class="pasos-v anim" style="--d:2">
+      <li><p><b>Aprendió</b> de millones de textos, antes de que tú le escribieras.</p></li>
+      <li><p><b>Recibe tu prompt:</b> lo que le pides, con lo que tú le das.</p></li>
+      <li><p><b>Predice</b> la palabra más probable, una tras otra.</p></li>
+      <li><p><b>Entrega un borrador</b> que suena bien… aunque no siempre sea cierto.</p></li>
+      <li><p><b>Tú revisas</b> y decides qué se usa.</p></li>
+    </ol>
+  </div>
+  <p class="fuente">Las barras son un ejemplo ilustrativo. Fuente: OpenAI (2025), «Por qué alucinan los modelos de lenguaje».</p>
+  <aside class="notas"><p>Pide que completen la frase en el chat antes de explicar las barras.</p><p>Elige palabras probables, no verdaderas: por eso puede sonar muy segura y estar equivocada. Es la parte «cómo funciona» de la entrega 1.</p></aside>
+</section>
+
+<!-- 25 · Desafíos -->
+<section class="slide" data-titulo="Cuatro desafíos" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · Ojo con esto</p><h1>Cuatro desafíos</h1></header>
+  <div class="grid-4 galeria crece">
+    <figure class="ficha-img anim" style="--d:1"><div class="fi-img"><img src="img/desafio-transparencia.jpg" alt="Caja negra semitransparente con una lupa"></div><figcaption><span class="fi-n">01</span><span class="fi-t">Transparencia</span></figcaption></figure>
+    <figure class="ficha-img anim" style="--d:2"><div class="fi-img"><img src="img/desafio-sesgo.jpg" alt="Balanza desequilibrada"></div><figcaption><span class="fi-n">02</span><span class="fi-t">Sesgo</span></figcaption></figure>
+    <figure class="ficha-img anim" style="--d:3"><div class="fi-img"><img src="img/desafio-alucinacion.jpg" alt="Robot muy seguro frente a una pizarra con datos inventados"></div><figcaption><span class="fi-n">03</span><span class="fi-t">Alucinación</span></figcaption></figure>
+    <figure class="ficha-img anim" style="--d:4"><div class="fi-img"><img src="img/desafio-propiedad.jpg" alt="Mano robótica que pinta un símbolo de copyright"></div><figcaption><span class="fi-n">04</span><span class="fi-t">Propiedad intelectual</span></figcaption></figure>
+  </div>
+  <aside class="notas">
+    <p><b>Transparencia</b> · Deloitte, Australia (2025): entregó al gobierno un informe con citas y referencias inexistentes; en la versión corregida declaró que usó IA y acordó devolver parte del pago.</p>
+    <p><b>Sesgo</b> · UNESCO (2024): al pedirles historias, los modelos dieron a los hombres trabajos como ingeniero o médico, y a las mujeres roles domésticos.</p>
+    <p><b>Alucinación</b> · Nueva York (2023): dos abogados presentaron 6 fallos inventados por ChatGPT y el juez los multó con US$ 5.000 (Mata v. Avianca).</p>
+    <p><b>Propiedad intelectual</b> · EE. UU. (2025): la Oficina de Derechos de Autor concluyó que lo creado solo por IA, sin aporte humano suficiente, no se protege. En Chile rige la Ley 17.336.</p>
+    <p>De aquí salen los dos límites de la entrega 1: tienen que ser propios de la IA generativa (inventar datos, sesgo, fecha de corte), no de tu tiempo ni de tu empresa.</p>
+  </aside>
+</section>
+
+<!-- 26 · Tu entrega 1 -->
+<section class="slide" data-titulo="Tu entrega 1" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · Lo usas en tu entrega</p><h1>Tu entrega 1: tres usos y dos límites en tu cargo</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.12fr) minmax(0,1fr);--gap:26px;--alinea:stretch">
+    <article class="card col anim" style="--d:1">
+      <p class="mini-et">Lo que entregas</p>
+      <p class="entrega-txt">Una ficha con dos partes: cómo funciona la IA generativa y qué tipos hay, en tus palabras, y una tabla con tres usos y dos límites en tareas de tu cargo. Escríbela en Word o en Google Docs y súbela en PDF o Word, en una página.</p>
+      <p class="donde-aula"><svg class="i"><use href="#i-upload"/></svg><span>Aula · Tema 1 · Entrega y revisión docente</span></p>
+    </article>
+    <article class="card col anim" style="--d:2">
+      <p class="mini-et">Cómo se evalúa</p>
+      <div class="criterio"><p class="peso">45 %</p><p>Cómo funciona y qué tipos hay, en tus palabras.</p></div>
+      <div class="criterio"><p class="peso">45 %</p><p>Tres usos y dos límites de tu cargo, con ejemplos.</p></div>
+      <div class="criterio"><p class="peso">10 %</p><p>Sin datos reales.</p></div>
+    </article>
+  </div>
+  <aside class="notas"><p>El texto de la izquierda es el del aula, tal cual. Muestra dónde está: módulo 1, tema 1, práctica evaluada «Tres usos y dos límites en tu cargo».</p><p>Los usos son tareas concretas; los límites son propios de la IA generativa. Se aprueba con 60 puntos.</p></aside>
+</section>
+
+<!-- 27 · Ejemplo resuelto de la entrega 1 (por completar) -->
+<section class="slide" data-titulo="Así se ve una entrega 1 lograda" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Tema 1 · Ejemplo resuelto</p><h1>Así se ve una entrega 1 lograda</h1></header>
+  <div class="por-completar crece anim" style="--d:1">
+    <p class="pc-chip"><svg class="i"><use href="#i-pencil"/></svg>Espacio por completar</p>
+    <p class="pc-que">La ficha de Camila, asistente administrativa en una constructora (ficticia), en una página.</p>
+    <ul class="lista">
+      <li>Cómo genera sus respuestas y qué tipos hay, en sus palabras.</li>
+      <li>La tabla con tres usos y dos límites de su semana, cada uno con un ejemplo.</li>
+      <li>Al lado, qué criterio de la rúbrica cumple cada parte.</li>
+    </ul>
+  </div>
+  <aside class="notas"><p>Por completar: el ejemplo resuelto de la entrega 1. Mientras tanto, arma una ficha en vivo con el grupo o recorre la consigna.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ TEMA 2 ═════════════════════════════ -->
+
+<!-- 28 · Portadilla del tema 2 -->
+<section class="slide seccion" data-titulo="Tema 2 · Prompts efectivos" data-parte="Tema 2 · Prompts efectivos">
+  <img class="fondo-img tenue" src="img/colega-agenda.jpg" alt="">
+  <div class="sec-cont">
+    <p class="sec-num no-pptx anim" aria-hidden="true">02</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Tema 2 de 4 · Aprendizaje esperado 2</p>
+      <h1 class="titulo-xl anim" style="--d:2">Prompts efectivos</h1>
+      <p class="lead anim" style="--d:3">Cómo pedirle bien a la IA y mejorar lo que te entrega</p>
+    </div>
+  </div>
+</section>
+
+<!-- 29 · Pregunta: ¿qué es un prompt? -->
+<section class="slide pregunta-sola" data-titulo="¿Qué entendemos por prompt?" data-parte="Tema 2 · Prompts efectivos">
+  <div class="ps">
+    <p class="ps-signo no-pptx" aria-hidden="true">?</p>
+    <h1 class="ps-q anim">¿Qué entendemos por prompt?</h1>
+    <p class="ps-chat anim" style="--d:1"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+  </div>
+  <aside class="notas"><p>Recoge dos o tres respuestas del chat antes de mostrar la definición.</p></aside>
+</section>
+
+<!-- 30 · ¿Qué es un prompt? -->
+<section class="slide" data-titulo="¿Qué es un prompt?" data-parte="Tema 2 · Prompts efectivos">
+  <div class="split">
+    <figure class="media alta hud anim" style="--foco:64% 50%"><img src="img/colega-agenda.jpg" alt="Colega nuevo, confundido frente al calendario mientras su jefa se aleja apurada"></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">Tema 2 · ¿Qué es un prompt?</p>
+      <h1 class="anim" style="--d:2">¿Qué es un prompt?</h1>
+      <p class="lead anim" style="--d:3">Es lo que le escribes a la IA: <b>tu pedido o instrucción</b>. Es el punto de partida de todo lo que te responde.</p>
+      <p class="txt anim" style="--d:4">Piensa en la IA como un <b>colega nuevo</b>: rapidísimo y con ganas… pero no conoce tu oficina.</p>
+      <p class="txt anim" style="--d:5">Si te dicen «Agéndame con ellos la próxima semana»: ¿con quiénes?, ¿qué día?, ¿presencial o en línea? 🤔</p>
+      <div class="banda anim" style="--d:6"><span class="ico-b">✨</span><p>Mientras más claro el pedido, mejor la respuesta.</p></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Analogía del colega nuevo: es rápido, pero no conoce tu oficina ni lo que tienes en la cabeza.</p><p>«Agéndame con ellos la próxima semana» le deja todo por adivinar: con quiénes, qué día y en qué formato. A la IA le pasa lo mismo.</p></aside>
+</section>
+
+<!-- 31 · La diferencia en foto -->
+<section class="slide" data-pie="no" data-titulo="La diferencia, en foto" data-parte="Tema 2 · Prompts efectivos">
+  <header class="cab"><p class="kicker">Mismo tema, distinto pedido</p><h1>La diferencia, en foto</h1></header>
+  <div class="grid-2 crece">
+    <figure class="foto-pedido no anim" style="--d:1">
+      <div class="pedido"><svg class="i"><use href="#i-message-square-text"/></svg><span>«Una taza de café»</span></div>
+      <div class="foto"><img src="img/taza-granos.jpg" alt="Taza hecha de granos de café: una «taza de café» literal y sin espacio para el café"></div>
+      <figcaption class="veredicto"><svg class="i"><use href="#i-circle-x"/></svg><span>Vago → la IA decide por ti</span></figcaption>
+    </figure>
+    <figure class="foto-pedido si anim" style="--d:2">
+      <div class="pedido"><svg class="i"><use href="#i-message-square-text"/></svg><span>«Una taza de cerámica blanca con café espresso italiano, servida en una mesa de café con un croissant al lado, en un ambiente de cafetería al aire libre»</span></div>
+      <div class="foto"><img src="img/taza-detallada.jpg" alt="Taza blanca de espresso con un croissant en una cafetería al aire libre"></div>
+      <figcaption class="veredicto"><svg class="i"><use href="#i-circle-check"/></svg><span>Específico → obtienes lo que imaginaste</span></figcaption>
+    </figure>
+  </div>
+  <div class="banda anim" style="--d:3"><span class="ico-b">🔎</span><p><b>¿Qué cambió?</b> Le dijimos qué, cómo, dónde y con qué. La IA rellena todo lo que tú no dices.</p></div>
+  <aside class="notas"><p>El chiste: con «Una taza de café», la IA hizo una taza literalmente de café (de granos), que no sirve para tomar. Imágenes reales generadas con Google Flow.</p><p>Pregunta: ¿qué le agregamos al segundo pedido?</p></aside>
+</section>
+
+<!-- 32 · Elementos de un prompt -->
+<section class="slide" data-titulo="Elementos de un prompt efectivo" data-parte="Tema 2 · Prompts efectivos">
+  <header class="cab"><p class="kicker">Tema 2 · Las piezas</p><h1>Los elementos de un prompt efectivo</h1></header>
+  <div class="ecuacion anim" style="--d:1">
+    <div class="pieza c-ceo"><p class="pz-n">Rol</p><p class="pz-q">¿Quién quieres que sea?</p></div>
+    <span class="op no-pptx" aria-hidden="true">+</span>
+    <div class="pieza c-fr"><p class="pz-n">Contexto</p><p class="pz-q">¿Para quién y para qué? ¿Qué datos hay?</p></div>
+    <span class="op no-pptx" aria-hidden="true">+</span>
+    <div class="pieza c-bl"><p class="pz-n">Tarea</p><p class="pz-q">¿Qué tiene que hacer?</p></div>
+    <span class="op no-pptx" aria-hidden="true">+</span>
+    <div class="pieza c-en"><p class="pz-n">Formato</p><p class="pz-q">¿Cómo y de qué largo?</p></div>
+    <span class="op no-pptx" aria-hidden="true">+</span>
+    <div class="pieza c-gr"><p class="pz-n">Restricciones</p><p class="pz-q">Tono y qué evitar</p></div>
+    <span class="op no-pptx" aria-hidden="true">=</span>
+    <div class="pieza resultado"><p class="pz-n">✨ Respuesta útil</p></div>
+  </div>
+  <article class="card ejemplo-filas anim" style="--d:2">
+    <p class="mini-et">Ejemplo real de oficina</p>
+    <div class="ej-filas">
+      <p class="tag c-ceo">Rol</p><p class="ej-tx">Actúa como asistente administrativo de una constructora.</p>
+      <p class="tag c-fr">Contexto</p><p class="ej-tx">Debo avisar al equipo que el viernes no habrá agua en la oficina de 9:00 a 13:00 por mantención.</p>
+      <p class="tag c-bl">Tarea</p><p class="ej-tx">Redacta el aviso…</p>
+      <p class="tag c-en">Formato</p><p class="ej-tx">…como correo con asunto, en máximo 80 palabras y con 3 recomendaciones en viñetas.</p>
+      <p class="tag c-gr">Restricciones</p><p class="ej-tx">Tono cordial; no inventes datos que no te di.</p>
+    </div>
+  </article>
+  <p class="fuente">Fuentes: Google (s. f.-b), «Cómo escribir instrucciones eficaces»; Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot».</p>
+  <aside class="notas"><p>Recorre las cinco piezas con el ejemplo del corte de agua. Son las mismas casillas de la planilla.</p><p>La entrega 2 pide marcar cuatro: rol, contexto, tarea y formato, cada una con su nombre entre corchetes, así: [rol].</p></aside>
+</section>
+
+<!-- 33 · Tipos de prompts -->
+<section class="slide" data-titulo="Tipos de prompts" data-parte="Tema 2 · Prompts efectivos">
+  <header class="cab"><p class="kicker">Tema 2 · Tipos de prompts</p><h1>Tipos de prompts, con ejemplos de oficina</h1></header>
+  <table class="tabla anim" style="--d:1">
+    <thead><tr><th>Tipo</th><th>Qué haces</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><p class="tp-n">🎯 Directo</p><p class="tp-en">zero-shot</p></td><td>Pides sin dar ejemplos.</td><td class="ej">«Resume esta acta en 5 puntos.»</td></tr>
+      <tr><td><p class="tp-n">🧩 Con ejemplos</p><p class="tp-en">few-shot</p></td><td>Le muestras cómo lo quieres.</td><td class="ej">«Así escribo mis avisos: [ejemplo]. Escribe uno igual para la reunión del jueves.»</td></tr>
+      <tr><td><p class="tp-n">🎭 Con rol</p><p class="tp-en">role play</p></td><td>Le das un personaje.</td><td class="ej">«Actúa como jefa de Recursos Humanos y revisa el tono de este correo.»</td></tr>
+      <tr><td><p class="tp-n">📎 Con contexto</p><p class="tp-en">contexto enriquecido</p></td><td>Le entregas la información.</td><td class="ej">«Responde usando solo este instructivo de rendición de gastos: [texto].»</td></tr>
+      <tr><td><p class="tp-n">🪜 Paso a paso</p><p class="tp-en">cadena de razonamiento</p></td><td>Le pides que razone por partes.</td><td class="ej">«Primero lista los pendientes, luego ordénalos por urgencia y al final propón la agenda.»</td></tr>
+    </tbody>
+  </table>
+  <div class="banda anim" style="--d:2"><span class="ico-b">💡</span><p><b>Tip:</b> se pueden combinar. Un buen prompt suele tener rol, contexto y ejemplos.</p></div>
+  <p class="fuente">Fuentes: Google (2026), «Estrategias de diseño de instrucciones»; Microsoft (2026), «Técnicas de ingeniería de indicaciones».</p>
+  <aside class="notas"><p>Muestra que los tipos se combinan: rol + contexto + ejemplos suele dar el mejor resultado.</p></aside>
+</section>
+
+<!-- 34 · Metaprompting -->
+<section class="slide" data-titulo="Metaprompting" data-parte="Tema 2 · Prompts efectivos">
+  <header class="cab"><p class="kicker">Tema 2 · Técnicas de metaprompting</p><h1>Que la IA te ayude a pedir</h1></header>
+  <div class="etapas crece">
+    <article class="card etapa anim" style="--d:1"><p class="etapa-n">1</p><h3>Pídele el prompt</h3><p class="mono">«Quiero [tarea]. Hazme 3 preguntas sobre lo que necesito y luego escribe el mejor prompt para pedírtelo.»</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa anim" style="--d:2"><p class="etapa-n">2</p><h3>Pídele que lo mejore</h3><p class="mono">«Este es mi prompt: [prompt]. Obtengo [esto] y quiero [esto otro]. ¿Qué cambiarías? Haz cambios mínimos.»</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa clave anim" style="--d:3"><p class="etapa-n">3</p><h3>Extrae el prompt ganador</h3><p class="mono">«¡Quedó perfecto! Escribe un prompt reutilizable para llegar directo a este resultado, con [corchetes] en lo que cambia.»</p><p class="etapa-nota">👉 Así llegas a la plantilla de tu entrega 2.</p></article>
+  </div>
+  <p class="fuente">Fuentes: Anthropic (s. f.), «Mejores prácticas de prompting»; OpenAI (s. f.-b), «Prompt engineering».</p>
+  <aside class="notas"><p>La etapa 2 te da la versión 2; la 3, la plantilla que se reutiliza con otros textos.</p></aside>
+</section>
+
+<!-- 35 · Demostración: de la versión 1 a la 2 (por completar) -->
+<section class="slide" data-titulo="De la versión 1 a la versión 2" data-parte="Tema 2 · Prompts efectivos">
+  <header class="cab"><p class="kicker">Tema 2 · Demostración en Gemini</p><h1>De la versión 1 a la versión 2</h1></header>
+  <div class="por-completar crece anim" style="--d:1">
+    <p class="pc-chip"><svg class="i"><use href="#i-pencil"/></svg>Espacio por completar</p>
+    <p class="pc-que">Una tarea de oficina resuelta en Gemini, con capturas reales.</p>
+    <ul class="lista">
+      <li>La versión 1, con [rol], [contexto], [tarea] y [formato] marcados.</li>
+      <li>Qué falló en la primera respuesta.</li>
+      <li>La versión 2, la respuesta final y las dos líneas con lo que cambió.</li>
+    </ul>
+  </div>
+  <div class="chat anim" style="--d:2"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Qué le falta a la versión 1? Escríbelo en el chat.</span></div>
+  <aside class="notas"><p>Por completar con capturas reales. Mientras tanto, hazla en vivo: comparte Gemini, escribe la versión 1 con el aviso del corte de agua y mejórala con lo que proponga el chat.</p></aside>
+</section>
+
+<!-- 36 · Tu entrega 2 -->
+<section class="slide" data-titulo="Tu entrega 2" data-parte="Tema 2 · Prompts efectivos">
+  <header class="cab"><p class="kicker">Tema 2 · Lo usas en tu entrega</p><h1>Tu entrega 2: una plantilla para la tarea que más repites</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.12fr) minmax(0,1fr);--gap:26px;--alinea:stretch">
+    <article class="card col anim" style="--d:1">
+      <p class="mini-et">Lo que entregas</p>
+      <p class="entrega-txt">Una plantilla de prompt para la tarea que más repites en tu cargo, en dos versiones, con rol, contexto, tarea y formato marcados, la respuesta final y dos líneas con lo que cambiaste. Júntalo todo en Word o en Google Docs y súbelo en PDF o Word, en una página.</p>
+      <p class="donde-aula"><svg class="i"><use href="#i-upload"/></svg><span>Aula · Tema 2 · Entrega y revisión docente</span></p>
+    </article>
+    <article class="card col anim" style="--d:2">
+      <p class="mini-et">Cómo se evalúa</p>
+      <div class="criterio"><p class="peso">45 %</p><p>Rol, contexto, tarea y formato, marcados.</p></div>
+      <div class="criterio"><p class="peso">45 %</p><p>Una versión 2 que corrige lo que falló.</p></div>
+      <div class="criterio"><p class="peso">10 %</p><p>Sin datos reales.</p></div>
+    </article>
+  </div>
+  <aside class="notas"><p>Texto del aula, tal cual: práctica evaluada «Una plantilla para la tarea que más repites», en el tema 2.</p><p>Conviene una tarea de resumir, reescribir o clasificar, con un texto de prueba.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ SALAS 1 ═════════════════════════════ -->
+
+<!-- 37 · Portadilla de salas 1 -->
+<section class="slide seccion" data-titulo="Salas 1 · Entregas 1 y 2" data-parte="Salas 1 · Entregas 1 y 2">
+  <img class="fondo-img tenue" src="img/actividad.jpg" alt="">
+  <div class="sec-cont">
+    <p class="sec-num no-pptx anim" aria-hidden="true">03</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Manos a la obra · En salas</p>
+      <h1 class="titulo-xl anim" style="--d:2">Entregas 1 y 2</h1>
+      <p class="lead anim" style="--d:3">Cada persona arma la suya; la sala ayuda</p>
+    </div>
+  </div>
+</section>
+
+<!-- 38 · Cómo trabajan en la sala -->
+<section class="slide" data-titulo="Cómo trabajan en la sala" data-parte="Salas 1 · Entregas 1 y 2">
+  <header class="cab"><p class="kicker">Salas · Cómo trabajamos</p><h1>Cada uno su entrega; la sala ayuda</h1></header>
+  <div class="grid-3 crece">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-timer"/></svg></span><h3>Facilita</h3><p>Cuida el tiempo y que todos avancen. Avisa al pasar a la entrega 2.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-monitor"/></svg></span><h3>Comparte</h3><p>Muestra su avance en pantalla para que la sala lo mire.</p></article>
+    <article class="card tarjeta-ico clave anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-list-checks"/></svg></span><h3>Revisa</h3><p>Lee la entrega compartida con los tres criterios y dice qué le falta.</p></article>
+  </div>
+  <div class="banda anim" style="--d:4"><span class="ico-b">🔁</span><p><b>Los roles rotan:</b> en la segunda ronda, otras personas facilitan, comparten y revisan.</p></div>
+  <aside class="notas"><p>Nadie entrega en conjunto: cada persona sube la suya. La sala sirve para ayudarse y para revisar con la rúbrica en los últimos minutos.</p></aside>
+</section>
+
+<!-- 39 · Misión: entrega 1 -->
+<section class="slide" data-pie="no" data-titulo="Misión: entrega 1" data-parte="Salas 1 · Entregas 1 y 2">
+  <div class="mision">
+    <figure class="media hud anim"><img src="img/relleno-mision-1.jpg" alt="Imagen provisoria: una persona arma una ficha de una página"></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">Salas · Entrega 1 · Primero</p>
+      <h1 class="anim" style="--d:2">Misión: tres usos y dos límites en tu cargo</h1>
+      <ol class="pasos-num anim" style="--d:3">
+        <li><p>Escribe <b>cómo genera sus respuestas</b> la IA generativa, con tus palabras.</p></li>
+        <li><p>Nombra los <b>tipos</b> y di qué produce cada uno.</p></li>
+        <li><p>Arma la tabla: <b>tres usos y dos límites</b> de tu cargo, cada uno con un ejemplo.</p></li>
+        <li><p>Revisa que no haya <b>datos reales</b> y guárdala en <b>PDF o Word</b>.</p></li>
+      </ol>
+      <div class="acciones anim" style="--d:4">
+        <a class="btn" href="https://formacion.empoderatech.com/course/view.php?id=2" target="_blank" rel="noopener"><svg class="i"><use href="#i-graduation-cap"/></svg><span>Abrir el aula</span></a>
+        <a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a>
+      </div>
+      <p class="aviso"><svg class="i"><use href="#i-lock"/></svg><span>Solo datos de prueba: nada de nombres, RUT ni montos reales.</span></p>
+    </div>
+  </div>
+  <aside class="notas"><p>Son los pasos del aula, resumidos. Meta en la sala: la ficha terminada.</p><p>La plantilla de una página está por completar; mientras tanto, la arman en un documento en blanco.</p></aside>
+</section>
+
+<!-- 40 · Misión: entrega 2 -->
+<section class="slide" data-pie="no" data-titulo="Misión: entrega 2" data-parte="Salas 1 · Entregas 1 y 2">
+  <div class="mision">
+    <figure class="media hud anim" style="--foco:40% 50%"><img src="img/actividad.jpg" alt="Tres compañeros completan una planilla en un cuaderno"></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">Salas · Entrega 2 · Después</p>
+      <h1 class="anim" style="--d:2">Misión: la plantilla de tu tarea más repetida</h1>
+      <ol class="pasos-num anim" style="--d:3">
+        <li><p>Elige la <b>tarea que más repites</b> y prepara un texto con datos inventados.</p></li>
+        <li><p>Arma la <b>versión 1</b> en la planilla y marca [rol], [contexto], [tarea] y [formato].</p></li>
+        <li><p>Pruébala en Gemini y <b>anota qué falló</b>.</p></li>
+        <li><p>Envía la <b>versión 2</b> y copia la <b>respuesta final</b>.</p></li>
+        <li><p>Escribe <b>dos líneas</b>: qué falló y qué cambiaste.</p></li>
+      </ol>
+      <div class="acciones anim" style="--d:4">
+        <a class="btn" href="https://taller-clase2-self.vercel.app/" target="_blank" rel="noopener"><svg class="i"><use href="#i-clipboard-list"/></svg><span>Abrir la planilla</span></a>
+        <a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a>
+      </div>
+      <p class="aviso"><svg class="i"><use href="#i-lock"/></svg><span>Solo datos de prueba: nada de nombres, RUT ni montos reales.</span></p>
+    </div>
+  </div>
+  <aside class="notas"><p>Meta en la sala: las versiones 1 y 2 probadas y la respuesta final copiada. Las dos líneas pueden quedar para después.</p><p>De preferencia, una tarea de resumir, reescribir o clasificar.</p></aside>
+</section>
+
+<!-- 41 · Abre tu planilla -->
+<section class="slide" data-titulo="Abre tu planilla" data-parte="Salas 1 · Entregas 1 y 2">
+  <div class="abre">
+    <div class="col">
+      <p class="kicker anim">Salas · Entrega 2</p>
+      <h1 class="titulo-xl anim" style="--d:1">Abre tu planilla</h1>
+      <a class="url-grande anim" style="--d:3" href="https://taller-clase2-self.vercel.app/" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg><span>taller-clase2-self.vercel.app</span></a>
+    </div>
+    <figure class="card qr anim" style="--d:3"><img src="img/qr-planilla-web.png" alt="Código QR que abre taller-clase2-self.vercel.app"><figcaption>o escanéalo con tu celular</figcaption></figure>
+  </div>
+  <aside class="notas"><p>La planilla arma la versión 1 con sus piezas. La versión 2, la respuesta final y las dos líneas se agregan en el documento de la entrega.</p></aside>
+</section>
+
+<!-- 42 · Plantillas de las entregas 1 y 2 (por completar) -->
+<section class="slide" data-titulo="Abre tus plantillas: entregas 1 y 2" data-parte="Salas 1 · Entregas 1 y 2">
+  <header class="cab"><p class="kicker">Salas · Entregas 1 y 2</p><h1>Abre tus plantillas de entrega</h1></header>
+  <div class="por-completar crece anim" style="--d:1">
+    <p class="pc-chip"><svg class="i"><use href="#i-pencil"/></svg>Espacio por completar</p>
+    <p class="pc-que">Los enlaces y QR de las plantillas de una página, en Google Docs con «Hacer una copia» o en Word.</p>
+    <ul class="lista">
+      <li>Entrega 1: la ficha con la tabla de usos y límites.</li>
+      <li>Entrega 2: versión 1, versión 2, respuesta final y dos líneas.</li>
+    </ul>
+  </div>
+  <aside class="notas"><p>Por completar cuando existan las plantillas. Mientras tanto, trabajan en un documento en blanco con las partes de «Lo que entregas».</p></aside>
+</section>
+
+<!-- 43 · A trabajar: entrega 1 -->
+<section class="slide" data-titulo="A trabajar: entrega 1" data-parte="Salas 1 · Entregas 1 y 2">
+  <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
+    <div class="col">
+      <p class="kicker anim">Salas · Entrega 1</p>
+      <h1 class="anim" style="--d:1">A trabajar: tres usos y dos límites</h1>
+      <ul class="lista anim" style="--d:2">
+        <li>Con tus palabras: cómo funciona y qué tipos hay.</li>
+        <li>Tres usos y dos límites de tu cargo, con ejemplos.</li>
+        <li>Al terminar: la ficha en una página, sin datos reales.</li>
+      </ul>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Te trabaste? Escribe tu duda en el chat.</span></div>
+    </div>
+    <div class="cuenta anim" style="--d:2" data-minutos="15" data-rotulo="Entrega 1" data-sonido></div>
+  </div>
+  <aside class="notas"><p>Abre las salas e inicia la cuenta (clic o tecla T). Pasa por las salas.</p><p>Cuando termine, avisa por difusión que pasen a la entrega 2.</p></aside>
+</section>
+
+<!-- 44 · A trabajar: entrega 2 -->
+<section class="slide" data-titulo="A trabajar: entrega 2" data-parte="Salas 1 · Entregas 1 y 2">
+  <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
+    <div class="col">
+      <p class="kicker anim">Salas · Entrega 2</p>
+      <h1 class="anim" style="--d:1">A trabajar: tu plantilla de prompt</h1>
+      <ul class="lista anim" style="--d:2">
+        <li>Versión 1 con [rol], [contexto], [tarea] y [formato].</li>
+        <li>Versión 2, respuesta final y dos líneas.</li>
+        <li>Últimos 5 minutos: revisión cruzada con los tres criterios.</li>
+      </ul>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Te trabaste? Escribe tu duda en el chat.</span></div>
+    </div>
+    <div class="cuenta anim" style="--d:2" data-minutos="25" data-rotulo="Entrega 2" data-sonido></div>
+  </div>
+  <aside class="notas"><p>Inicia esta cuenta cuando termine la de la entrega 1. Avisa por difusión cuando falten 5 minutos: es la revisión cruzada.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ PLENARIA 1 ═════════════════════════════ -->
+
+<!-- 45 · Plenaria 1 -->
+<section class="slide" data-titulo="Plenaria: entregas 1 y 2" data-parte="Plenaria 1">
+  <header class="cab"><p class="kicker">Plenaria · Entregas 1 y 2</p><h1>¿Qué descubrió tu sala?</h1></header>
+  <div class="grid-2 crece">
+    <article class="card tarjeta-q anim" style="--d:1"><span class="tq-ico">📝</span><p>¿Qué tarea elegiste para tu plantilla?</p></article>
+    <article class="card tarjeta-q anim" style="--d:2"><span class="tq-ico">🔧</span><p>¿Qué cambió de la versión 1 a la 2?</p></article>
+    <article class="card tarjeta-q anim" style="--d:3"><span class="tq-ico">🧭</span><p>¿Qué límite de la IA encontraste en tu cargo?</p></article>
+    <article class="card tarjeta-q anim" style="--d:4"><span class="tq-ico">🙋</span><p>¿Preguntas?</p></article>
+  </div>
+  <aside class="notas"><p>Pide dos o tres voluntarios que compartan pantalla. Repite con tus palabras lo que dijo cada uno.</p></aside>
+</section>
+
+<!-- 46 · Con la rúbrica: entrega 2 -->
+<section class="slide" data-titulo="Con la rúbrica: entrega 2" data-parte="Plenaria 1">
+  <header class="cab"><p class="kicker">Plenaria · Con la rúbrica</p><h1>¿Esta entrega llega a «logrado»?</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.15fr) minmax(0,1fr);--gap:26px;--alinea:stretch">
+    <article class="card col anim" style="--d:1">
+      <p class="mini-et">Entrega 2 · Lo que se revisa</p>
+      <div class="criterio"><p class="peso">45 %</p><p>¿Trae rol, contexto, tarea y formato marcados, y cada uno cumple su función?</p></div>
+      <div class="criterio"><p class="peso">45 %</p><p>¿La versión 2 corrige lo que falló y la respuesta se puede usar?</p></div>
+      <div class="criterio"><p class="peso">10 %</p><p>¿Está libre de datos reales?</p></div>
+    </article>
+    <article class="card col anim" style="--d:2">
+      <p class="mini-et">Cómo lo hacemos</p>
+      <ol class="pasos-v">
+        <li><p><b>Una persona comparte</b> su entrega en pantalla.</p></li>
+        <li><p><b>El grupo vota</b> cada criterio: logrado, parcial o no logrado.</p></li>
+        <li><p><b>Decimos qué le falta</b> para llegar a logrado.</p></li>
+      </ol>
+    </article>
+  </div>
+  <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>Vota en el chat: L, P o N para cada criterio.</span></div>
+  <aside class="notas"><p>Es la misma rúbrica con que se corrige en el aula: logrado vale 100 %, parcial 60 % y no logrado 0 %. Se aprueba con 60 puntos.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ RECESO ═════════════════════════════ -->
+
+<!-- 47 · Receso -->
+<section class="slide centrada" data-titulo="Receso" data-parte="Receso">
+  <p class="kicker anim">Receso · <span data-min="Receso" data-unidad="minutos">20 minutos</span></p>
+  <h1 class="titulo-xl anim" style="--d:1">Volvemos en…</h1>
+  <div class="cuenta grande anim" style="--d:2" data-bloque="Receso" data-rotulo="Receso" data-sonido></div>
+  <p class="lead anim" style="--d:3">Al volver: parámetros de generación y validación de resultados</p>
+  <aside class="notas"><p>Inicia la cuenta (clic o tecla T), di que vuelven a las 20:05 y deja esta lámina a la vista.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ TEMA 3 ═════════════════════════════ -->
+
+<!-- 48 · Portadilla del tema 3 -->
+<section class="slide seccion" data-titulo="Tema 3 · Parámetros de generación" data-parte="Tema 3 · Parámetros de generación">
+  <img class="fondo-img tenue" src="img/relleno-parametros.jpg" alt="">
+  <div class="sec-cont">
+    <p class="sec-num no-pptx anim" aria-hidden="true">04</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Tema 3 de 4 · Aprendizaje esperado 3</p>
+      <h1 class="titulo-xl anim" style="--d:2">Parámetros de generación</h1>
+      <p class="lead anim" style="--d:3">Qué cambia la respuesta, además de tus palabras</p>
+    </div>
+  </div>
+</section>
+
+<!-- 49 · Pregunta: ¿por qué responde distinto? -->
+<section class="slide pregunta-sola" data-titulo="¿Por qué la IA te responde distinto si le pides lo mismo?" data-parte="Tema 3 · Parámetros de generación">
+  <div class="ps">
+    <p class="ps-signo no-pptx" aria-hidden="true">?</p>
+    <h1 class="ps-q anim">¿Por qué la IA te responde distinto si le pides lo mismo?</h1>
+    <p class="ps-chat anim" style="--d:1"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+  </div>
+  <aside class="notas"><p>Antes de explicar: que respondan en el chat.</p><p>Cuenta el caso de Camila: pidió dos veces a Gemini «tres asuntos para un correo de seguimiento de pago» y recibió dos listas distintas. No es un error: es parte de cómo funcionan estos modelos.</p></aside>
+</section>
+
+<!-- 50 · ¿Qué es un parámetro? -->
+<section class="slide" data-titulo="¿Qué es un parámetro de generación?" data-parte="Tema 3 · Parámetros de generación">
+  <div class="split">
+    <figure class="media alta hud anim"><img src="img/relleno-camara.jpg" alt="Imagen provisoria: una cámara con sus perillas"></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">Tema 3 · Parámetros</p>
+      <h1 class="anim" style="--d:2">¿Qué es un parámetro de generación?</h1>
+      <p class="lead anim" style="--d:3">Un ajuste que cambia <b>cómo</b> el modelo produce la respuesta, sin tocar tu prompt.</p>
+      <p class="txt anim" style="--d:4">Como en una cámara: la escena es la misma, pero la foto cambia según cómo la configures. 📷</p>
+      <div class="banda anim" style="--d:5"><span class="ico-b">💡</span><p>Tu prompt es lo principal. La configuración y el azar también cambian lo que recibes.</p></div>
+    </div>
+  </div>
+  <p class="fuente">Fuentes: Google (2026), «Estrategias de diseño de instrucciones»; OpenAI (s. f.-a), «API reference».</p>
+  <aside class="notas"><p>Por eso dos personas que escriben el mismo pedido pueden recibir respuestas distintas.</p><p>Hoy trabajamos tres: temperatura, longitud e iteración.</p></aside>
+</section>
+
+<!-- 51 · Tres ajustes -->
+<section class="slide" data-titulo="Tres ajustes que cambian la respuesta" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Tema 3 · Los tres ajustes</p><h1>Tres ajustes que cambian la respuesta</h1></header>
+  <div class="crece centro">
+  <table class="tabla amplia anim" style="--d:1">
+    <thead><tr><th>Ajuste</th><th>Qué controla</th><th>Dónde se ajusta</th></tr></thead>
+    <tbody>
+      <tr><td><p class="tp-n">🌡️ Temperatura</p></td><td>Cuánto azar hay al elegir cada palabra.</td><td class="ej">Solo en entornos como Google AI Studio o la API.</td></tr>
+      <tr><td><p class="tp-n">📏 Longitud</p></td><td>Cuánto escribe el modelo.</td><td class="ej">En cualquier chat: «en 50 palabras», «en tres viñetas».</td></tr>
+      <tr><td><p class="tp-n">🔁 Iteración</p></td><td>Pedir otra respuesta y compararla.</td><td class="ej">En cualquier chat: regenerar o pegar el mismo prompt en una conversación nueva.</td></tr>
+    </tbody>
+  </table>
+  <div class="banda anim" style="--d:2"><span class="ico-b">💡</span><p>Para tu entrega basta una app de chat gratuita: <b>la longitud y la iteración</b> funcionan en cualquiera.</p></div>
+  </div>
+  <p class="fuente">Fuentes: Google (2026), «Estrategias de diseño de instrucciones»; Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot».</p>
+  <aside class="notas"><p>En las apps de chat gratuitas, como Gemini o ChatGPT, no hay control de temperatura. La entrega 3 acepta longitud, iteración o temperatura si la herramienta la tiene.</p></aside>
+</section>
+
+<!-- 52 · Temperatura -->
+<section class="slide" data-titulo="Temperatura: cuánto se arriesga" data-parte="Tema 3 · Parámetros de generación">
+  <figure class="media-der"><img src="img/relleno-temperatura.jpg" alt="Imagen provisoria: un dial de temperatura de baja a alta"></figure>
+  <div class="col ancho-txt">
+    <p class="kicker anim">Tema 3 · Temperatura</p>
+    <h1 class="anim" style="--d:1">Temperatura: cuánto se arriesga</h1>
+    <p class="lead anim" style="--d:2"><b>Baja:</b> respuestas enfocadas y parecidas. <b>Alta:</b> más variadas, y también más opciones que no sirven.</p>
+    <div class="destacado anim" style="--d:3"><svg class="i"><use href="#i-info"/></svg><p>En los modelos más nuevos <b>la fija el proveedor</b>, y en las apps de chat no hay control.</p></div>
+    <p class="humor anim" style="--d:4">😄 Subirla no le enseña nada nuevo: solo se arriesga más al elegir las palabras.</p>
+  </div>
+  <p class="fuente">Fuentes: Google (2026); OpenAI (s. f.-a); Anthropic (2026).</p>
+  <aside class="notas"><p>Ejemplo de Andrés (ficticio): nombres para la campaña de orden de la bodega. Con temperatura baja salen nombres seguros y parecidos; con alta, ideas variadas, algunas que no calzan. Para una lluvia de ideas sirve; para el reporte de stock, no.</p><p>Google indica que Gemini 4 y Gemini 3.6 en adelante ignoran la temperatura; Anthropic dejó solo los valores predeterminados desde Claude 4.7. Si quieres mostrarla, Google AI Studio la tiene con un modelo anterior a Gemini 3.6 (mayores de 18 años y solo datos de prueba).</p></aside>
+</section>
+
+<!-- 53 · Mito o realidad (parámetros) -->
+<section class="slide" data-titulo="¿Mito o realidad? Parámetros" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Interactivo · Vota en el chat: 👍 realidad o 👎 mito</p><h1>¿Mito o realidad?</h1></header>
+  <div class="grid-3 crece">
+    <article class="card contra-reloj anim" style="--d:1" data-segundos="15">
+      <p class="mini-et">Afirmación 1</p>
+      <p class="frase">«Si subo la temperatura en cualquier app, la respuesta cambia.»</p>
+      <div class="respuesta" hidden><p class="veredicto-chip chip-no">Mito</p><p class="explica">En las apps de chat no hay ese control, y en muchos modelos nuevos el valor se ignora.</p></div>
+    </article>
+    <article class="card contra-reloj anim" style="--d:2" data-segundos="15">
+      <p class="mini-et">Afirmación 2</p>
+      <p class="frase">«Si pido "en 50 palabras", serán exactamente 50.»</p>
+      <div class="respuesta" hidden><p class="veredicto-chip chip-no">Mito</p><p class="explica">La instrucción orienta, no corta: puede pasarse o quedarse corta. Revisa.</p></div>
+    </article>
+    <article class="card contra-reloj anim" style="--d:3" data-segundos="15">
+      <p class="mini-et">Afirmación 3</p>
+      <p class="frase">«El mismo prompt puede darme respuestas distintas.»</p>
+      <div class="respuesta" hidden><p class="veredicto-chip chip-si">Realidad</p><p class="explica">La generación tiene azar. Por eso conviene comparar antes de elegir.</p></div>
+    </article>
+  </div>
+  <p class="fuente">Fuentes: Google (2026); Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot».</p>
+  <aside class="notas"><p>Igual que en el tema 1: clic en el reloj de cada afirmación, 15 segundos para votar con 👍 o 👎 y la respuesta aparece sola.</p></aside>
+</section>
+
+<!-- 54 · Longitud -->
+<section class="slide" data-titulo="Longitud: el tope corta, la instrucción orienta" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Tema 3 · Longitud</p><h1>Longitud: el tope corta, la instrucción orienta</h1></header>
+  <div class="grid-2 crece">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-scissors"/></svg></span><h3>El tope corta</h3><p>Un máximo de salida en AI Studio o en la API. Si es muy bajo, la respuesta queda cortada a mitad de frase.</p></article>
+    <article class="card tarjeta-ico clave anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-pen-line"/></svg></span><h3>La instrucción orienta</h3><p>En cualquier chat: «en 50 palabras», «en tres viñetas». Intenta ajustarse, pero puede pasarse: revisa.</p></article>
+  </div>
+  <div class="banda anim" style="--d:3"><span class="ico-b">📐</span><p><b>El largo depende de dónde se lee:</b> un aviso de WhatsApp, 2 o 3 líneas; un resumen para el equipo, 5 a 8 viñetas.</p></div>
+  <p class="fuente">Fuentes: Google (2026); Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot».</p>
+  <aside class="notas"><p>Ejemplo de Camila (ficticio): necesita el resumen de un contrato para la columna «Observaciones» de su planilla, donde caben dos líneas. Pide «un resumen» y recibe tres párrafos; luego pide «máximo 30 palabras, en una sola frase».</p></aside>
+</section>
+
+<!-- 55 · Iteración -->
+<section class="slide" data-titulo="Iteración: regenerar o ajustar" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Tema 3 · Iteración</p><h1>Iteración: regenerar o ajustar</h1></header>
+  <div class="grid-2 crece">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-refresh-cw"/></svg></span><h3>Regenerar</h3><p>No cambias nada. Ves la variación natural del modelo y eliges entre opciones.</p></article>
+    <article class="card tarjeta-ico clave anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-pen-line"/></svg></span><h3>Iterar con un ajuste</h3><p>Cambias una sola parte del prompt —el largo, el tono o una restricción— y vuelves a pedir.</p></article>
+  </div>
+  <p class="aviso anim" style="--d:3"><svg class="i"><use href="#i-info"/></svg><span>Cada prueba, en una conversación nueva: así la respuesta anterior no influye.</span></p>
+  <p class="fuente">Fuentes: Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot»; Google (s. f.-b).</p>
+  <aside class="notas"><p>Ejemplo de Andrés (ficticio): tiene un buen prompt para el aviso de inventario. Regenera dos veces y se queda con la versión que pone la hora en la primera línea, porque su equipo lee el grupo en el celular.</p></aside>
+</section>
+
+<!-- 56 · ¿Precisión o creatividad? -->
+<section class="slide" data-titulo="¿Precisión o creatividad?" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Interactivo · Vota en el chat: A, B o C</p><h1>Rosa clasifica mensajes en cuatro categorías fijas: ¿qué le pide a la IA?</h1></header>
+  <article class="card contra-reloj votacion crece anim" style="--d:1" data-segundos="20">
+    <div class="opciones">
+      <button type="button" class="opcion"><span class="op-l">A</span><span class="op-t">«Sé creativa e inventa las categorías que te parezcan.»</span></button>
+      <button type="button" class="opcion" data-correcta><span class="op-l">B</span><span class="op-t">«Usa solo estas cuatro categorías; si un mensaje no calza, ponlo en Otro.»</span></button>
+      <button type="button" class="opcion"><span class="op-l">C</span><span class="op-t">«Propón cinco formas distintas de clasificar.»</span></button>
+    </div>
+    <div class="respuesta" hidden><p class="veredicto-chip chip-si">La B</p><p class="explica">Clasificar en categorías fijas es una tarea de precisión: la instrucción limita las opciones y la hace consistente.</p></div>
+  </article>
+  <p class="fuente">Fuente: Google (2026), «Estrategias de diseño de instrucciones».</p>
+  <aside class="notas"><p>Rosa es secretaria de un centro médico (ficticia). Sin control de temperatura, orientas hacia la precisión o la creatividad con la instrucción.</p><p>Lee las opciones, inicia el reloj (clic o T) y marca la que eligió la mayoría.</p></aside>
+</section>
+
+<!-- 57 · Primero el objetivo -->
+<section class="slide" data-titulo="Primero el objetivo, después el ajuste" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Tema 3 · Configurar según la tarea</p><h1>Primero el objetivo, después el ajuste</h1></header>
+  <div class="etapas crece">
+    <article class="card etapa anim" style="--d:1"><p class="etapa-n">1</p><h3>¿Hay una respuesta correcta?</h3><p class="txt">Datos, fechas o categorías: busca precisión y pide usar solo el texto que entregas.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa anim" style="--d:2"><p class="etapa-n">2</p><h3>¿Dónde se va a leer?</h3><p class="txt">Un mensaje, un correo o un documento: de ahí sale el largo.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa clave anim" style="--d:3"><p class="etapa-n">3</p><h3>¿Te sirve elegir entre opciones?</h3><p class="txt">Regenera o pide varias versiones y quédate con una.</p><p class="etapa-nota">👉 En tu entrega 3 escribes el objetivo y por qué elegiste el parámetro.</p></article>
+  </div>
+  <p class="fuente">Fuentes: Google (2026); OpenAI (s. f.-a).</p>
+  <aside class="notas"><p>Ejemplo de justificación (Andrés, ficticio): «Para resumir el reporte de stock usé una instrucción de precisión y un máximo de seis viñetas, porque las cifras tienen que ser exactas y mi jefatura lo lee en el celular».</p></aside>
+</section>
+
+<!-- 58 · Tu entrega 3 -->
+<section class="slide" data-titulo="Tu entrega 3" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Tema 3 · Lo usas en tu entrega</p><h1>Tu entrega 3: la configuración de una tarea de tu cargo</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.12fr) minmax(0,1fr);--gap:26px;--alinea:stretch">
+    <article class="card col anim" style="--d:1">
+      <p class="mini-et">Lo que entregas</p>
+      <p class="entrega-txt">Una tabla con la misma consigna en dos configuraciones de temperatura, longitud o iteración, las dos salidas, cuál eliges y por qué. Arriba de la tabla va el objetivo y por qué elegiste ese parámetro. Súbela en PDF o Word, en una página.</p>
+      <p class="donde-aula"><svg class="i"><use href="#i-upload"/></svg><span>Aula · Tema 3 · Entrega y revisión docente</span></p>
+    </article>
+    <article class="card col anim" style="--d:2">
+      <p class="mini-et">Cómo se evalúa</p>
+      <div class="criterio"><p class="peso">45 %</p><p>El objetivo y el parámetro, con su porqué.</p></div>
+      <div class="criterio"><p class="peso">45 %</p><p>Dos salidas de la misma consigna y una elección concreta.</p></div>
+      <div class="criterio"><p class="peso">10 %</p><p>Sin datos reales.</p></div>
+    </article>
+  </div>
+  <aside class="notas"><p>Texto del aula, tal cual: práctica evaluada «La configuración de una tarea de tu cargo», en el tema 3.</p><p>Entre las dos salidas cambia solo el parámetro; «se lee mejor» no basta como razón.</p></aside>
+</section>
+
+<!-- 59 · Ejemplo de la entrega 3 (por completar) -->
+<section class="slide" data-titulo="Ejemplo: la misma consigna, dos configuraciones" data-parte="Tema 3 · Parámetros de generación">
+  <header class="cab"><p class="kicker">Tema 3 · Ejemplo antes de las salas</p><h1>La misma consigna, dos configuraciones</h1></header>
+  <div class="por-completar crece anim" style="--d:1">
+    <p class="pc-chip"><svg class="i"><use href="#i-pencil"/></svg>Espacio por completar</p>
+    <p class="pc-que">El aviso de inventario de Andrés (ficticio), pedido en Gemini con dos largos, cada uno en una conversación nueva.</p>
+    <ul class="lista">
+      <li>El objetivo y por qué elige la longitud.</li>
+      <li>La consigna y las dos salidas reales, en la tabla de la entrega.</li>
+      <li>Cuál elige y la diferencia concreta que lo decide.</li>
+    </ul>
+  </div>
+  <div class="chat anim" style="--d:2"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Cuál elegirías tú? Escríbelo en el chat.</span></div>
+  <aside class="notas"><p>Por completar con capturas reales. Mientras tanto, hazlo en vivo en Gemini: la misma consigna con «máximo 40 palabras» y con «máximo 120 palabras», cada una en una conversación nueva.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ TEMA 4 ═════════════════════════════ -->
+
+<!-- 60 · Portadilla del tema 4 -->
+<section class="slide seccion" data-titulo="Tema 4 · Validación de resultados" data-parte="Tema 4 · Validación de resultados">
+  <img class="fondo-img tenue" src="img/relleno-validacion.jpg" alt="">
+  <div class="sec-cont">
+    <p class="sec-num no-pptx anim" aria-hidden="true">05</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Tema 4 de 4 · Aprendizaje esperado 4</p>
+      <h1 class="titulo-xl anim" style="--d:2">Validación de resultados</h1>
+      <p class="lead anim" style="--d:3">Revisar con fuentes antes de usar lo que entrega la IA</p>
+    </div>
+  </div>
+</section>
+
+<!-- 61 · Pregunta: ¿cómo sabes si es cierto? -->
+<section class="slide pregunta-sola" data-titulo="¿Cómo sabes si lo que te dijo la IA es cierto?" data-parte="Tema 4 · Validación de resultados">
+  <div class="ps">
+    <p class="ps-signo no-pptx" aria-hidden="true">?</p>
+    <h1 class="ps-q anim">¿Cómo sabes si lo que te dijo la IA es cierto?</h1>
+    <p class="ps-chat anim" style="--d:1"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+  </div>
+  <aside class="notas"><p>Recoge respuestas. Si alguien dice «le pregunto si está segura», guárdalo para la lámina de mantener, corregir o descartar.</p></aside>
+</section>
+
+<!-- 62 · Bien escrita no significa verificada -->
+<section class="slide" data-titulo="Bien escrita no significa verificada" data-parte="Tema 4 · Validación de resultados">
+  <figure class="media-der"><img src="img/desafio-alucinacion.jpg" alt="Robot muy seguro frente a una pizarra con datos inventados"></figure>
+  <div class="col ancho-txt">
+    <p class="kicker anim">Tema 4 · Por qué validar</p>
+    <h1 class="anim" style="--d:1">Bien escrita no significa verificada</h1>
+    <p class="lead anim" style="--d:2">El modelo produce texto <b>plausible</b>, no verdades. Lo inventado sale con la misma seguridad que lo correcto.</p>
+    <div class="destacado anim" style="--d:3"><svg class="i"><use href="#i-shield-check"/></svg><p>Úsala como <b>primer borrador</b>, no como fuente final.</p></div>
+    <p class="humor anim" style="--d:4">😄 Una cifra con decimales también puede ser inventada.</p>
+  </div>
+  <p class="fuente">Fuentes: National Institute of Standards and Technology (2024); OpenAI (2026), «¿Dice ChatGPT la verdad?».</p>
+  <aside class="notas"><p>Caso ficticio del aula: Marcela, del área legal de una empresa de transportes, pidió fallos que apoyaran a la empresa y recibió cuatro, con número y fecha. Preguntó si eran reales y el asistente dijo que sí. Dos no existían y la empresa tuvo que retirar el informe.</p><p>El caso real ya lo vimos: Mata v. Avianca (2023).</p></aside>
+</section>
+
+<!-- 63 · Cuatro errores -->
+<section class="slide" data-titulo="Cuatro errores que buscas" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Interactivo · Dilo en el chat antes de que gire</p><h1>Cuatro errores que buscas</h1></header>
+  <div class="grid-4 crece">
+    <button type="button" class="giro anim" style="--d:1"><span class="giro-int">
+      <span class="cara frente"><span class="giro-ico">🎭</span><span class="giro-t">Alucinación</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span>
+      <span class="cara dorso"><span class="giro-t">Alucinación</span><span class="giro-d">Datos, citas o fuentes inventadas, dichas con seguridad.</span></span>
+    </span></button>
+    <button type="button" class="giro anim" style="--d:2"><span class="giro-int">
+      <span class="cara frente"><span class="giro-ico">⚖️</span><span class="giro-t">Sesgo</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span>
+      <span class="cara dorso"><span class="giro-t">Sesgo</span><span class="giro-d">Estereotipos o una sola mirada, como si fuera la única.</span></span>
+    </span></button>
+    <button type="button" class="giro anim" style="--d:3"><span class="giro-int">
+      <span class="cara frente"><span class="giro-ico">📅</span><span class="giro-t">Desactualización</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span>
+      <span class="cara dorso"><span class="giro-t">Desactualización</span><span class="giro-d">Da por vigente algo que cambió: montos, normas, horarios.</span></span>
+    </span></button>
+    <button type="button" class="giro anim" style="--d:4"><span class="giro-int">
+      <span class="cara frente"><span class="giro-ico">📄</span><span class="giro-t">No sigue el texto</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span>
+      <span class="cara dorso"><span class="giro-t">No sigue el texto</span><span class="giro-d">Agrega, omite o cambia algo del texto que le diste.</span></span>
+    </span></button>
+  </div>
+  <p class="fuente">Fuentes: National Institute of Standards and Technology (2024); OpenAI (2026), «¿Dice ChatGPT la verdad?».</p>
+  <aside class="notas"><p>Pide la definición en el chat y gira cada tarjeta cuando lleguen dos o tres respuestas.</p><p>Alucinación: el NIST la llama confabulación. Sesgo: UNESCO (2024) encontró estereotipos de género en historias generadas. Desactualización: viene de la fecha de corte.</p></aside>
+</section>
+
+<!-- 64 · Encuentra los errores -->
+<section class="slide" data-titulo="Encuentra los errores" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Interactivo · Ejemplo ficticio</p><h1>Encuentra los errores</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.4fr) minmax(0,1fr);--gap:30px;--alinea:center">
+    <div class="caja-codigo respuesta-ia anim" style="--d:1">
+      <p class="cc-cab">Respuesta que recibió Camila</p>
+      <p class="cc-cod">«El registro de facturas lo lleva la secretaria del gerente. De cada factura se anotan el número, la fecha, el proveedor y el monto. Según el estudio "Oficinas Ordenadas 2019", el 87 % de las empresas pierde al menos una factura al año. Para pasar a pesos los montos en UF, considera que la UF vale $28.000. Las mujeres suelen destacar en este trabajo por su paciencia y orden. Te recomiendo además inscribirte en un curso de contabilidad avanzada.»</p>
+    </div>
+    <div class="col">
+      <p class="lead anim" style="--d:2">Camila preguntó cómo llevar el registro de facturas.</p>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Qué no usarías? Escríbelo en el chat.</span></div>
+      <button class="btn anim" style="--d:4" type="button" data-popup="errores"><svg class="i"><use href="#i-eye"/></svg><span>Ver los cuatro problemas</span></button>
+    </div>
+  </div>
+  <aside class="notas"><p>Ejemplo ficticio del tema 4 del aula; los datos son inventados a propósito.</p><p>Los cuatro problemas: el estudio con nombre, año y porcentaje (dato inventado); el valor de la UF (cambia todos los días); «la secretaria» y «las mujeres destacan por su paciencia» (sesgo); el curso de contabilidad (no responde a lo pedido). Lo que sirve: los datos que se anotan de cada factura.</p></aside>
+</section>
+
+<!-- 65 · ¿Qué tipo de error es? -->
+<section class="slide" data-titulo="¿Qué tipo de error es?" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Interactivo · Vota en el chat: A, B o C</p><h1>El reporte dice 120 cajas y el resumen dice 210. ¿Qué tipo de error es?</h1></header>
+  <article class="card contra-reloj votacion crece anim" style="--d:1" data-segundos="20">
+    <div class="opciones">
+      <button type="button" class="opcion"><span class="op-l">A</span><span class="op-t">Sesgo</span></button>
+      <button type="button" class="opcion"><span class="op-l">B</span><span class="op-t">Desactualización</span></button>
+      <button type="button" class="opcion" data-correcta><span class="op-l">C</span><span class="op-t">No siguió el texto: cambió un dato</span></button>
+    </div>
+    <div class="respuesta" hidden><p class="veredicto-chip chip-si">La C</p><p class="explica">El dato correcto estaba en el reporte. Se detecta comparando con el original, línea por línea.</p></div>
+  </article>
+  <p class="fuente">Fuente: National Institute of Standards and Technology (2024).</p>
+  <aside class="notas"><p>Andrés (ficticio) pidió resumir el reporte de stock. Cuando el error está en un texto que tú entregaste, no necesitas otra fuente: tu texto es la referencia.</p></aside>
+</section>
+
+<!-- 66 · ¿Es confiable esta fuente? -->
+<section class="slide" data-titulo="¿Es confiable esta fuente?" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Tema 4 · Fuentes confiables</p><h1>¿Es confiable esta fuente?</h1></header>
+  <div class="crece centro">
+  <table class="tabla amplia anim" style="--d:1">
+    <thead><tr><th>Criterio</th><th>Pregunta</th><th>Señal de confianza</th></tr></thead>
+    <tbody>
+      <tr><td><p class="tp-n">👤 Autoría</p></td><td>¿Quién publica y sabe de esto?</td><td class="ej">Un organismo o una persona identificable, con experiencia en el tema.</td></tr>
+      <tr><td><p class="tp-n">💰 Interés</p></td><td>¿Gana algo con que le creas?</td><td class="ej">No vende lo que recomienda, o lo dice con claridad.</td></tr>
+      <tr><td><p class="tp-n">📜 Origen</p></td><td>¿Es la fuente original?</td><td class="ej">La norma, el documento o el sitio del organismo.</td></tr>
+      <tr><td><p class="tp-n">📅 Fecha</p></td><td>¿Está vigente?</td><td class="ej">Tiene fecha y es reciente para un dato que cambia.</td></tr>
+      <tr><td><p class="tp-n">🔗 Independencia</p></td><td>¿Lo confirman otras?</td><td class="ej">Otras fuentes sin relación entre sí dicen lo mismo.</td></tr>
+    </tbody>
+  </table>
+  <div class="banda anim" style="--d:2"><span class="ico-b">👀</span><p>Un sitio que se ve profesional no prueba nada: logos y dominios se imitan.</p></div>
+  </div>
+  <p class="fuente">Fuentes: Caulfield (2019); Wineburg y McGrew (2018).</p>
+  <aside class="notas"><p>La independencia es la clave de la entrega 4: dos páginas que repiten lo mismo cuentan como una.</p></aside>
+</section>
+
+<!-- 67 · Lectura lateral -->
+<section class="slide" data-titulo="Lectura lateral" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Tema 4 · Como los verificadores</p><h1>Lectura lateral: sal del sitio para evaluarlo</h1><p class="lead">Los verificadores profesionales no leen la página de arriba abajo: abren otras pestañas.</p></header>
+  <div class="crece centro">
+  <div class="pipeline anim" style="--d:2">
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-hand"/></svg></span><p class="pipe-t">Detente</p><p class="pipe-d">No te quedes leyendo la página que te dio la IA</p></div>
+    <div class="flecha" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso"><span class="pipe-ico"><svg class="i"><use href="#i-search"/></svg></span><p class="pipe-t">Abre otra pestaña</p><p class="pipe-d">Busca quién está detrás y qué dicen otros de esa fuente</p></div>
+    <div class="flecha" style="--d:1" aria-hidden="true"><i></i></div>
+    <div class="pipe-paso final"><span class="pipe-ico"><svg class="i"><use href="#i-circle-check"/></svg></span><p class="pipe-t">Vuelve si te da confianza</p><p class="pipe-d">Si no, busca el dato en el organismo que corresponde</p></div>
+  </div>
+  <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Te ha pasado que un sitio serio resultó ser otra cosa? Cuéntalo en el chat.</span></div>
+  </div>
+  <p class="fuente">Fuentes: Wineburg y McGrew (2018); Caulfield (2019).</p>
+  <aside class="notas"><p>Ejemplo de Andrés (ficticio): un sitio con recomendaciones de seguridad para bodegas que se veía serio era de una empresa que vende fajas lumbares. Buscó la información en el organismo público que corresponde.</p></aside>
+</section>
+
+<!-- 68 · SIFT -->
+<section class="slide fondo-der" data-titulo="Método SIFT" data-parte="Tema 4 · Validación de resultados">
+  <img class="fondo-img" src="img/relleno-sift.jpg" alt="">
+  <div class="velo-izq"></div>
+  <div class="col col-izq">
+    <p class="kicker anim">Tema 4 · Cuatro movimientos</p>
+    <h1 class="titulo-xl anim" style="--d:1">Método SIFT</h1>
+    <p class="lead anim" style="--d:2">Sirve para lo que circula en internet y para cada dato que te da la IA.</p>
+    <div class="sigla">
+      <div class="sigla-fila anim" style="--d:3"><span class="sigla-l">S</span><p><b>Stop</b> · detente antes de usar o compartir</p></div>
+      <div class="sigla-fila anim" style="--d:4"><span class="sigla-l">I</span><p><b>Investigate</b> · investiga quién está detrás</p></div>
+      <div class="sigla-fila clave anim" style="--d:5"><span class="sigla-l">F</span><p><b>Find</b> · busca una mejor cobertura</p></div>
+      <div class="sigla-fila anim" style="--d:6"><span class="sigla-l">T</span><p><b>Trace</b> · rastrea hasta el original</p></div>
+    </div>
+  </div>
+  <p class="fuente">Fuente: Caulfield (2019), «SIFT (The four moves)».</p>
+  <aside class="notas"><p>Ejemplo de Rosa (ficticio): recibe un requisito para un examen médico. Se detiene, ve que el asistente citó un blog sin autor, encuentra la indicación en el sitio del laboratorio y en el del centro, y al rastrear descubre que el blog omitía una excepción.</p></aside>
+</section>
+
+<!-- 69 · Mantener, corregir o descartar -->
+<section class="slide" data-titulo="Mantener, corregir o descartar" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Tema 4 · Tu decisión</p><h1>Mantener, corregir o descartar</h1></header>
+  <div class="crece centro">
+  <table class="tabla amplia anim" style="--d:1">
+    <thead><tr><th>Lo que encontraste</th><th>Qué haces</th></tr></thead>
+    <tbody>
+      <tr><td>Dos fuentes confiables confirman el dato</td><td><b>Mantener</b>, y citas la fuente si corresponde</td></tr>
+      <tr><td>Las fuentes dicen otra cosa</td><td><b>Corregir</b> con el dato de la fuente original</td></tr>
+      <tr><td>Las fuentes no coinciden entre sí</td><td>Buscar la original o dejarlo fuera hasta aclararlo</td></tr>
+      <tr><td>No encuentras ninguna fuente</td><td><b>Descartar</b>, o marcarlo «no verificado» si es indispensable</td></tr>
+    </tbody>
+  </table>
+  <div class="banda anim" style="--d:2"><span class="ico-b">🚫</span><p>Preguntarle «¿estás seguro?» no es verificar: puede repetir el error con la misma seguridad.</p></div>
+  </div>
+  <p class="fuente">Fuentes: OpenAI (2026), «¿Dice ChatGPT la verdad?»; Caulfield (2019).</p>
+  <aside class="notas"><p>Es la columna «decisión» de la entrega 4. Ejemplo de Andrés (ficticio): un dato confirmado en dos fuentes se mantiene; uno desactualizado se corrige con la norma vigente; un porcentaje sin origen se borra.</p></aside>
+</section>
+
+<!-- 70 · Tu entrega 4 -->
+<section class="slide" data-titulo="Tu entrega 4" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Tema 4 · Lo usas en tu entrega</p><h1>Tu entrega 4: valida antes de usarlo en tu trabajo</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.12fr) minmax(0,1fr);--gap:26px;--alinea:stretch">
+    <article class="card col anim" style="--d:1">
+      <p class="mini-et">Lo que entregas</p>
+      <p class="entrega-txt">Una respuesta de IA sobre un tema de tu trabajo, una tabla con dos afirmaciones contrastadas en dos fuentes cada una, tu decisión y la versión corregida. Júntalo todo y súbelo en PDF o Word, en una página.</p>
+      <p class="donde-aula"><svg class="i"><use href="#i-upload"/></svg><span>Aula · Tema 4 · Entrega y revisión docente</span></p>
+    </article>
+    <article class="card col anim" style="--d:2">
+      <p class="mini-et">Cómo se evalúa</p>
+      <div class="criterio"><p class="peso">45 %</p><p>Al menos un error, dato sin respaldo o sesgo concreto.</p></div>
+      <div class="criterio"><p class="peso">45 %</p><p>Dos fuentes con enlace por afirmación y una versión corregida.</p></div>
+      <div class="criterio"><p class="peso">10 %</p><p>Sin datos reales.</p></div>
+    </article>
+  </div>
+  <aside class="notas"><p>Texto del aula, tal cual: práctica evaluada «Valida antes de usarlo en tu trabajo», en el tema 4.</p><p>La consulta tiene que tener respuesta en fuentes públicas y no necesitar datos de personas ni de la empresa.</p></aside>
+</section>
+
+<!-- 71 · Ejemplo de la entrega 4 (por completar) -->
+<section class="slide" data-titulo="Ejemplo: una respuesta validada" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Tema 4 · Ejemplo antes de las salas</p><h1>Una respuesta validada, paso a paso</h1></header>
+  <div class="por-completar crece anim" style="--d:1">
+    <p class="pc-chip"><svg class="i"><use href="#i-pencil"/></svg>Espacio por completar</p>
+    <p class="pc-que">Una consulta real a Gemini sobre un trámite o un requisito, con respuesta en fuentes públicas.</p>
+    <ul class="lista">
+      <li>Dos afirmaciones, cada una con dos fuentes independientes y su enlace.</li>
+      <li>El error, el dato sin respaldo o el sesgo que se encontró.</li>
+      <li>La decisión sobre cada una y la versión corregida.</li>
+    </ul>
+  </div>
+  <div class="chat anim" style="--d:2"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Qué afirmación revisarías primero? Escríbelo en el chat.</span></div>
+  <aside class="notas"><p>Por completar con una respuesta real y fuentes leídas. Mientras tanto, hazlo en vivo con una consulta que proponga el grupo.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ SALAS 2 ═════════════════════════════ -->
+
+<!-- 72 · Portadilla de salas 2 -->
+<section class="slide seccion" data-titulo="Salas 2 · Entregas 3 y 4" data-parte="Salas 2 · Entregas 3 y 4">
+  <img class="fondo-img tenue" src="img/actividad.jpg" alt="">
+  <div class="sec-cont">
+    <p class="sec-num no-pptx anim" aria-hidden="true">06</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Manos a la obra · En salas</p>
+      <h1 class="titulo-xl anim" style="--d:2">Entregas 3 y 4</h1>
+      <p class="lead anim" style="--d:3">Los roles rotan: otras personas facilitan, comparten y revisan</p>
+    </div>
+  </div>
+</section>
+
+<!-- 73 · Misión: entrega 3 -->
+<section class="slide" data-pie="no" data-titulo="Misión: entrega 3" data-parte="Salas 2 · Entregas 3 y 4">
+  <div class="mision">
+    <figure class="media hud anim"><img src="img/relleno-mision-3.jpg" alt="Imagen provisoria: una persona compara dos respuestas de IA"></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">Salas · Entrega 3 · Primero</p>
+      <h1 class="anim" style="--d:2">Misión: la configuración de una tarea</h1>
+      <ol class="pasos-num anim" style="--d:3">
+        <li><p>Elige una <b>tarea breve</b> de tu cargo y escribe su <b>objetivo</b> en una frase.</p></li>
+        <li><p>Elige un <b>parámetro</b> y di por qué calza con ese objetivo.</p></li>
+        <li><p>Envía la <b>misma consigna</b> en dos configuraciones, cada una en una <b>conversación nueva</b>.</p></li>
+        <li><p>Arma la tabla con la consigna, las configuraciones y las <b>dos salidas</b>.</p></li>
+        <li><p>Di <b>cuál eliges y por qué</b>, con una diferencia concreta.</p></li>
+      </ol>
+      <div class="acciones anim" style="--d:4">
+        <a class="btn" href="https://formacion.empoderatech.com/course/view.php?id=2" target="_blank" rel="noopener"><svg class="i"><use href="#i-graduation-cap"/></svg><span>Abrir el aula</span></a>
+        <a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a>
+      </div>
+      <p class="aviso"><svg class="i"><use href="#i-lock"/></svg><span>Solo datos de prueba: nada de nombres, RUT ni montos reales.</span></p>
+    </div>
+  </div>
+  <aside class="notas"><p>Meta en la sala: las dos salidas y la elección. En el chat sirven la longitud y la iteración; la temperatura, solo si la herramienta la tiene.</p></aside>
+</section>
+
+<!-- 74 · Misión: entrega 4 -->
+<section class="slide" data-pie="no" data-titulo="Misión: entrega 4" data-parte="Salas 2 · Entregas 3 y 4">
+  <div class="mision">
+    <figure class="media hud anim"><img src="img/relleno-mision-4.jpg" alt="Imagen provisoria: una persona revisa una respuesta de IA con dos fuentes abiertas"></figure>
+    <div class="col">
+      <p class="kicker anim" style="--d:1">Salas · Entrega 4 · Después</p>
+      <h1 class="anim" style="--d:2">Misión: valida antes de usarlo</h1>
+      <ol class="pasos-num anim" style="--d:3">
+        <li><p>Pregúntale a Gemini por un <b>tema de tu trabajo</b> con respuesta pública: un plazo, un requisito, una medida de seguridad.</p></li>
+        <li><p>Elige <b>dos afirmaciones</b> y contrasta cada una con <b>dos fuentes</b> independientes, con su enlace.</p></li>
+        <li><p>Señala al menos <b>un error, dato sin respaldo o sesgo</b>.</p></li>
+        <li><p>Decide: <b>mantener, corregir o descartar</b>.</p></li>
+        <li><p>Escribe la <b>versión corregida</b>, solo con lo verificado.</p></li>
+      </ol>
+      <div class="acciones anim" style="--d:4">
+        <a class="btn" href="https://formacion.empoderatech.com/course/view.php?id=2" target="_blank" rel="noopener"><svg class="i"><use href="#i-graduation-cap"/></svg><span>Abrir el aula</span></a>
+        <a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a>
+      </div>
+      <p class="aviso"><svg class="i"><use href="#i-lock"/></svg><span>Solo datos de prueba: nada de nombres, RUT ni montos reales.</span></p>
+    </div>
+  </div>
+  <aside class="notas"><p>Meta en la sala: la respuesta y una afirmación contrastada con sus dos fuentes. La segunda y la versión corregida se terminan después.</p></aside>
+</section>
+
+<!-- 75 · Plantillas de las entregas 3 y 4 (por completar) -->
+<section class="slide" data-titulo="Abre tus plantillas: entregas 3 y 4" data-parte="Salas 2 · Entregas 3 y 4">
+  <header class="cab"><p class="kicker">Salas · Entregas 3 y 4</p><h1>Abre tus plantillas de entrega</h1></header>
+  <div class="por-completar crece anim" style="--d:1">
+    <p class="pc-chip"><svg class="i"><use href="#i-pencil"/></svg>Espacio por completar</p>
+    <p class="pc-que">El enlace y el QR de la planilla de la entrega 3 y de la plantilla de la entrega 4.</p>
+    <ul class="lista">
+      <li>Entrega 3: objetivo, parámetro, consigna, dos configuraciones, dos salidas y la elección.</li>
+      <li>Entrega 4: respuesta, tabla de dos afirmaciones con dos fuentes, decisión y versión corregida.</li>
+    </ul>
+  </div>
+  <aside class="notas"><p>Por completar cuando existan la planilla de la entrega 3 y la plantilla de la 4. Mientras tanto, trabajan en un documento en blanco.</p></aside>
+</section>
+
+<!-- 76 · A trabajar: entrega 3 -->
+<section class="slide" data-titulo="A trabajar: entrega 3" data-parte="Salas 2 · Entregas 3 y 4">
+  <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
+    <div class="col">
+      <p class="kicker anim">Salas · Entrega 3</p>
+      <h1 class="anim" style="--d:1">A trabajar: dos configuraciones</h1>
+      <ul class="lista anim" style="--d:2">
+        <li>Objetivo y parámetro, arriba de la tabla.</li>
+        <li>Misma consigna, conversación nueva en cada prueba.</li>
+        <li>Al terminar: las dos salidas y tu elección.</li>
+      </ul>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Te trabaste? Escribe tu duda en el chat.</span></div>
+    </div>
+    <div class="cuenta anim" style="--d:2" data-minutos="20" data-rotulo="Entrega 3" data-sonido></div>
+  </div>
+  <aside class="notas"><p>Abre las salas e inicia la cuenta (clic o tecla T). Cuando termine, avisa por difusión que pasen a la entrega 4.</p></aside>
+</section>
+
+<!-- 77 · A trabajar: entrega 4 -->
+<section class="slide" data-titulo="A trabajar: entrega 4" data-parte="Salas 2 · Entregas 3 y 4">
+  <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
+    <div class="col">
+      <p class="kicker anim">Salas · Entrega 4</p>
+      <h1 class="anim" style="--d:1">A trabajar: valida tu respuesta</h1>
+      <ul class="lista anim" style="--d:2">
+        <li>Dos afirmaciones, dos fuentes cada una, con enlace.</li>
+        <li>Al menos un error, dato sin respaldo o sesgo.</li>
+        <li>Últimos 5 minutos: revisión cruzada con los tres criterios.</li>
+      </ul>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Te trabaste? Escribe tu duda en el chat.</span></div>
+    </div>
+    <div class="cuenta anim" style="--d:2" data-minutos="25" data-rotulo="Entrega 4" data-sonido></div>
+  </div>
+  <aside class="notas"><p>Inicia esta cuenta cuando termine la de la entrega 3. Avisa por difusión cuando falten 5 minutos.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ PLENARIA 2 ═════════════════════════════ -->
+
+<!-- 78 · Plenaria 2 -->
+<section class="slide" data-titulo="Plenaria: entregas 3 y 4" data-parte="Plenaria 2">
+  <header class="cab"><p class="kicker">Plenaria · Entregas 3 y 4</p><h1>¿Qué descubrió tu sala?</h1></header>
+  <div class="grid-2 crece">
+    <article class="card tarjeta-q anim" style="--d:1"><span class="tq-ico">🎛️</span><p>¿Qué parámetro elegiste y por qué?</p></article>
+    <article class="card tarjeta-q anim" style="--d:2"><span class="tq-ico">🔎</span><p>¿Qué error encontraste en la respuesta?</p></article>
+    <article class="card tarjeta-q anim" style="--d:3"><span class="tq-ico">📚</span><p>¿Qué fuente te sirvió más?</p></article>
+    <article class="card tarjeta-q anim" style="--d:4"><span class="tq-ico">🙋</span><p>¿Preguntas?</p></article>
+  </div>
+  <aside class="notas"><p>Pide dos o tres voluntarios que compartan pantalla. Repite con tus palabras lo que dijo cada uno.</p></aside>
+</section>
+
+<!-- 79 · Con la rúbrica: entrega 4 -->
+<section class="slide" data-titulo="Con la rúbrica: entrega 4" data-parte="Plenaria 2">
+  <header class="cab"><p class="kicker">Plenaria · Con la rúbrica</p><h1>¿Esta entrega llega a «logrado»?</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.15fr) minmax(0,1fr);--gap:26px;--alinea:stretch">
+    <article class="card col anim" style="--d:1">
+      <p class="mini-et">Entrega 4 · Lo que se revisa</p>
+      <div class="criterio"><p class="peso">45 %</p><p>¿Señala un error, dato sin respaldo o sesgo concreto?</p></div>
+      <div class="criterio"><p class="peso">45 %</p><p>¿Cada afirmación tiene dos fuentes confiables con enlace y la versión final corrige o descarta?</p></div>
+      <div class="criterio"><p class="peso">10 %</p><p>¿Está libre de datos reales?</p></div>
+    </article>
+    <article class="card col anim" style="--d:2">
+      <p class="mini-et">Cómo lo hacemos</p>
+      <ol class="pasos-v">
+        <li><p><b>Una persona comparte</b> su entrega en pantalla.</p></li>
+        <li><p><b>El grupo vota</b> cada criterio: logrado, parcial o no logrado.</p></li>
+        <li><p><b>Decimos qué le falta</b> para llegar a logrado.</p></li>
+      </ol>
+    </article>
+  </div>
+  <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>Vota en el chat: L, P o N para cada criterio.</span></div>
+  <aside class="notas"><p>Si queda tiempo, revisa también una entrega 3: misma consigna, una diferencia concreta y el objetivo arriba.</p></aside>
+</section>
+
+<!-- ═════════════════════════════ CIERRE ═════════════════════════════ -->
+
+<!-- 80 · Lo que nos llevamos -->
+<section class="slide p3" data-titulo="Lo que nos llevamos" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Cierre</p><h1>Lo que nos llevamos</h1></header>
+  <div class="grid-3 crece">
+    <article class="card idea anim" style="--d:1"><span class="idea-ico">🧠</span><p><b>La IA predice, no sabe.</b> Suena segura incluso cuando se equivoca.</p></article>
+    <article class="card idea anim" style="--d:2"><span class="idea-ico">✍️</span><p><b>Pide con rol, contexto, tarea y formato</b>, y ajusta el largo o itera según tu objetivo.</p></article>
+    <article class="card idea anim" style="--d:3"><span class="idea-ico">🔎</span><p><b>Valida antes de usar:</b> dos fuentes confiables para lo importante.</p></article>
+  </div>
+  <div class="ticket anim" style="--d:4"><span class="ticket-ico">📝</span><div><p class="ticket-et">Encargo para la próxima clase · anótalo</p><p class="ticket-q">Termina y sube tus cuatro entregas al aula. El próximo taller parte con esta pregunta: ¿cuál te costó más y cómo la resolviste?</p></div></div>
+  <aside class="notas"><p>Di la fecha límite para subir las entregas (por definir). El encargo no va al chat: que cada persona lo anote. El próximo taller parte con esa pregunta y se escogen dos o tres personas al azar.</p></aside>
+</section>
+
+<!-- 81 · Lo que queda del módulo 1 -->
+<section class="slide" data-titulo="Lo que queda del módulo 1 en el aula" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Cierre · Para esta semana</p><h1>Lo que queda del módulo 1 en el aula</h1></header>
+  <div class="grid-3 crece">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-book-open"/></svg></span><h3>Contenidos</h3><p>Los cuatro temas, para repasar a tu ritmo.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-circle-help"/></svg></span><h3>Quiz</h3><p>Uno por tema, para comprobar lo que sabes.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-clipboard-check"/></svg></span><h3>Prácticas autoevaluadas</h3><p>Una por tema, con su respuesta modelo.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-briefcase"/></svg></span><h3>Dos casos</h3><p>Con su autoevaluación y el foro de casos.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:5"><span class="pipe-ico"><svg class="i"><use href="#i-upload"/></svg></span><h3>Tus cuatro entregas</h3><p>Las que avanzaste hoy, cada una en su tema.</p></article>
+    <article class="card tarjeta-ico clave anim" style="--d:6"><span class="pipe-ico"><svg class="i"><use href="#i-award"/></svg></span><h3>Evaluación del módulo</h3><p>Tiene un solo intento: hazla al final.</p></article>
+  </div>
+  <aside class="notas"><p>Todo esto es parte del módulo 1 en el aula. Si alguien no hizo la evaluación diagnóstica, que la haga primero.</p></aside>
+</section>
+
+<!-- 82 · La próxima clase -->
+<section class="slide" data-titulo="La próxima clase" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Cierre · Lo que sigue</p><h1>La próxima clase</h1></header>
+  <div class="crece centro">
+  <div class="grid-2">
+    <article class="card tarjeta-ico anim" style="--d:1"><span class="pipe-ico"><svg class="i"><use href="#i-mail"/></svg></span><h3>Módulo 2 · Comunicación y redacción profesional</h3><p>Documentos, presentaciones y planillas con IA, cuidando tono, audiencia y exactitud.</p></article>
+    <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-search"/></svg></span><h3>Módulo 3 · Investigación y análisis de información</h3><p>Investigar y analizar con IA, validando fuentes y cuidando la privacidad.</p></article>
+  </div>
+  <div class="banda anim" style="--d:3"><span class="ico-b">📅</span><p><b>Taller 2: lunes 7 de diciembre, 18:00.</b> Llega con tus cuatro entregas subidas.</p></div>
+  </div>
+  <aside class="notas"><p>Fecha y módulos según la planilla de masterclass (aprendizajes esperados 5 al 12): confírmalos antes de la clase.</p></aside>
+</section>
+
+<!-- 83 · Ticket de salida -->
+<section class="slide" data-titulo="Ticket de salida" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Antes de irte</p><h1>Ticket de salida</h1></header>
+  <div class="grid-2 crece">
+    <article class="card tarjeta-q anim" style="--d:1"><span class="tq-ico">🎯</span><p>¿Qué entrega te costó más y por qué?</p></article>
+    <article class="card tarjeta-q anim" style="--d:2"><span class="tq-ico">🚀</span><p>¿Qué vas a usar mañana en tu trabajo?</p></article>
+  </div>
+  <p class="pc-chip anim" style="--d:3"><svg class="i"><use href="#i-pencil"/></svg>Enlace al formulario: por completar</p>
+  <aside class="notas"><p>Por completar: el formulario del ticket (en el aula o en Google Forms). Mientras tanto, que respondan en el chat.</p></aside>
+</section>
+
+<!-- 84 · Gracias -->
+<section class="slide gracias" data-titulo="¡Muchas gracias!" data-parte="Cierre">
+  <img class="fondo-img tenue" src="img/portada.jpg" alt="">
+  <div class="velo-izq"></div>
+  <p class="kicker anim">IA generativa para entornos laborales</p>
+  <h1 class="titulo-xl anim" style="--d:1">¡Muchas gracias!</h1>
+  <p class="cita anim" style="--d:2">«La tecnología no es buena ni mala; tampoco es neutral.»</p>
+  <p class="cita-autor anim" style="--d:3">Melvin Kranzberg (1986, p. 545)</p>
+  <p class="meta-tx anim" style="--d:4">Diego Ojeda Cifuentes · Relator</p>
+  <img class="logo-portada" src="img/etech-logo-blanco.svg" alt="Empoderatech">
+  <aside class="notas"><p>Agradece y recuerda subir las cuatro entregas al aula.</p></aside>
+</section>
+
+<!-- 85 · Referencias (1 de 2) -->
+<section class="slide" data-titulo="Referencias (1 de 2)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Fuentes · 1 de 2</p><h1>Referencias</h1></header>
+  <ul class="refs">
+    <li>Anthropic. (s. f.). <i>Mejores prácticas de prompting</i>. Claude Docs. https://platform.claude.com/docs/es/build-with-claude/prompt-engineering/claude-prompting-best-practices</li>
+    <li>Anthropic. (2026). <i>Migrating to API version 2026-10-21</i>. Claude Docs. https://platform.claude.com/docs/en/api/migration-2026-10-21</li>
+    <li>Associated Press. (2025, 7 de octubre). <i>Deloitte to partially refund Australian government for report with apparent AI-generated errors</i>. News4JAX. https://www.news4jax.com/business/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/</li>
+    <li>Caulfield, M. (2019, 19 de junio). <i>SIFT (The four moves)</i>. Hapgood. https://hapgood.us/2019/06/19/sift-the-four-moves/</li>
+    <li>Google. (s. f.-a). <i>¿Qué es la IA multimodal?</i> Google Cloud. https://cloud.google.com/use-cases/multimodal-ai?hl=es</li>
+    <li>Google. (s. f.-b). <i>Cómo escribir instrucciones eficaces</i>. Google Workspace. https://workspace.google.com/intl/es-419/resources/ai/writing-effective-prompts/</li>
+    <li>Google. (2026, 13 de octubre). <i>Estrategias de diseño de instrucciones</i>. Google AI for Developers. https://ai.google.dev/gemini-api/docs/prompting-strategies?hl=es-419</li>
+    <li>Kranzberg, M. (1986). Technology and history: «Kranzberg's laws». <i>Technology and Culture, 27</i>(3), 544–560. https://doi.org/10.2307/3105385</li>
+    <li>Ley 17.336. (1970, 2 de octubre). <i>Sobre propiedad intelectual</i>. Biblioteca del Congreso Nacional de Chile. https://www.bcn.cl/leychile/navegar?idNorma=28933</li>
+    <li>Mata v. Avianca, Inc. (2023, 22 de junio). <i>Opinion and order on sanctions</i> (22-cv-1461 [PKC]). Tribunal de Distrito de los Estados Unidos para el Distrito Sur de Nueva York.</li>
+    <li>Miao, F. y Holmes, W. (2024). <i>Guía para el uso de IA generativa en educación e investigación</i>. UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000389227_spa</li>
+  </ul>
+</section>
+
+<!-- 86 · Referencias (2 de 2) -->
+<section class="slide" data-titulo="Referencias (2 de 2)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Fuentes · 2 de 2</p><h1>Referencias</h1></header>
+  <ul class="refs">
+    <li>Microsoft. (2026). <i>Introducción a la escritura de indicaciones en Microsoft Copilot</i>. Microsoft Support. https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot</li>
+    <li>Microsoft. (2026, 13 de mayo). <i>Técnicas de ingeniería de indicaciones</i>. Microsoft Learn. https://learn.microsoft.com/es-es/azure/ai-foundry/openai/concepts/prompt-engineering</li>
+    <li>National Institute of Standards and Technology. (2024). <i>Artificial intelligence risk management framework: Generative artificial intelligence profile</i> (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1</li>
+    <li>Noticias ONU. (2024, 7 de marzo). <i>La inteligencia artificial ya reproduce estereotipos de género</i>. https://news.un.org/es/story/2024/03/1528182</li>
+    <li>OpenAI. (s. f.-a). <i>API reference: Create chat completion</i>. OpenAI API Docs. https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create</li>
+    <li>OpenAI. (s. f.-b). <i>Prompt engineering</i>. OpenAI API Docs. https://developers.openai.com/api/docs/guides/prompt-engineering</li>
+    <li>OpenAI. (2025, 5 de septiembre). <i>Por qué alucinan los modelos de lenguaje</i>. https://openai.com/es-419/index/why-language-models-hallucinate/</li>
+    <li>OpenAI. (2026). <i>¿Dice ChatGPT la verdad?</i> OpenAI Help Center. https://help.openai.com/es-es/articles/8313428-does-chatgpt-tell-the-truth</li>
+    <li>U.S. Copyright Office. (2025). <i>Copyright and artificial intelligence, part 2: Copyrightability</i>. https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf</li>
+    <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. y Polosukhin, I. (2017). Attention is all you need. En <i>Advances in Neural Information Processing Systems 30</i> (pp. 5998–6008). https://arxiv.org/abs/1706.03762</li>
+    <li>Wineburg, S. y McGrew, S. (2018). <i>Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information</i>. Stanford Digital Repository. https://purl.stanford.edu/yk133ht8603</li>
+    <li>Imágenes: generadas con Google Flow (Nano Banana) para la clase de muestra, salvo el logo de Empoderatech y la captura del artículo de Vaswani y otros (2017). Las de los temas 3 y 4 y las de las misiones 1, 3 y 4 son provisorias.</li>
+  </ul>
+</section>
+
+</div>
+</main>
+
+<template id="pop-gancho"><p class="kicker">Lo que le pedí</p><h3 id="popupTitulo">«Un taco en la Alameda a las 6 de la tarde»</h3><p>Yo pensaba en el taco de tráfico… y la IA me dio un taco mexicano, ¡y en la Alameda de Ciudad de México! 🌮</p><p>No es tonta: hizo lo más probable con lo que le di. Le faltó contexto. Hoy aprenderemos a dárselo.</p></template>
+<template id="pop-errores"><p class="kicker">Los cuatro problemas</p><h3 id="popupTitulo">Lo que Camila no puede usar tal cual</h3><p><b>Dato inventado:</b> el estudio con nombre, año y porcentaje, imposible de comprobar.</p><p><b>Desactualizado:</b> el valor de la UF cambia todos los días.</p><p><b>Sesgo:</b> supone que lo hace «la secretaria» y que las mujeres destacan «por su paciencia».</p><p><b>No responde lo pedido:</b> el curso de contabilidad que nadie preguntó.</p><p>Lo que sí sirve: los datos que se anotan de cada factura.</p></template>
+
+<!-- ÍCONOS DE LAS LÁMINAS. Van al final para que el archivo se lea sin tropezar con esta línea larga.
+     No se escriben a mano: los arma «python scripts/iconos.py CARPETA» con los que usen las láminas. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!--ICONOS--><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-badge-check" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4" /> <path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 012.526 5.77" /> <path d="M18 18a4 4 0 002-7.465" /> <path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /></symbol><symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 13h4" /> <path d="M12 18h6a2 2 0 012 2v1" /> <path d="M12 8h8" /> <path d="M12 9a4.17 4.17 0 01-3 4" /> <path d="M16 8V5a2 2 0 012-2" /> <path d="M6 18a4 4 0 01-2-7.465" /> <path d="M6.004 5.125a4 4 0 00-2.526 5.77" /> <path d="M6.294 6.294A3 3 0 1112 5v13a4 4 0 11-7.967-.518" /> <circle cx="16" cy="13" r="0.5" fill="currentColor" /> <circle cx="18" cy="3" r="0.5" fill="currentColor" /> <circle cx="20" cy="21" r="0.5" fill="currentColor" /> <circle cx="20" cy="8" r="0.5" fill="currentColor" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-mail-warning" viewBox="0 0 24 24"><path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> <path d="M20 14v4" /> <path d="M20 22v.01" /></symbol><symbol id="i-mails" viewBox="0 0 24 24"><path d="M17 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 1-1.732" /> <path d="m22 5.5-6.419 4.179a2 2 0 0 1-2.162 0L7 5.5" /> <rect x="7" y="3" width="15" height="12" rx="2" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="1" /> <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-thumbs-up" viewBox="0 0 24 24"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" /> <path d="M7 10v12" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><!--/ICONOS--></svg>
+
+<noscript><p style="position:fixed;left:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:12px;background:#BE3455;color:#fff;font:600 14px Montserrat,sans-serif">Activa JavaScript para navegar la presentación.</p></noscript>
+</body>
+</html>

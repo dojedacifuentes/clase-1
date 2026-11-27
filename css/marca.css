@@ -1,0 +1,73 @@
+/* =====================================================================
+   MARCA · Empoderatech (manual de marca e-tech, versión 1.0)
+   Aquí vive todo lo que cambia si la presentación lleva otra marca:
+   letras, colores, arcos de la esquina y tonos de texto sobre color.
+   motor.css no trae ningún color escrito a mano: todo sale de aquí.
+
+   Cada color se declara como tres números (rojo, verde, azul) para que
+   el motor pueda usarlo con transparencia: rgba(var(--ce-rgb), .14).
+   Para otra marca: cambia los números, las letras y los dos colores del
+   dibujo de los arcos. No cambies los nombres de las variables.
+   ===================================================================== */
+
+/* ---------- Letras (locales, licencia SIL OFL) ---------- */
+@font-face{font-family:"Varela Round";src:url("../fonts/varela-round-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/montserrat-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  /* ---------- Fondo ---------- */
+  --noche-rgb:0,6,15;            /* #00060F · fondo de marca */
+  --noche-2-rgb:7,19,40;         /* #071328 · paneles flotantes */
+  --noche-3-rgb:12,28,56;        /* #0C1C38 */
+  --halo-deck:#04132b;           /* resplandor detrás del escenario */
+  --popup-a:#0F2346;             /* ventana emergente: de aquí… */
+  --popup-b:#071328;             /* …a aquí */
+
+  /* ---------- Acentos ---------- */
+  --ce-rgb:61,155,233;           /* #3D9BE9 · celeste: acento de lectura, lo que avanza */
+  --ce-o-rgb:31,111,178;         /* #1F6FB2 · celeste oscuro */
+  --ce-claro-rgb:159,208,250;    /* #9FD0FA · celeste claro */
+  --fr-rgb:190,52,85;            /* #BE3455 · frambuesa: color principal de la marca */
+  --fr-claro-rgb:242,85,122;     /* #F2557A · frambuesa para leer sobre noche */
+  --fu-rgb:237,21,102;           /* #ED1566 · fucsia: lo más importante de la lámina */
+  --fu-claro-rgb:255,122,165;    /* #FF7AA5 */
+  --p3-rgb:255,75,146;           /* #FF4B92 · rosa fuerte: acento de la tercera parte */
+  --en-rgb:11,86,201;            /* #0B56C9 · azul enlace */
+  --gr-rgb:64,68,75;             /* #40444B · grafito */
+  --alerta-rgb:245,165,36;       /* ámbar: queda poco tiempo */
+
+  /* ---------- Texto ---------- */
+  --tx:#EEF3FA;                  /* lectura */
+  --tx-2:#B9C5D5;                /* secundario */
+  --tx-3:#8291A8;                /* rótulos, fuentes y créditos */
+  --ce-tx:#DDEEFF;               /* texto sobre un fondo celeste tenue */
+  --ce-tx-2:#E3F1FF;
+  --rosa-tx:#FF9DB8;             /* rótulo sobre un fondo fucsia tenue */
+  --rosa-tx-claro:#FFC7D6;
+  --alerta-tx:#FFC86B;
+  --neutro-claro:#F3F4F6;        /* pieza blanca de una ecuación */
+  --neutro-medio:#8A919C;        /* pieza gris de una ecuación */
+
+  /* ---------- Derivados (no tocar) ---------- */
+  --noche:rgb(var(--noche-rgb)); --noche-2:rgb(var(--noche-2-rgb)); --noche-3:rgb(var(--noche-3-rgb));
+  --ce:rgb(var(--ce-rgb)); --ce-o:rgb(var(--ce-o-rgb)); --ce-claro:rgb(var(--ce-claro-rgb));
+  --fr:rgb(var(--fr-rgb)); --fr-claro:rgb(var(--fr-claro-rgb));
+  --fu:rgb(var(--fu-rgb)); --fu-claro:rgb(var(--fu-claro-rgb));
+  --p3:rgb(var(--p3-rgb)); --en:rgb(var(--en-rgb)); --gr:rgb(var(--gr-rgb));
+  --linea:rgba(255,255,255,.12);
+  --vidrio:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.022));
+
+  /* ---------- Familias ---------- */
+  --titulo:"Varela Round","Montserrat",system-ui,sans-serif;   /* titulares, cifras y botones: un solo peso */
+  --cuerpo:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:Consolas,ui-monospace,"Cascadia Mono","SFMono-Regular",Menlo,monospace;
+
+  /* ---------- Arcos concéntricos de la esquina superior derecha ----------
+     Es un dibujo incrustado: los colores van escritos adentro (%23 = #).
+     Primer arco: frambuesa (BE3455). Segundo: celeste (3D9BE9). */
+  --arcos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='430' fill='none'%3E%3Ccircle cx='430' cy='0' r='176' stroke='%23BE3455' stroke-opacity='.6' stroke-width='3'/%3E%3Ccircle cx='430' cy='0' r='236' stroke='%233D9BE9' stroke-opacity='.42' stroke-width='2'/%3E%3Ccircle cx='430' cy='0' r='318' stroke='%23fff' stroke-opacity='.09' stroke-width='1.5'/%3E%3Ccircle cx='430' cy='0' r='404' stroke='%23fff' stroke-opacity='.05'/%3E%3C/svg%3E");
+}
