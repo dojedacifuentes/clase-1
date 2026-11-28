@@ -18,6 +18,21 @@ WebP y se guardaron en JPG (calidad 86). El agente de Flow traduce el pedido al 
 | 73 · Misión: entrega 3 | `mision-3.jpg` | Fotografía realista de un asistente administrativo de una bodega frente a dos monitores que muestran dos respuestas de un chat de inteligencia artificial, una corta y otra larga, mientras anota en una libreta cuál elige; bodega ordenada al fondo; luz natural; ropa y objetos en azul noche, frambuesa y celeste. |
 | 74 · Misión: entrega 4 | `mision-4.jpg` | Fotografía realista de una secretaria de un centro médico que revisa en su notebook una respuesta de inteligencia artificial con dos sitios web abiertos al lado, mientras subraya una línea en una hoja impresa; luz natural; ropa y objetos en azul noche, frambuesa y celeste. |
 
+## Gancho: el taco que yo quería decir (27-11-2026)
+
+`taco-vehicular.jpg` (lámina 2): edición en Flow de `taco.jpg`, con la misma foto como referencia («Añadir a la
+petición»), en el proyecto de la clase de muestra («nov 17 - 18:11»), Nano Banana 2.1, 16:9 (1376 × 768), sin costo de
+puntos. Quedó como una versión nueva de la foto del taco, que se conserva. Pedido, tal cual se envió:
+
+> Edita esta foto manteniendo exactamente el mismo encuadre, ángulo de cámara, lente, luz dorada de las 6 de la tarde y
+> colores, para que las dos imágenes se puedan fundir una en la otra. Cambia el lugar y el tipo de «taco»: ahora es la
+> Alameda de Santiago de Chile a las 6 de la tarde, con un taco vehicular enorme: autos y buses rojos del transporte
+> público detenidos parachoque con parachoque hacia el fondo, con las luces de freno encendidas. Al centro del fondo,
+> donde estaba el palacio, va la Torre Entel y detrás la cordillera de los Andes nevada, teñida de rosado por el
+> atardecer. Los árboles quedan a los lados, como en la foto. La mano de abajo, en el mismo lugar y tamaño donde estaba
+> el taco, ahora sostiene el volante de un auto, vista desde el asiento del conductor. Fotografía realista y
+> cinematográfica, 16:9, sin texto ni logos legibles y patentes sin números.
+
 ## Portada
 
 `video/portada-etech.webm` y `.mp4`: video generado por el relator con Gemini (9:16), recortado a un loop de 9 s sin

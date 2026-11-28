@@ -1,0 +1,47 @@
+/* =====================================================================
+   EXPERIENCIA · Gancho: el taco que yo quería decir (js/exp-gancho.js)
+   ===================================================================== */
+.gancho-fig{cursor:pointer}
+.gancho-fig > img:first-child{transform-origin:55% 74%}
+.gancho-fig .gv-vial{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--foco,50% 50%);
+  opacity:0;pointer-events:none;transform-origin:50% 42%}
+.gancho-fig .gv-luz{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background-size:260% 100%;
+  background-image:linear-gradient(105deg,transparent 28%,rgba(255,214,160,.95) 47%,rgba(var(--fu-rgb),.6) 55%,transparent 74%)}
+
+/* Estado final de cada lado */
+.gancho-fig.a-vial > img:first-child{opacity:0}
+.gancho-fig.a-vial .gv-vial{opacity:1}
+
+/* Ida: empuja hacia el taco, destello y se abre sobre el taco de autos */
+.gancho-fig.a-vial > img:first-child{animation:gv-taco-sale 1.5s cubic-bezier(.55,0,.25,1) both}
+.gancho-fig.a-vial .gv-vial{animation:gv-vial-entra 1.8s cubic-bezier(.2,.7,.15,1) both,gv-respira 16s ease-in-out 1.8s infinite alternate}
+.gancho-fig.a-vial .gv-luz{animation:gv-luz 1.5s ease-in-out both}
+/* Vuelta: fundido simple */
+.gancho-fig.a-taco .gv-vial{animation:gv-sale .8s ease both}
+.gancho-fig.a-taco > img:first-child{animation:gv-vuelve .8s ease both}
+
+@keyframes gv-taco-sale{
+  0%{transform:scale(1);filter:none;opacity:1}
+  55%{transform:scale(1.13);filter:blur(5px) brightness(1.35);opacity:1}
+  100%{transform:scale(1.22);filter:blur(12px) brightness(1.7);opacity:0}}
+@keyframes gv-vial-entra{
+  0%,32%{opacity:0;transform:scale(1.24);filter:blur(14px) brightness(1.7)}
+  70%{opacity:1;filter:blur(3px) brightness(1.15)}
+  100%{opacity:1;transform:scale(1);filter:none}}
+@keyframes gv-respira{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes gv-luz{0%{opacity:0;background-position:100% 0}42%{opacity:1}100%{opacity:0;background-position:0 0}}
+@keyframes gv-sale{from{opacity:1}to{opacity:0}}
+@keyframes gv-vuelve{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+
+/* Aviso sobre la foto */
+.gv-chip{position:absolute;left:18px;bottom:18px;z-index:3;margin:0;padding:8px 13px;border-radius:999px;
+  background:rgba(var(--noche-rgb),.78);border:1px solid rgba(255,255,255,.18);color:#fff;font:600 13px/1 var(--cuerpo);
+  opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gv-chip.visible{opacity:1;transform:none}
+.gv-chip kbd{font:600 11px/1 var(--mono);padding:3px 6px;margin-left:4px;border-radius:5px;background:rgba(255,255,255,.12);color:var(--tx-2)}
+
+@media (prefers-reduced-motion:reduce){
+  .gancho-fig.a-vial > img:first-child,.gancho-fig.a-vial .gv-vial,.gancho-fig.a-vial .gv-luz,
+  .gancho-fig.a-taco .gv-vial,.gancho-fig.a-taco > img:first-child{animation:none}
+}
