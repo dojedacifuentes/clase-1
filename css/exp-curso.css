@@ -1,0 +1,134 @@
+/* =====================================================================
+   EXPERIENCIA · El curso en un vistazo (js/exp-curso.js, lámina 3)
+   Celeste: los módulos y los aprendizajes esperados. Fucsia: las entregas del aula.
+   ===================================================================== */
+
+/* ---------- La regla, junto al título ---------- */
+.cur-regla{position:absolute;right:0;top:27px;display:flex;align-items:center;gap:10px;margin:0;padding:6px;
+  border-radius:999px;background:rgba(var(--noche-2-rgb),.82);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 16px 36px -20px rgba(var(--fu-rgb),.7)}
+.cur-regla-p{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:rgba(var(--ce-rgb),.14);border:1px solid rgba(var(--ce-rgb),.45);font:500 14.5px/1 var(--cuerpo);color:var(--ce-tx)}
+.cur-regla-p .i{width:18px;height:18px;color:var(--ce)}
+.cur-regla-p b{font:400 18px/1 var(--titulo);color:#fff}
+.cur-regla-p.cur-r-ent{background:rgba(var(--fu-rgb),.13);border-color:rgba(var(--fu-rgb),.55);color:var(--rosa-tx-claro)}
+.cur-regla-p.cur-r-ent .i{color:var(--fu-claro)}
+.cur-igual{display:inline-block;font:400 24px/1 var(--titulo);color:var(--tx-2)}
+
+/* ---------- Dos columnas: módulos y panel ---------- */
+.cur{flex:1;min-height:0;display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px}
+.cur-izq{display:flex;flex-direction:column;gap:10px;min-height:0}
+.cur-et{margin:0}
+
+/* ---------- Los seis módulos ---------- */
+.cur-mods{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;position:relative}
+.cur-mods::before{content:"";position:absolute;left:26px;top:26px;bottom:26px;width:2px;
+  background:linear-gradient(var(--ce),rgba(var(--ce-rgb),.08))}
+.cur-mod{position:relative;width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:7px 12px 7px 9px;border-radius:16px;border:1px solid transparent;background:transparent;color:inherit;
+  text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.cur-mod:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1)}
+.cur-mod:focus-visible{outline:2px solid var(--ce);outline-offset:2px}
+.cur-n{display:block;width:36px;height:36px;border-radius:50%;text-align:center;font:600 15px/34px var(--cuerpo);
+  color:var(--tx-2);background:var(--noche-2);border:1px solid rgba(255,255,255,.2);
+  transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.cur-nom{font:500 15px/1.3 var(--cuerpo);color:var(--tx-2);transition:color .25s}
+.cur-mod[aria-pressed="true"]{background:linear-gradient(90deg,rgba(var(--ce-rgb),.24),rgba(var(--ce-rgb),.03) 92%);
+  border-color:rgba(var(--ce-rgb),.38)}
+.cur-mod[aria-pressed="true"] .cur-n{background:var(--ce);color:var(--noche);border-color:var(--ce);box-shadow:0 0 18px rgba(var(--ce-rgb),.75)}
+.cur-mod[aria-pressed="true"] .cur-nom{color:#fff;font-weight:600}
+.cur-aqui{position:absolute;right:10px;top:-8px;padding:4px 8px;border-radius:999px;font:700 9.5px/1 var(--cuerpo);
+  letter-spacing:.1em;text-transform:uppercase;background:var(--fu);color:#fff;box-shadow:0 4px 12px -4px rgba(var(--fu-rgb),.8)}
+
+/* un cuadrito por entrega; se llenan los del módulo abierto, al ritmo de sus filas */
+.cur-pips{display:flex;gap:4px}
+.cur-pips i{display:block;width:9px;height:12px;border-radius:2.5px;border:1.5px solid rgba(var(--fu-rgb),.6);
+  background:transparent;transition:background .25s,border-color .25s}
+.cur-mod.lleno .cur-pips i{background:var(--fu);border-color:var(--fu);transition-delay:calc(420ms + var(--j) * 110ms)}
+
+/* ---------- Totales ---------- */
+.cur-totales{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:13px 16px}
+.cur-totales p{margin:0;display:flex;flex-direction:column;gap:5px}
+.cur-totales b{font:400 32px/1 var(--titulo);color:#fff;font-variant-numeric:tabular-nums}
+.cur-totales span{font:600 11px/1.25 var(--cuerpo);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-3)}
+.cur-totales .cur-t-ae b{color:var(--ce-claro)}
+.cur-totales .cur-t-ent b{color:var(--fu-claro)}
+
+/* ---------- Panel del módulo abierto ---------- */
+.cur-panel{position:relative;min-height:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--noche-3-rgb),.94),rgba(var(--noche-2-rgb),.94));border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 24px 60px rgba(0,0,0,.35)}
+/* la foto toma el alto que dejan libre las filas: crece con módulos de filas cortas y cede al abrir un enunciado */
+.cur-hero{position:relative;flex:1 1 auto;min-height:84px;max-height:190px;overflow:hidden;background:var(--noche-2)}
+.cur-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .55s ease}
+.cur-foto.lista{opacity:1;animation:cur-kb 7s ease-out both}
+.cur-hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--noche-rgb),.05) 30%,rgba(var(--noche-3-rgb),.96))}
+.cur-reto,.cur-hoy{position:absolute;z-index:1;top:11px;padding:6px 10px;border-radius:999px;font:700 10.5px/1 var(--cuerpo);
+  letter-spacing:.1em;text-transform:uppercase}
+.cur-reto{left:12px;background:rgba(var(--noche-rgb),.74);border:1px solid rgba(255,255,255,.2);color:#fff}
+.cur-hoy{right:12px;background:var(--fu);color:#fff}
+.cur-hoy[hidden]{display:none}
+.cur-cuerpo{flex:none;display:flex;flex-direction:column;gap:7px;padding:6px 20px 12px}
+.cur-tit{margin:0;display:flex;align-items:baseline;gap:12px;font:400 22px/1.2 var(--titulo);color:#fff}
+.cur-modn{flex:none;font:600 12.5px/1 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--ce)}
+.cur-preg{margin:0;font:500 15px/1.4 var(--cuerpo);color:var(--ce-claro)}
+
+/* cada aprendizaje esperado, unido a su entrega */
+.cur-aes{list-style:none;margin:5px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cur-ae{width:100%;display:grid;grid-template-columns:26px minmax(0,236px) 34px minmax(0,1fr);align-items:center;column-gap:10px;
+  padding:7px 10px 7px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);
+  color:inherit;text-align:left;cursor:pointer;transition:background .25s,border-color .25s}
+.cur-ae:hover{border-color:rgba(var(--ce-rgb),.4)}
+.cur-ae:focus-visible{outline:2px solid var(--ce);outline-offset:2px}
+.cur-ae-n{display:block;width:26px;height:26px;border-radius:8px;text-align:center;font:700 12.5px/26px var(--cuerpo);
+  background:rgba(var(--ce-rgb),.18);color:var(--ce-claro)}
+.cur-ae-t{font:600 15px/1.3 var(--cuerpo);color:var(--tx)}
+.cur-flecha{position:relative;display:block;height:2px}
+.cur-flecha i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--ce-rgb),.85),rgba(var(--fu-rgb),.95));transform-origin:left}
+.cur-flecha::after{content:"";position:absolute;right:-2px;top:-5px;border-style:solid;border-width:6px 0 6px 8px;
+  border-color:transparent transparent transparent rgb(var(--fu-rgb))}
+.cur-ent{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:10px;background:rgba(var(--fu-rgb),.1);
+  border:1px solid rgba(var(--fu-rgb),.42);font:500 14px/1.3 var(--cuerpo);color:#fff}
+.cur-ent .i{flex:none;width:17px;height:17px;color:var(--fu-claro)}
+/* enunciado completo, al hacer clic */
+.cur-ae-tx{grid-column:2 / -1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,margin-top .3s ease}
+.cur-ae-tx > span{overflow:hidden;min-height:0;font:400 13.5px/1.45 var(--cuerpo);color:var(--tx-2)}
+.cur-ae[aria-expanded="true"]{border-color:rgba(var(--ce-rgb),.55);background:rgba(var(--ce-rgb),.08)}
+.cur-ae[aria-expanded="true"] .cur-ae-tx{grid-template-rows:1fr;margin-top:6px}
+.cur-pie{margin:5px 0 0;display:flex;align-items:center;gap:8px;font:400 13px/1.3 var(--cuerpo);color:var(--tx-3)}
+.cur-pie .i{flex:none;width:16px;height:16px}
+.cur-pie b{font-weight:600;color:var(--tx-2)}
+
+/* ---------- Movimiento ---------- */
+/* al llegar: entran los módulos, una onda recorre las 22 entregas y los totales cuentan */
+.cur-izq.onda .cur-mod{animation:cur-fila .45s calc(var(--i) * 60ms) cubic-bezier(.2,.8,.2,1) both}
+.cur-izq.onda .cur-pips i{animation:cur-onda .55s calc(260ms + var(--o) * 45ms) ease-out}
+.cur-izq.onda .cur-totales{animation:cur-sube .45s .2s cubic-bezier(.2,.8,.2,1) both}
+.vista-exp.cur-llega .cur-regla{animation:cur-sube .5s .1s cubic-bezier(.2,.8,.2,1) both}
+.vista-exp.cur-llega .cur-igual{animation:cur-igual .5s 1.35s ease-out}
+/* al abrir un módulo: cambia la foto, sube el título y entra cada aprendizaje con su entrega */
+.cur-panel.anima .cur-tit{animation:cur-sube .45s cubic-bezier(.2,.8,.2,1) both}
+.cur-panel.anima .cur-preg{animation:cur-sube .45s .06s cubic-bezier(.2,.8,.2,1) both}
+.cur-panel.anima .cur-reto,.cur-panel.anima .cur-hoy{animation:cur-aparece .4s .12s both}
+.cur-panel.anima .cur-ae{animation:cur-fila .45s calc(140ms + var(--j) * 110ms) cubic-bezier(.2,.8,.2,1) both}
+.cur-panel.anima .cur-flecha i{animation:cur-traza .3s calc(300ms + var(--j) * 110ms) ease-out both}
+.cur-panel.anima .cur-flecha::after{animation:cur-aparece .2s calc(560ms + var(--j) * 110ms) both}
+.cur-panel.anima .cur-ent{animation:cur-chip .45s calc(420ms + var(--j) * 110ms) cubic-bezier(.2,.8,.2,1) both}
+.cur-panel.anima .cur-ent .i{animation:cur-sube-ico .6s calc(540ms + var(--j) * 110ms) ease-out both}
+
+@keyframes cur-sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cur-fila{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes cur-traza{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cur-chip{from{opacity:0;transform:translateX(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cur-sube-ico{0%{opacity:.2;transform:translateY(5px)}55%{opacity:1;transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes cur-aparece{from{opacity:0}to{opacity:1}}
+@keyframes cur-kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes cur-onda{0%,100%{transform:none}40%{transform:scale(1.5);background:var(--fu-claro);border-color:var(--fu-claro);
+  box-shadow:0 0 10px rgba(var(--fu-rgb),.9)}}
+@keyframes cur-igual{50%{transform:scale(1.4);color:#fff}}
+
+@media (prefers-reduced-motion:reduce){
+  .cur-izq.onda *,.cur-panel.anima *,.vista-exp.cur-llega .cur-regla,.vista-exp.cur-llega .cur-igual,.cur-foto.lista{animation:none!important}
+  .cur-foto,.cur-ae-tx,.cur-pips i,.cur-mod.lleno .cur-pips i{transition:none}
+}

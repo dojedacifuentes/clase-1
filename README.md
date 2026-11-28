@@ -58,6 +58,7 @@ con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cad
 |---|---|---|
 | 1 · Portada | Video del logo en loop, sin sonido. El logo de arriba late; al llegar se enciende, y con un clic en él o en el del video el interruptor se apaga y se vuelve a encender, junto con el video (versión una tinta blanco del kit de logo animado, `datos/logo-blanco.py`). En el PPTX van el primer cuadro del video y el logo fijo. | E enciende |
 | 2 · ¿Qué le pedí a la IA? | Después de «Ver qué le pedí», un clic en la foto la transforma: la cámara empuja hacia el taco mexicano, pasa un destello y se abre sobre el taco vehicular de la Alameda de Santiago (imagen de Flow editada desde la misma foto). Otro clic vuelve. | C cambia |
+| 3 · ¿Dónde estamos? | El curso en un vistazo: los seis módulos, cada uno con un cuadrito por entrega, la regla «1 aprendizaje esperado = 1 entrega en el aula» y los totales (6 módulos, 22 aprendizajes esperados, 22 entregas), que se cuentan al llegar. Un clic en un módulo abre su banner del aula, la pregunta de su reto y sus aprendizajes esperados, cada uno unido con una flecha a su entrega (el nombre de su práctica evaluada en el aula); un clic en un aprendizaje muestra su enunciado completo. Datos del aula al 06-11-2026 (repo `curso-ia-generativa-laboral`). | 1 a 6 abren un módulo · Enter pasa al siguiente |
 | 8 · El aula: dónde está cada entrega | Cada paso abre una captura real del aula (formacion.empoderatech.com, vista de estudiante, 27-11-2026) en una ventana de navegador: módulo 1, tema 1, práctica evaluada, entrega y la nota con su comentario (de una entrega de prueba). | 1 a 5 abren · ← → cambian de paso · Esc cierra |
 | 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
 | 16 · Machine learning | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
@@ -128,7 +129,8 @@ Deja en `salida/` (fuera del repositorio) el PPTX, el PDF, las capturas y una ho
 ## Créditos
 
 - Imágenes: generadas con Google Flow (Nano Banana) para esta clase y para la clase de muestra, salvo el logo de
-  Empoderatech y la captura del artículo de Vaswani y otros (2017). El video de la portada se generó con Gemini.
+  Empoderatech y la captura del artículo de Vaswani y otros (2017). El video de la portada se generó con Gemini. Los
+  banners de los módulos (lámina 3) son los del aula del curso, sacados de los clips de Flow de los videos de módulo.
 - Íconos de [Lucide](https://lucide.dev) (licencia ISC).
 - Marca Empoderatech: noche `#00060F`, frambuesa `#BE3455`, celeste `#3D9BE9` y grafito `#40444B`; títulos en Varela
   Round y texto en Montserrat.

@@ -33,6 +33,12 @@ puntos. Quedó como una versión nueva de la foto del taco, que se conserva. Ped
 > el taco, ahora sostiene el volante de un auto, vista desde el asiento del conductor. Fotografía realista y
 > cinematográfica, 16:9, sin texto ni logos legibles y patentes sin números.
 
+## Banners de los módulos (28-11-2026)
+
+`banner-modulo-1.jpg` a `banner-modulo-6.jpg` (lámina 3, «¿Dónde estamos?»): los banners de cada módulo en el aula,
+copiados tal cual (1600 × 600) de `curso-ia-generativa-laboral/entregables/moodle/banners/modulo-N.jpg`. Son cuadros de
+los clips de Flow de los videos de módulo (ver `docs/AULA-MOODLE.md` de ese repositorio). No se hizo un pedido nuevo.
+
 ## Portada
 
 `video/portada-etech.webm` y `.mp4`: video generado por el relator con Gemini (9:16), recortado a un loop de 9 s sin
