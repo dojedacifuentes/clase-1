@@ -58,3 +58,64 @@
 
 /* ---------- Portada: aviso de grabación ---------- */
 .portada .aviso{margin-top:18px}
+
+/* ---------- Portada con el video del logo (loop de 9 s, sin audio) ----------
+   En el PPTX y el PDF va la imagen fija; el logo oficial pasa arriba a la izquierda. */
+.video-portada,.poster-portada{position:absolute;top:0;right:0;z-index:-2;height:100%;width:auto;aspect-ratio:9/16;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%);mask-image:linear-gradient(90deg,transparent 0,#000 13%)}
+.poster-portada{display:none}
+.modo-export .poster-portada{display:block}
+.portada .logo-portada{right:auto;bottom:auto;left:72px;top:46px;height:30px}
+
+/* ---------- Logo con latido (gracias y receso): mismo tamaño visible que el logo fijo ---------- */
+.logo-portada.latido{height:64px;right:46px;bottom:32px}
+.logo-espera{position:absolute;left:0;right:0;bottom:30px;margin:0 auto;height:44px;width:auto}
+@media (max-width:760px) and (orientation:portrait){
+  .video-portada,.poster-portada{position:absolute;inset:0;width:100%;height:100%;opacity:.4;-webkit-mask-image:none;mask-image:none}
+  .portada .logo-portada{position:static}
+}
+
+/* ---------- Ejemplo resuelto como documento de una página (entregas 1, 3 y 4) ---------- */
+.hoja-doc{background:#F7F9FC;color:#0B1F3A;border-radius:6px;padding:16px 20px;box-shadow:0 24px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);
+  font:400 12.5px/1.45 var(--cuerpo);overflow:hidden;position:relative}
+.hoja-doc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--fr),var(--fu))}
+.hoja-doc h4{font:700 11px/1.2 var(--cuerpo);letter-spacing:.08em;text-transform:uppercase;color:#BE3455;margin:7px 0 3px}
+.hoja-doc h4:first-child{margin-top:0}
+.hoja-doc .hd-tit{font:400 17px/1.2 var(--titulo);color:#0B1F3A;margin-bottom:2px}
+.hoja-doc .hd-meta{font-size:11px;color:#5E6B7D;margin-bottom:6px}
+.hoja-doc p{margin:0 0 4px}
+.hoja-doc table{width:100%;border-collapse:collapse;font-size:11.8px;margin:2px 0 4px}
+.hoja-doc th,.hoja-doc td{border:1px solid #CBD5E1;padding:4px 7px;vertical-align:top;text-align:left}
+.hoja-doc th{background:#E8EEF6;font-weight:700}
+.hoja-doc td.k{font-weight:700;white-space:nowrap}
+.hoja-doc .mono{font-family:var(--mono);font-size:11.5px;background:#EEF2F7;padding:6px 8px;border-radius:4px}
+.hoja-doc mark{background:#FFE1EA;color:#0B1F3A;padding:0 2px;border-radius:2px}
+.hoja-doc .ok{color:#1F6FB2;font-weight:700}
+.hoja-doc .corr{color:#BE3455;font-weight:700}
+.hoja-doc a{color:#1F6FB2;text-decoration:none;word-break:break-all}
+.lado-rubrica{display:flex;flex-direction:column;gap:10px}
+.lado-rubrica .criterio{padding:10px 0}
+.lado-rubrica .criterio p:last-child{font-size:15px}
+.cumple{display:inline-block;margin-left:6px;color:var(--ce);font-weight:700}
+.hoja-doc b,.hoja-doc strong{color:#0B1F3A}
+.hoja-doc .mono{color:#334155}
+.hoja-doc{font-size:14px}
+.hoja-doc table{font-size:13px}
+/* ejemplos reales dentro de las tarjetas de las láminas originales (longitud e iteración) */
+.ej-real{margin-top:12px;padding:10px 13px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08)}
+.ej-real .ej-et{font:700 10.5px/1.25 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);margin:0 0 6px}
+.ej-real .ej-sep{margin-top:9px}
+.ej-real .ej-txt{font:400 13px/1.45 var(--cuerpo);color:var(--tx);margin:0}
+.ej-real .ej-lec{font:600 12.5px/1.3 var(--cuerpo);color:var(--ce-claro);margin:7px 0 0}
+.ej-real ol{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.ej-real li{font:400 13px/1.4 var(--cuerpo);color:var(--tx);padding-left:12px;border-left:2px solid rgba(var(--ce-rgb),.5)}
+.ej-corte{color:var(--fu);font-weight:700;margin-left:2px}
+/* ejemplos reales dentro de las tarjetas de las láminas originales (longitud e iteración) */
+.ej-real{margin-top:12px;padding:10px 13px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08)}
+.ej-real .ej-et{font:700 10.5px/1.25 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);margin:0 0 6px}
+.ej-real .ej-sep{margin-top:9px}
+.ej-real .ej-txt{font:400 13px/1.45 var(--cuerpo);color:var(--tx);margin:0}
+.ej-real .ej-lec{font:600 12.5px/1.3 var(--cuerpo);color:var(--ce-claro);margin:7px 0 0}
+.ej-real ol{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.ej-real li{font:400 13px/1.4 var(--cuerpo);color:var(--tx);padding-left:12px;border-left:2px solid rgba(var(--ce-rgb),.5)}
+.ej-corte{color:var(--fu);font-weight:700;margin-left:2px}

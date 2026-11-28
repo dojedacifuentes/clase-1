@@ -1,0 +1,46 @@
+/* =====================================================================
+   EXPERIENCIAS INTERACTIVAS · base común (ver js/experiencias.js)
+   La experiencia se ve en la presentación web. La lámina original
+   (.vista-original) se ve en el PPTX, en el PDF, en el celular y con el
+   botón «Ver lámina original». Cada experiencia trae su propio css/exp-*.css.
+   ===================================================================== */
+
+/* ---------- Dos vistas en la misma lámina ---------- */
+.slide.con-exp > .vista-original{display:none}
+.slide.con-exp.ver-original > .vista-original{display:contents}
+.slide.con-exp.ver-original > .vista-exp{display:none}
+.modo-export .slide.con-exp > .vista-original{display:contents}
+.modo-export .slide.con-exp > .vista-exp,
+.modo-export .slide .alternar-vista{display:none}
+@media (max-width:760px) and (orientation:portrait){
+  .slide.con-exp > .vista-original{display:contents}
+  .slide.con-exp > .vista-exp,.slide .alternar-vista{display:none}
+}
+
+.vista-exp{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;position:relative}
+.vista-exp .cab{flex:none}
+
+/* ---------- Botón para alternar ---------- */
+.alternar-vista{position:absolute;left:72px;bottom:22px;z-index:6;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(var(--noche-2-rgb),.85);
+  color:var(--tx-2);font:600 12.5px/1 var(--cuerpo);letter-spacing:.02em;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s}
+.alternar-vista:hover,.alternar-vista:focus-visible{color:var(--tx);border-color:rgba(var(--ce-rgb),.6);outline:none}
+.alternar-vista span{color:var(--acento)}
+
+/* ---------- Piezas comunes de los instrumentos ---------- */
+.inst{background:linear-gradient(180deg,rgba(var(--noche-3-rgb),.92),rgba(var(--noche-2-rgb),.92));
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;position:relative}
+.inst-et{font:700 11.5px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3)}
+.lectura{font:400 15px/1.2 var(--mono);color:var(--ce-claro);letter-spacing:.02em}
+.btn-inst{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;
+  border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--tx);
+  font:600 15px/1 var(--cuerpo);cursor:pointer;transition:background .2s,border-color .2s,transform .1s}
+.btn-inst:hover{border-color:rgba(var(--ce-rgb),.7);background:rgba(var(--ce-rgb),.12)}
+.btn-inst:active{transform:translateY(1px)}
+.btn-inst:focus-visible{outline:2px solid var(--ce);outline-offset:2px}
+.btn-inst.primario{border-color:transparent;background:linear-gradient(120deg,var(--fr),var(--fu));color:#fff}
+.btn-inst.primario:hover{filter:brightness(1.08)}
+.btn-inst[disabled]{opacity:.45;cursor:default}
+.btn-inst kbd{font:600 11px/1 var(--mono);padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--tx-2)}
+.nota-ej{font:400 12px/1.35 var(--cuerpo);color:var(--tx-3)}

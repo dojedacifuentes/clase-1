@@ -1,0 +1,82 @@
+/* =====================================================================
+   EXPERIENCIA · La ruleta de la temperatura (js/exp-temperatura.js)
+   Un instrumento: control a la izquierda, distribución al centro, ruleta a la derecha.
+   ===================================================================== */
+.lab{flex:1;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr) 268px;gap:16px}
+.lab .inst{padding:18px 18px 16px;display:flex;flex-direction:column;gap:9px;min-height:0}
+
+/* Control */
+.lab-frase{font:400 21px/1.25 var(--titulo);color:#fff;margin-bottom:6px}
+.lab-t{display:flex;align-items:baseline;gap:8px;margin:-2px 0 2px}
+.lab-t-n{font:400 52px/1 var(--titulo);color:var(--acento);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(var(--acento-rgb),.35)}
+.lab-slider{width:100%;height:28px;margin:0;accent-color:var(--acento);cursor:pointer;background:transparent}
+.lab-slider::-webkit-slider-runnable-track{height:6px;border-radius:6px;
+  background:linear-gradient(90deg,var(--ce-o),var(--ce),var(--fr-claro),var(--fu))}
+.lab-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;
+  background:#fff;border:3px solid var(--noche);box-shadow:0 0 0 2px var(--acento),0 4px 14px rgba(0,0,0,.6)}
+.lab-slider::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ce-o),var(--ce),var(--fr-claro),var(--fu))}
+.lab-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--noche);box-shadow:0 0 0 2px var(--acento)}
+.lab-slider{-webkit-appearance:none;appearance:none}
+.lab-escala{display:flex;justify-content:space-between;font:500 11.5px/1 var(--cuerpo);color:var(--tx-3);margin-top:-2px}
+.lab-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.lab-preset{min-height:38px;padding:0 8px;font-size:14px}
+.lab-preset.activo{border-color:var(--acento);background:rgba(var(--acento-rgb),.16)}
+.lab-acciones{display:grid;grid-template-columns:1fr 1fr 52px;gap:8px;margin-top:auto}
+.lab-acciones .btn-inst{min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap}
+.lab-gen{grid-column:1 / -1}
+.lab-comp{grid-column:1 / -1;order:3}
+.lab-reset{padding:0}
+
+/* Distribución */
+.lab-barras{position:relative}
+.lab-barras-cab{display:flex;justify-content:space-between;align-items:baseline}
+.lab-lista{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:7px;flex:1;align-content:start}
+.lab-fila{display:grid;grid-template-columns:104px minmax(0,1fr) 62px 40px;align-items:center;gap:10px;
+  padding:4px 8px;border-radius:9px;transition:background .25s}
+.lab-pal{font:500 16px/1.2 var(--cuerpo);color:var(--tx)}
+.lab-pista{height:16px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.lab-pista i{display:block;height:100%;width:var(--w,0%);border-radius:5px;background:var(--c);
+  transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.lab-pct{text-align:right;font-size:14px}
+.lab-n{text-align:right;font-size:12.5px;color:var(--tx-3)}
+.lab-fila.sale{background:rgba(var(--fu-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--fu-rgb),.55)}
+.lab-fila.sale .lab-pal{color:#fff;font-weight:700}
+.lab-barras .nota-ej{margin-top:auto}
+
+/* Comparar dos temperaturas */
+.lab-comparar{position:absolute;inset:0;z-index:2;padding:18px;border-radius:16px;background:rgba(var(--noche-2-rgb),.98);
+  display:flex;flex-direction:column;gap:12px}
+.lab-comparar[hidden]{display:none}
+.lab-comp-cab{display:flex;justify-content:space-between;align-items:center}
+.lab-comp-cab .btn-inst{min-height:34px;font-size:13px}
+.lab-comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}
+.lab-comp-col{display:flex;flex-direction:column;gap:6px}
+.lab-comp-col > .lectura{font-size:17px;color:var(--acento);margin-bottom:2px}
+.lab-comp-fila{display:grid;grid-template-columns:86px minmax(0,1fr) 28px;gap:8px;align-items:center;font:500 13.5px/1.2 var(--cuerpo);color:var(--tx-2)}
+.lab-comp-fila .lab-pista{height:12px}
+.lab-comp-fila b{text-align:right;font-size:13px}
+
+/* Ruleta */
+.lab-ruleta{align-items:center;text-align:center}
+.lab-rueda-caja{position:relative;width:212px;height:212px;flex:none}
+.lab-rueda{width:100%;height:100%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+.lab-giro{transform-origin:128px 128px;transform-box:view-box}
+.lab-giro path{stroke:rgba(var(--noche-rgb),.9);stroke-width:1.5}
+.lab-giro text{font:700 11px/1 var(--cuerpo);fill:#fff;text-anchor:middle;dominant-baseline:central;
+  paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}
+.lab-eje{fill:var(--noche);stroke:rgba(255,255,255,.25);stroke-width:2}
+.lab-puntero{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;z-index:1;
+  border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #fff;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+.lab-salio{font:400 30px/1.1 var(--titulo);color:var(--c,#fff);min-height:33px;margin-top:-4px}
+.lab-chiste{font:500 13px/1.35 var(--cuerpo);color:var(--rosa-tx-claro);background:rgba(var(--fu-rgb),.1);
+  border:1px solid rgba(var(--fu-rgb),.35);border-radius:10px;padding:7px 10px;margin-top:-2px}
+.lab-chiste[hidden]{display:none}
+.lab-hist{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-height:50px;overflow:hidden}
+.lab-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+  background:rgba(255,255,255,.06);font:500 12px/1.2 var(--cuerpo);color:var(--tx-2)}
+.lab-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.lab-chip.nuevo{color:#fff;box-shadow:inset 0 0 0 1px var(--c)}
+
+.lab-pie{flex:none;font:400 15px/1.3 var(--cuerpo);color:var(--tx-2);margin-top:-4px}
+.lab-pie b{color:#fff}

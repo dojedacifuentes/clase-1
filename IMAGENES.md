@@ -1,19 +1,30 @@
 # Imágenes del taller 1
 
-Las de los temas 1 y 2, la portada y la actividad vienen de la clase de muestra (Google Flow, Nano Banana, 17-11-2026).
-Las provisorias (`relleno-*.jpg`) llevan un rótulo con lo que debe ir; estos son sus pedidos para Flow, en 16:9.
-Paleta: azul noche `#00060F`, celeste `#3D9BE9` y frambuesa `#BE3455`. Después de elegir, se recortan y optimizan con
-`scripts/imagenes.py` de la skill y se reemplaza el archivo con el mismo nombre (sin `relleno-`), cambiando la ruta en
-`index.html` y el crédito de la última lámina.
+Paleta de todas: azul noche `#00060F`, celeste `#3D9BE9` y frambuesa `#BE3455`, sin texto dentro de la imagen.
 
-| Lámina | Archivo | Registro | Dónde va el sujeto | Pedido |
-|---|---|---|---|---|
-| 48 · Portadilla del tema 3 (fondo tenue) | `relleno-parametros.jpg` → `parametros.jpg` | B · Render conceptual | Centro | Render 3D minimalista estilo producto: un panel de control con dos perillas y un deslizador, uno marcado «temperatura» con un termómetro pequeño y otro con líneas de texto de distinto largo. Fondo azul noche casi negro (#00060F), acentos de luz celeste (#3D9BE9) y frambuesa (#BE3455), iluminación de estudio suave, objeto centrado con aire alrededor. Sin texto. |
-| 50 · ¿Qué es un parámetro? | `relleno-camara.jpg` → `camara.jpg` | A · Foto de oficina | Centro, vertical | Fotografía realista: sobre un escritorio de oficina, una cámara con sus perillas en primer plano y, detrás, dos fotos impresas de la misma escena de oficina, una cálida y nítida y otra fría y desenfocada; luz natural; paleta azul noche, frambuesa y celeste en los objetos. Sin texto. |
-| 52 · Temperatura | `relleno-temperatura.jpg` → `temperatura.jpg` | B · Render conceptual | Derecha | Render 3D minimalista: un dial redondo que va de celeste a frambuesa; del lado celeste salen pocas palabras ordenadas en fila y del lado frambuesa, muchas palabras que se dispersan como chispas. Fondo azul noche (#00060F), luces celeste y frambuesa. Sin texto legible. |
-| 60 · Portadilla del tema 4 (fondo tenue) | `relleno-validacion.jpg` → `validacion.jpg` | C · Visualización abstracta | Centro | Visualización cinematográfica: una lupa de luz celeste sobre una burbuja de chat con líneas de texto; dos líneas marcadas en frambuesa y, a los lados, dos documentos pequeños unidos por hilos de luz. Fondo azul noche casi negro. Sin texto legible. |
-| 68 · Método SIFT | `relleno-sift.jpg` → `sift.jpg` | D · Escena de impacto | Derecha | Escena cinematográfica: una persona de oficina, de espaldas, se detiene frente a una pantalla grande y abre varias pestañas que flotan a su alrededor para averiguar quién está detrás de un sitio web; ciudad nocturna por la ventana; luces celeste y frambuesa; espacio libre a la izquierda para texto. Sin texto legible. |
-| 39 · Misión: entrega 1 | `relleno-mision-1.jpg` → `mision-1.jpg` | A · Foto de oficina | Centro | Fotografía realista y luminosa de una asistente administrativa que escribe en su notebook una ficha de una página con una tabla, mientras conversa por videollamada con dos compañeros; oficina moderna; paleta azul noche, frambuesa y celeste en la ropa y los objetos. Sin texto legible. |
-| 73 · Misión: entrega 3 | `relleno-mision-3.jpg` → `mision-3.jpg` | A · Foto de oficina | Centro | Fotografía realista de un asistente de bodega frente a dos pantallas con dos respuestas de un chat de IA, una corta y otra larga, que marca en una libreta cuál elige; luz natural; paleta azul noche, frambuesa y celeste. Sin texto legible. |
-| 74 · Misión: entrega 4 | `relleno-mision-4.jpg` → `mision-4.jpg` | A · Foto de oficina | Centro | Fotografía realista de una secretaria de un centro médico que revisa en el notebook una respuesta de IA con dos sitios web abiertos al lado y subraya una línea en una hoja impresa; luz natural; paleta azul noche, frambuesa y celeste. Sin texto legible. |
-| 12 · Abre Gemini | `qr-gemini.png` | QR | — | Hecho con `imagenes.py qr https://gemini.google.com/app`. |
+## Hechas para este taller (27-11-2026)
+
+Google Flow, proyecto «nov 27 - 20:51», modelo Nano Banana 2.1, 16:9 (1376 × 768), sin costo de puntos. Se bajaron en
+WebP y se guardaron en JPG (calidad 86). El agente de Flow traduce el pedido al inglés antes de generar.
+
+| Lámina | Archivo | Pedido (tal cual se envió) |
+|---|---|---|
+| 48 · Portadilla del tema 3 (fondo tenue) | `parametros.jpg` | Render 3D minimalista estilo producto: el panel de control de un instrumento científico con dos perillas metálicas y un deslizador, sobre fondo azul noche casi negro (#00060F), con acentos de luz celeste (#3D9BE9) y frambuesa (#BE3455), iluminación de estudio suave, objeto centrado con aire alrededor. |
+| 50 · ¿Qué es un parámetro? | `camara.jpg` | Fotografía realista sobre un escritorio de oficina: una cámara fotográfica con sus perillas en primer plano y, detrás, dos fotos impresas de la misma escena de oficina, una cálida y nítida y otra fría y desenfocada; luz natural; objetos en azul noche, frambuesa y celeste. |
+| 52 · Temperatura (lámina original) | `temperatura.jpg` | Render 3D minimalista: un dial redondo de instrumento científico cuyo arco va del celeste (#3D9BE9) al frambuesa (#BE3455); del lado celeste salen pocas fichas pequeñas ordenadas en una fila y del lado frambuesa muchas fichas que se dispersan como chispas. Fondo azul noche casi negro (#00060F), iluminación de estudio suave, el dial ubicado a la derecha del encuadre. |
+| 60 · Portadilla del tema 4 (fondo tenue) | `validacion.jpg` | Visualización cinematográfica abstracta: una lupa de luz celeste sobre una burbuja de conversación con líneas de texto borrosas; dos líneas resaltadas en frambuesa y, a los lados, dos documentos pequeños unidos a la burbuja por hilos de luz. Fondo azul noche casi negro, composición centrada con aire alrededor. |
+| 68 · Método SIFT | `sift.jpg` | Escena cinematográfica: una persona de oficina, de espaldas, se detiene frente a una pantalla grande y a su alrededor flotan varias pestañas de navegador translúcidas mientras averigua quién está detrás de un sitio web; ciudad nocturna por la ventana; luces celeste y frambuesa sobre azul noche; la persona en el tercio derecho y espacio libre oscuro a la izquierda. |
+| 39 · Misión: entrega 1 | `mision-1.jpg` | Fotografía realista y luminosa de una asistente administrativa chilena en su escritorio, escribiendo en su notebook una ficha de una página con una tabla, mientras en una esquina de la pantalla se ve una videollamada con dos compañeros; oficina moderna; luz natural; ropa y objetos en azul noche, frambuesa y celeste. |
+| 73 · Misión: entrega 3 | `mision-3.jpg` | Fotografía realista de un asistente administrativo de una bodega frente a dos monitores que muestran dos respuestas de un chat de inteligencia artificial, una corta y otra larga, mientras anota en una libreta cuál elige; bodega ordenada al fondo; luz natural; ropa y objetos en azul noche, frambuesa y celeste. |
+| 74 · Misión: entrega 4 | `mision-4.jpg` | Fotografía realista de una secretaria de un centro médico que revisa en su notebook una respuesta de inteligencia artificial con dos sitios web abiertos al lado, mientras subraya una línea en una hoja impresa; luz natural; ropa y objetos en azul noche, frambuesa y celeste. |
+
+## Portada
+
+`video/portada-etech.webm` y `.mp4`: video generado por el relator con Gemini (9:16), recortado a un loop de 9 s sin
+corte (fundido de 1 s entre el final y el comienzo), sin audio. `img/portada-etech-poster.jpg` es su primer cuadro y es
+lo que va en el PPTX y el PDF.
+
+## De la clase de muestra (17-11-2026)
+
+Portada antigua, actividad, colega, tazas, taco, akita, robot, red neuronal, desafíos y el artículo de Vaswani y otros:
+ver los pedidos en `references/imagenes.md` de la skill `presentacion-web-clase`.

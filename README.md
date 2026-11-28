@@ -4,8 +4,8 @@ Presentación del taller 1 del curso *Inteligencia artificial (IA) generativa pa
 aprendizajes esperados 1 a 4, Empoderatech): 4 horas y 86 láminas, con reloj de clase, salas con cuenta regresiva y las
 cuatro prácticas evaluadas del aula. Es un sitio estático: se publica en Vercel sin paso de compilación.
 
-Estado: **borrador**. Seis láminas son espacios con título para completar (27, 35, 42, 59, 71 y 75) y las imágenes de
-los temas 3 y 4 y de las misiones 1, 3 y 4 son provisorias.
+Estado: **borrador con láminas interactivas**, en la rama `interactivos` hasta que se revise (la versión publicada
+sigue en `main`). Las imágenes son las definitivas, hechas con Flow para esta clase, y la portada es un video en loop.
 
 ## Recorrido
 
@@ -49,6 +49,27 @@ imágenes y notas. Los temas 3 y 4 siguen la misma estructura con el contenido d
   el reloj; en la videollamada se comparte solo la ventana principal.
 - La dirección guarda la lámina (`#12`), así que se puede retomar o compartir una lámina exacta.
 
+## Láminas interactivas
+
+Cada lámina interactiva conserva su versión original: es la que sale en el PPTX, el PDF y el celular, y en la web se ve
+con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cada una funcionan solo en esa lámina.
+
+| Lámina | Qué hace | Teclas |
+|---|---|---|
+| 1 · Portada | Video del logo en loop, sin sonido; en el PPTX va su primer cuadro. | — |
+| 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
+| 16 · Machine learning | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
+| 35 · Batalla de prompts | Dos respuestas reales de Gemini tapadas para votar antes de verlas; E marca lo que inventó la versión 1. | 1 y 2 destapan · E explica · R reinicia |
+| 52 · Temperatura | Laboratorio: la misma frase con temperatura de 0,1 a 2, con sorteo real sobre probabilidades de ejemplo. | G genera · V veinte veces · 1 2 3 ajustes · R reinicia |
+| 54 · Longitud | La respuesta larga real de Gemini cortada según el límite de tokens, frente a la de 50 palabras. | Q W ajustan · R reinicia |
+| 55 · Iteración | Tres respuestas reales al mismo pedido, sus diferencias y la versión ajustada. | G regenera · D diferencias · A ajusta · R reinicia |
+| 64 · Encuentra los errores | «Departamento de investigaciones de IA»: el curso clasifica cada fragmento del informe de Camila (caso ficticio) con ayuda de evidencias y al final se decide si el informe sale; autorizarlo sin corregir muestra las consecuencias (ficticias). | 1 a 5 clasifican · H revela el siguiente · T tres minutos · R reinicia · Esc vuelve |
+
+**Qué es real y qué es ilustrativo.** Las respuestas de Gemini son reales y se copiaron tal cual (Gemini, «Ayuda en tu
+día a día · 4 Hydrogen», 27-11-2026, cada una en una conversación nueva): están en `datos/gemini-respuestas.json` con
+su pedido y su enlace. El clasificador de la lámina 16 calcula de verdad. El informe de la lámina 64, sus evidencias y sus consecuencias son un caso armado para la clase. Las probabilidades del laboratorio de
+temperatura son un ejemplo armado para la clase y la lámina lo dice; el sorteo sí es real.
+
 ## Verla en local
 
 ```bash
@@ -63,7 +84,7 @@ Luego abre `http://localhost:3112`.
 2. **Framework Preset:** `Other`. **Build Command:** vacío. **Output Directory:** `.` (la raíz).
 3. **Deploy.**
 
-`.vercelignore` deja fuera de la publicación este README y la lista de imágenes.
+`.vercelignore` deja fuera de la publicación este README, la lista de imágenes, `datos/` y `pruebas/`.
 
 ## Exportar a PPTX y PDF
 
@@ -82,15 +103,22 @@ Deja en `salida/` (fuera del repositorio) el PPTX, el PDF, las capturas y una ho
 | `index.html` | Las láminas, las ventanas emergentes y la configuración de la clase (título, pie y plan de tiempos). |
 | `css/marca.css` | Colores, letras y arcos de la marca. |
 | `css/motor.css` y `js/motor.js` | El motor de la presentación: no se editan por clase. |
-| `css/clase.css` | Estilos propios de esta clase: espacios por completar y láminas de entrega. |
+| `css/clase.css` | Estilos propios de esta clase: láminas de entrega, hojas de ejemplo y portada en video. |
+| `js/experiencias.js` y `css/experiencias.css` | La base de las láminas interactivas: las monta al llegar a su lámina y deja la original para exportar. |
+| `js/exp-*.js` y `css/exp-*.css` | Una experiencia por lámina. |
+| `js/datos-gemini.js` | Las respuestas reales de Gemini; se genera con `python datos/a-js.py` desde `datos/gemini-respuestas.json`. |
+| `js/vendor/` | Three.js r187 (licencia MIT). |
+| `video/` | La portada en WebM y MP4. |
+| `plantillas/` | Las cuatro plantillas de entrega en Word y su página de descarga (`plantillas/hacer_plantillas.py` las rehace). |
+| `datos/` y `pruebas/` | Respuestas de Gemini, scripts y páginas de prueba; no se publican. |
 | `img/` | Imágenes de la clase, logos y QR. |
-| `IMAGENES.md` | Lo que debe mostrar cada imagen provisoria, para generarla. |
+| `IMAGENES.md` | El pedido con que se hizo cada imagen, para rehacerla. |
 | `fonts/` | Varela Round y Montserrat (licencia SIL OFL, ver `OFL-*.txt`). |
 
 ## Créditos
 
-- Imágenes: generadas con Google Flow (Nano Banana) para la clase de muestra, salvo el logo de Empoderatech y la captura
-  del artículo de Vaswani y otros (2017). Las de los temas 3 y 4 y las de las misiones 1, 3 y 4 son provisorias.
+- Imágenes: generadas con Google Flow (Nano Banana) para esta clase y para la clase de muestra, salvo el logo de
+  Empoderatech y la captura del artículo de Vaswani y otros (2017). El video de la portada se generó con Gemini.
 - Íconos de [Lucide](https://lucide.dev) (licencia ISC).
 - Marca Empoderatech: noche `#00060F`, frambuesa `#BE3455`, celeste `#3D9BE9` y grafito `#40444B`; títulos en Varela
   Round y texto en Montserrat.

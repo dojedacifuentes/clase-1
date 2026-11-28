@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba · Departamento de investigaciones de IA</title>
+<meta name="theme-color" content="#00060F">
+<link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/motor.css">
+<link rel="stylesheet" href="../css/clase.css">
+<link rel="stylesheet" href="../css/experiencias.css">
+<link rel="stylesheet" href="../css/exp-investigacion.css">
+<script src="../js/motor.js" defer></script>
+<script src="../js/experiencias.js" defer></script>
+<script src="../js/exp-investigacion.js" defer></script>
+</head>
+<body>
+<!-- Página de prueba de la experiencia «Departamento de investigaciones de IA» (lámina 64 de index.html).
+     No se publica (.vercelignore deja fuera pruebas/). La lámina del medio es la misma <section> que va en index.html. -->
+<script type="application/json" id="config-clase">
+{
+  "id": "prueba-investigacion",
+  "titulo": "Prueba · Departamento de investigaciones de IA",
+  "pie": {"logo": "../img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 1"},
+  "plan": [
+    {"bloque": "Tema 4 · Validación de resultados", "min": 20, "color": "p2", "corto": "Tema 4"}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Prueba: Departamento de investigaciones de IA">
+<div class="escenario" id="escenario">
+
+<!-- Lámina vacía antes -->
+<section class="slide" data-titulo="Lámina vacía (antes)" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Prueba</p><h1>Lámina vacía antes</h1></header>
+</section>
+
+<!-- 64 · Encuentra los errores -->
+<section class="slide" data-titulo="Encuentra los errores" data-parte="Tema 4 · Validación de resultados">
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Interactivo · Ejemplo ficticio</p><h1>Encuentra los errores</h1></header>
+    <div class="dos-col crece" style="--cols:minmax(0,1.4fr) minmax(0,1fr);--gap:30px;--alinea:center">
+      <div class="caja-codigo respuesta-ia anim" style="--d:1">
+        <p class="cc-cab">Respuesta que recibió Camila</p>
+        <p class="cc-cod">«El registro de facturas lo lleva la secretaria del gerente. De cada factura se anotan el número, la fecha, el proveedor y el monto. Según el estudio "Oficinas Ordenadas 2019", el 87 % de las empresas pierde al menos una factura al año. Para pasar a pesos los montos en UF, considera que la UF vale $28.000. Las mujeres suelen destacar en este trabajo por su paciencia y orden. Te recomiendo además inscribirte en un curso de contabilidad avanzada.»</p>
+      </div>
+      <div class="col">
+        <p class="lead anim" style="--d:2">Camila preguntó cómo llevar el registro de facturas.</p>
+        <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Qué no usarías? Escríbelo en el chat.</span></div>
+        <button class="btn anim" style="--d:4" type="button" data-popup="errores"><svg class="i"><use href="#i-eye"/></svg><span>Ver los cuatro problemas</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="vista-exp" data-exp="investigacion">
+    <header class="cab"><p class="kicker">Tema 4 · Departamento de investigaciones de IA</p><h1>Encuentra los errores</h1></header>
+  </div>
+  <aside class="notas"><p>Ejemplo ficticio del tema 4 del aula; los datos son inventados a propósito.</p><p>Los cuatro problemas: el estudio con nombre, año y porcentaje (dato inventado); el valor de la UF (cambia todos los días); «la secretaria» y «las mujeres destacan por su paciencia» (sesgo); el curso de contabilidad (no responde a lo pedido). Lo que sirve: los datos que se anotan de cada factura.</p><p><b>Departamento de investigaciones de IA:</b> abre el expediente, pregunta en el chat qué fragmento revisar y qué problema tiene, clasifícalo con lo que digan (teclas 1 a 5) y lee en voz alta la retroalimentación (H revela el siguiente, T enciende 3 minutos, R reinicia). La planilla y la revisión mensual son agregados que están bien: marcarlos como error cuenta como falsa alarma.</p><p>Al final pregunta «¿autorizamos o rechazamos?»: «Autorizar envío» muestra el botón del desastre y «Rechazar y corregir», lo encontrado con su decisión (mantener, corregir o descartar).</p></aside>
+</section>
+
+<!-- Lámina vacía después -->
+<section class="slide" data-titulo="Lámina vacía (después)" data-parte="Tema 4 · Validación de resultados">
+  <header class="cab"><p class="kicker">Prueba</p><h1>Lámina vacía después</h1></header>
+</section>
+
+</div>
+</main>
+
+<template id="pop-errores"><p class="kicker">Los cuatro problemas</p><h3 id="popupTitulo">Lo que Camila no puede usar tal cual</h3><p><b>Dato inventado:</b> el estudio con nombre, año y porcentaje, imposible de comprobar.</p><p><b>Desactualizado:</b> el valor de la UF cambia todos los días.</p><p><b>Sesgo:</b> supone que lo hace «la secretaria» y que las mujeres destacan «por su paciencia».</p><p><b>No responde lo pedido:</b> el curso de contabilidad que nadie preguntó.</p><p>Lo que sí sirve: los datos que se anotan de cada factura.</p></template>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol></svg>
+</body>
+</html>

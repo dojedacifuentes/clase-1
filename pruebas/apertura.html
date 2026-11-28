@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba · Apertura del tema 1 · El despertar</title>
+<meta name="description" content="Página de prueba de la experiencia «El despertar» (portadilla del tema 1, lámina 13 del taller 1).">
+<meta name="theme-color" content="#00060F">
+<link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/motor.css">
+<link rel="stylesheet" href="../css/clase.css">
+<link rel="stylesheet" href="../css/experiencias.css">
+<link rel="stylesheet" href="../css/exp-apertura.css">
+<script src="../js/motor.js" defer></script>
+<script src="../js/experiencias.js" defer></script>
+<script src="../js/exp-apertura.js" defer></script>
+</head>
+<body>
+<!-- Prueba de la experiencia «El despertar» (js/exp-apertura.js) con la lámina 13 del taller entre dos láminas vacías.
+     Se sirve con un servidor local (el import dinámico de Three.js no funciona por file://):
+       npx --yes http-server@14.1.1 . -p 3121 -c-1   y abre  http://localhost:3121/pruebas/apertura.html
+     Diferencia con index.html: aquí las rutas llevan ../ (la imagen de la vista original y el logo del pie). -->
+<script type="application/json" id="config-clase">
+{
+  "id": "prueba-apertura",
+  "titulo": "Prueba · Apertura del tema 1",
+  "pie": {"logo": "../img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 1"},
+  "plan": [
+    {"bloque": "Apertura", "min": 15},
+    {"bloque": "Tema 1 · Fundamentos de IA generativa", "min": 20, "corto": "Tema 1"}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Prueba: apertura del tema 1">
+<div class="escenario" id="escenario">
+
+<!-- 1 · Lámina vacía (antes) -->
+<section class="slide" data-titulo="Lámina vacía antes" data-parte="Apertura">
+  <aside class="notas"><p>Lámina vacía de prueba. Avanza para ver la apertura del tema 1.</p></aside>
+</section>
+
+<!-- 13 · Portadilla del tema 1 · experiencia «El despertar» (js/exp-apertura.js) -->
+<section class="slide seccion" data-titulo="Tema 1 · Fundamentos de IA generativa" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <div class="vista-original">
+    <img class="fondo-img tenue" src="../img/ia-red-neuronal.jpg" alt="">
+    <div class="sec-cont">
+      <p class="sec-num no-pptx anim" aria-hidden="true">01</p>
+      <div class="sec-txt">
+        <p class="kicker anim" style="--d:1">Tema 1 de 4 · Aprendizaje esperado 1</p>
+        <h1 class="titulo-xl anim" style="--d:2">Fundamentos de IA generativa</h1>
+        <p class="lead anim" style="--d:3">Qué es, cómo funciona, qué tipos hay y cuáles son sus límites</p>
+      </div>
+    </div>
+  </div>
+  <div class="vista-exp" data-exp="apertura">
+    <div class="sec-cont">
+      <p class="sec-num ap-num" aria-hidden="true">01</p>
+      <div class="sec-txt">
+        <p class="kicker ap-kicker">Tema 1 de 4 · Aprendizaje esperado 1</p>
+        <h1 class="titulo-xl ap-titulo">Fundamentos de IA generativa</h1>
+        <p class="ap-pregunta">¿Cómo puede una máquina escribir como nosotros?</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notas"><p><b>Apertura de unos 12 segundos:</b> haz clic o presiona Enter para despertar la red (si no tocas nada, despierta sola a los 3 segundos); S la salta y A la repite.</p><p>Ya armada, cada clic o Enter envía una señal que termina en el punto fucsia: la palabra que la máquina elige.</p><p>Mientras se arma, pregunta: «¿Cómo puede una máquina escribir como nosotros?», y deja la respuesta para «¿Cómo funciona?».</p></aside>
+</section>
+
+<!-- 2 · Lámina vacía (después) -->
+<section class="slide" data-titulo="Lámina vacía después" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <aside class="notas"><p>Lámina vacía de prueba. Vuelve con ← para ver el estado final de la apertura.</p></aside>
+</section>
+
+</div>
+</main>
+</body>
+</html>

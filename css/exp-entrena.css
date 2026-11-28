@@ -1,0 +1,38 @@
+/* =====================================================================
+   EXPERIENCIA · Entrena tu filtro (js/exp-entrena.js)
+   ===================================================================== */
+.ent{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) 250px minmax(0,1fr);gap:14px}
+.ent .inst{padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.ent-lista,.ent-pred{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ent-lista li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:9px;
+  background:rgba(255,255,255,.035);border-left:3px solid transparent}
+.ent-lista li.spam{border-left-color:var(--fu)}
+.ent-lista li.imp{border-left-color:var(--ce)}
+.ent-lista li.sesgada{background:rgba(var(--fu-rgb),.1)}
+.ent-asunto{font:500 13.5px/1.3 var(--cuerpo);color:var(--tx)}
+.ent-btns{display:flex;gap:4px;flex:none}
+.ent-btns button{min-height:30px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;
+  color:var(--tx-3);font:600 11.5px/1 var(--cuerpo);cursor:pointer}
+.ent-btns button[aria-pressed="true"][data-y="imp"]{background:rgba(var(--ce-rgb),.22);border-color:var(--ce);color:#fff}
+.ent-btns button[aria-pressed="true"][data-y="spam"]{background:rgba(var(--fu-rgb),.24);border-color:var(--fu);color:#fff}
+.ent-sub{font:500 13px/1.2 var(--cuerpo);color:var(--tx-3)}
+.ent-pesos{display:grid;gap:12px}
+.ent-tit{font:700 12px/1 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.ent-col.spam .ent-tit{color:var(--fu-claro)}
+.ent-col.imp .ent-tit{color:var(--ce-claro)}
+.ent-col ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ent-col li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;align-items:center;font:500 13px/1.2 var(--mono);color:var(--tx)}
+.ent-col li i{display:block;height:9px;border-radius:4px;width:var(--w)}
+.ent-col.spam li i{background:var(--fu)}
+.ent-col.imp li i{background:var(--ce)}
+.ent-pred li{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07)}
+.ent-veredicto{font:500 13px/1 var(--cuerpo);color:var(--tx-2);display:flex;gap:8px;align-items:baseline}
+.ent-pred li.spam .ent-veredicto b{color:var(--fu-claro)}
+.ent-pred li.imp .ent-veredicto b{color:var(--ce-claro)}
+.ent-pred li.spam{border-color:rgba(var(--fu-rgb),.4)}
+.ent-acciones{display:flex;gap:8px;margin-top:auto}
+.ent-acciones .btn-inst{min-height:40px;font-size:14px}
+.ent-sesgo[aria-pressed="true"]{border-color:var(--fu);background:rgba(var(--fu-rgb),.18)}
+.ent-pie{flex:none;font:400 15px/1.35 var(--cuerpo);color:var(--tx-2)}
+.ent-pie b{color:#fff}

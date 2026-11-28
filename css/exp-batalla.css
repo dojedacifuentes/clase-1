@@ -1,0 +1,60 @@
+/* =====================================================================
+   EXPERIENCIA · Batalla de prompts (js/exp-batalla.js)
+   ===================================================================== */
+.bat{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;min-height:0}
+.bat-col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.bat-et{display:flex;align-items:center;gap:10px;font:700 12.5px/1 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3)}
+.bat-n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:400 18px/1 var(--titulo);letter-spacing:0;
+  background:rgba(255,255,255,.07);color:#fff}
+.v2 .bat-n{background:linear-gradient(120deg,var(--fr),var(--fu))}
+.bat-prompt{font:400 14.5px/1.55 var(--mono);color:var(--tx);background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:10px 14px;min-height:64px}
+.v1 .bat-prompt{font-size:17px;display:flex;align-items:center}
+.bat-prompt .tag{font-family:var(--cuerpo);font-size:10.5px;padding:2px 7px;vertical-align:1px;margin-right:2px}
+.bat-resp{position:relative;flex:1;min-height:0;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,rgba(var(--noche-3-rgb),.9),rgba(var(--noche-2-rgb),.9));padding:10px 14px;overflow:hidden}
+.bat-et-r{font:700 11px/1 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3);margin-bottom:6px}
+.bat-txt{font:400 13px/1.38 var(--cuerpo);color:var(--tx)}
+.bat-txt p{margin:0 0 3px}
+.bat-txt p.vineta{padding-left:14px;position:relative}
+.bat-txt p.vineta::before{content:"•";position:absolute;left:2px;color:var(--ce)}
+.bat-txt b{color:#fff}
+.bat-vs{display:grid;place-items:center;font:400 22px/1 var(--titulo);color:var(--tx-3)}
+/* marcas que se encienden al explicar */
+.bat .marca{border-radius:3px;transition:background .3s,box-shadow .3s}
+.bat-explicado .bat .marca.mal,.modo-export .bat .marca.mal{background:rgba(var(--fu-rgb),.3);box-shadow:inset 0 -2px 0 var(--fu);color:#fff}
+.bat-explicado .bat .marca.bien,.modo-export .bat .marca.bien{background:rgba(var(--ce-rgb),.25);box-shadow:inset 0 -2px 0 var(--ce);color:#fff}
+/* tapa para votar antes de ver */
+.bat-tapa{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  border:0;border-radius:14px;cursor:pointer;color:var(--tx-2);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 12px,transparent 12px 24px),var(--noche-2);
+  transition:opacity .45s,transform .45s}
+.bat-tapa span{font:400 64px/1 var(--titulo);color:rgba(255,255,255,.35)}
+.bat-tapa small{font:600 14px/1 var(--cuerpo)}
+.bat-col:not(.tapada) .bat-tapa{opacity:0;pointer-events:none;transform:scale(1.03)}
+.bat-col.destapa .bat-resp{animation:bat-luz .7s ease-out}
+@keyframes bat-luz{0%{box-shadow:0 0 0 0 rgba(var(--fu-rgb),.6)}100%{box-shadow:0 0 0 14px rgba(var(--fu-rgb),0)}}
+.bat-pie{display:flex;align-items:center;gap:12px}
+.bat-pie .chat{flex:1}
+.bat-explicar{min-height:44px}
+.bat-porque{display:none;gap:14px}
+.bat-explicado .bat-porque,.modo-export .bat-porque{display:flex}
+.bat-explicado .bat-pie .chat{display:none}
+.bat-porque p{flex:1;font:500 14px/1.3 var(--cuerpo);color:var(--tx-2);padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04)}
+.bat-porque p b{color:#fff}
+.modo-export .bat-explicar{display:none}
+/* compacta: la etiqueta flota a la derecha y el texto real de Gemini cabe entero (web y exportación) */
+.bat-et-r{float:right;margin:2px 0 4px 12px}
+.bat-txt{font-size:12.6px;line-height:1.36}
+.bat-prompt{font-size:13.6px;line-height:1.45}
+.v1 .bat-prompt{font-size:16px}
+.bat-porque{flex:1}
+.modo-export .bat-pie .chat{display:none}
+.bat-tapa kbd{font:600 11px/1 var(--mono);padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--tx-2);margin-left:6px}
+.bat-txt p{margin:0 0 2px}
+.bat-resp{padding:8px 14px}
+/* la etiqueta va sobre el borde, como leyenda, y no le quita alto ni ancho a la respuesta */
+.bat-resp{overflow:visible;padding-top:10px}
+.bat-et-r{float:none;position:absolute;top:-6px;left:12px;margin:0;padding:0 6px;background:var(--noche);border-radius:4px;line-height:12px}
+.bat-col.tapada .bat-txt{visibility:hidden}
+.bat-et-r{z-index:3}

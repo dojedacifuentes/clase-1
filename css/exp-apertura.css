@@ -1,0 +1,73 @@
+/* =====================================================================
+   EXPERIENCIA · El despertar (js/exp-apertura.js)
+   Portadilla del tema 1: oscuridad, una chispa, la red 3D, pulsos y el título.
+   La experiencia ocupa la lámina entera; el texto usa las piezas de la portadilla
+   (.sec-cont, .sec-num, .kicker, .titulo-xl, .lead) para calzar con las demás.
+   ===================================================================== */
+.vista-exp[data-exp="apertura"]{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;
+  gap:0;padding:52px 72px 74px}
+
+/* ---------- Capas: oscuridad, red (canvas) y texto ---------- */
+.ap-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(900px 560px at 50% 46%,rgba(var(--noche-2-rgb),.55),transparent 70%),var(--noche);
+  transition:opacity 2.6s ease}
+.ap-lienzo{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+/* velo detrás del texto: la red sigue de fondo, pero el título se lee limpio */
+.ap-velo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.2s ease;
+  background:radial-gradient(480px 190px at 59% 48%,rgba(var(--noche-rgb),.74),rgba(var(--noche-rgb),.46) 52%,rgba(var(--noche-rgb),0) 100%)}
+.vista-exp[data-exp="apertura"] .sec-cont{position:relative;z-index:3}
+.ap.ap-sin-cursor{cursor:none}
+.ap.ve-fondo .ap-fondo{opacity:0}
+.ap.ve-num .ap-velo{opacity:1}
+
+/* ---------- Anillo del nacimiento: se abre desde la chispa y se apaga ---------- */
+.ap-anillo{position:absolute;left:50%;top:50%;z-index:2;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;
+  border:1.5px solid rgba(var(--ce-claro-rgb),.7);opacity:0;transform:scale(.15);pointer-events:none}
+.ap-anillo.activo{animation:ap-anillo 1.7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ap-anillo{0%{opacity:.7;transform:scale(.15)}100%{opacity:0;transform:scale(3.4)}}
+
+/* ---------- La pregunta ---------- */
+.ap-pregunta{max-width:760px;font:500 26px/1.35 var(--cuerpo);color:var(--ce-tx)}
+
+/* ---------- El texto emerge: número, rótulo, título (palabra por palabra) y pregunta ---------- */
+.ap .ap-num,.ap .ap-kicker,.ap .ap-pal,.ap .ap-pregunta{
+  transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.ap .ap-num{opacity:0;transform:scale(1.05);filter:blur(12px);transition-duration:1.8s,2s,1.8s}
+.ap .ap-kicker{opacity:0;transform:translateX(-14px)}
+.ap .ap-pal{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(10px);transition-delay:calc(var(--i,0) * 110ms)}
+.ap .ap-pregunta{opacity:0;transform:translateY(10px);filter:blur(6px);transition-duration:1.5s,1.8s,1.5s}
+.ap.ve-num .ap-num,.ap.ve-kicker .ap-kicker,.ap.ve-titulo .ap-pal,.ap.ve-pregunta .ap-pregunta{opacity:1;transform:none;filter:none}
+
+/* Saltar: todo llega en un instante · Repetir: vuelve a oscuras sin transición */
+.ap.ap-rapido .ap-num,.ap.ap-rapido .ap-kicker,.ap.ap-rapido .ap-pal,.ap.ap-rapido .ap-pregunta,
+.ap.ap-rapido .ap-fondo,.ap.ap-rapido .ap-velo,.ap.ap-rapido .ap-pista{transition-duration:.35s;transition-delay:0s}
+.ap.ap-seco,.ap.ap-seco *{transition:none !important}
+
+/* ---------- Pista para despertar la red ---------- */
+.ap-pista{position:absolute;left:50%;bottom:96px;z-index:3;margin:0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:600 12px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);
+  opacity:0;transition:opacity 1.2s ease}
+.ap-pista kbd{margin:0 2px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--tx-2)}
+.ap.ve-pista .ap-pista{opacity:1}
+
+/* ---------- Saltar y Repetir: al lado de «Ver lámina original» ---------- */
+.ap-mando{position:absolute;left:var(--ap-izq,72px);bottom:22px;z-index:5;display:flex;gap:8px;transition:opacity .6s ease}
+.ap:not(.ap-final) .ap-mando{opacity:.6}
+.ap .ap-mando:hover,.ap .ap-mando:focus-within{opacity:1}
+.ap-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(var(--noche-2-rgb),.85);color:var(--tx-2);font:600 12.5px/1 var(--cuerpo);letter-spacing:.02em;cursor:pointer;
+  transition:color .2s,border-color .2s,opacity .4s,visibility 0s}
+.ap-btn:hover,.ap-btn:focus-visible{color:var(--tx);border-color:rgba(var(--ce-rgb),.6);outline:none}
+.ap-btn span{color:var(--acento)}
+.ap-btn kbd{padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);font:600 10.5px/1 var(--mono);color:var(--tx-2)}
+.ap.ap-sin-cursor .ap-btn{cursor:pointer}
+.ap.ap-final .ap-saltar{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s linear .4s}
+
+/* El pie de la lámina se apaga mientras dura la oscuridad y vuelve con las luces */
+.slide:has(> .vista-exp.ap) > .pie{transition:opacity 1.6s ease}
+.slide:has(> .vista-exp.ap:not(.ve-fondo)) > .pie{opacity:0}
+
+/* En «Todas las láminas» (copia sin la red): la portadilla final */
+.mini .clon .ap .ap-fondo,.mini .clon .ap .ap-velo,.mini .clon .ap .ap-pista,.mini .clon .ap .ap-mando{display:none}
+.mini .clon .ap .ap-num,.mini .clon .ap .ap-kicker,.mini .clon .ap .ap-pal,.mini .clon .ap .ap-pregunta{opacity:1;transform:none;filter:none}
