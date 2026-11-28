@@ -1,0 +1,45 @@
+/* =====================================================================
+   EXPERIENCIA · El aula: capturas reales en una ventana (js/exp-aula.js)
+   ===================================================================== */
+.aula-paso{cursor:pointer;position:relative;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.aula-paso:hover{transform:translateY(-4px);border-color:rgba(var(--ce-rgb),.55);box-shadow:0 18px 40px -18px rgba(var(--ce-rgb),.55)}
+.aula-paso.aula-activa{border-color:var(--ce)}
+.aula-ver{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font:600 12px/1 var(--cuerpo);color:var(--ce-claro);opacity:.75;transition:opacity .2s}
+.aula-paso:hover .aula-ver{opacity:1}
+.aula-ver kbd,.aula-cerrar kbd{font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--tx-2)}
+
+/* La ventana con la captura: cubre la lámina, sobre un velo */
+.aula-caja{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:22px 34px;
+  background:rgba(var(--noche-rgb),.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.aula-caja[hidden]{display:none}
+.aula-caja.entra .aula-panel{animation:aula-entra .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes aula-entra{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.aula-panel{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:12px}
+
+.aula-pestanas{display:flex;gap:6px;align-items:center}
+.aula-pestana{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);color:var(--tx-2);font:600 13px/1 var(--cuerpo);cursor:pointer}
+.aula-pestana:hover{border-color:rgba(var(--ce-rgb),.5);color:#fff}
+.aula-pestana[aria-selected="true"]{background:rgba(var(--ce-rgb),.16);border-color:var(--ce);color:#fff}
+.aula-n{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.1)}
+.aula-pestana[aria-selected="true"] .aula-n{background:var(--ce);color:var(--noche)}
+.aula-cerrar{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+  background:none;color:var(--tx-2);font:600 13px/1 var(--cuerpo);cursor:pointer}
+.aula-cerrar:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+
+.aula-ventana{margin:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.aula-barra{display:flex;align-items:center;gap:14px;height:32px;padding:0 14px;background:#1B2333}
+.aula-puntos{display:flex;gap:6px}
+.aula-puntos i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.aula-url{flex:1;max-width:640px;height:20px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(0,0,0,.35);
+  font:400 12px/1 var(--cuerpo);color:var(--tx-3);white-space:nowrap;overflow:hidden}
+.aula-url b{font-weight:600;color:var(--tx-2)}
+.aula-img{display:block;width:100%;height:auto;background:#F3F5F8}
+
+.aula-pie{margin:0;display:flex;gap:12px;align-items:baseline;font:400 15px/1.4 var(--cuerpo);color:var(--tx-2)}
+.aula-et{flex:none;font:700 11px/1 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--ce-claro)}
+
+@media (prefers-reduced-motion:reduce){
+  .aula-paso{transition:none}
+  .aula-paso:hover{transform:none}
+}
