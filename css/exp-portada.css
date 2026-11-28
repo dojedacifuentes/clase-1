@@ -1,0 +1,23 @@
+/* =====================================================================
+   EXPERIENCIA · Portada: el logo se enciende (js/exp-portada.js)
+   ===================================================================== */
+/* El SVG animado trae aire alrededor del logo (viewBox 8.9 146.9 505.2 206.2, el fijo es
+   54.5 192.5 414 115): a 53,8 px de alto y corrido 11,9 px, el logo queda donde estaba el fijo. */
+.portada .logo-portada.vivo{left:60.1px;top:34.1px;height:53.8px;cursor:pointer;transition:filter .3s}
+.portada .logo-portada.vivo:hover{filter:drop-shadow(0 0 10px rgba(var(--fu-rgb),.45))}
+
+/* Zona sobre el logo 3D del video */
+.portada-zona{position:absolute;right:0;top:158px;width:405px;height:332px;z-index:1;padding:0;border:0;background:none;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.portada-zona:focus{outline:none}
+.video-portada{transition:filter .35s ease}
+.portada-zona:hover ~ .video-portada{filter:brightness(1.15)}
+
+/* El video se apaga y se enciende con el interruptor del logo */
+.portada.logo-enciende .video-portada{animation:portada-enciende 2112ms linear both}
+.portada.logo-interruptor .video-portada{animation:portada-interruptor 3456ms linear both}
+@keyframes portada-enciende{0%,21%{filter:brightness(.12)}45%{filter:brightness(1.45)}72%,100%{filter:brightness(1)}}
+@keyframes portada-interruptor{0%,28%{filter:brightness(1)}40%,53%{filter:brightness(.12)}64%{filter:brightness(1.45)}82%,100%{filter:brightness(1)}}
+@media (prefers-reduced-motion:reduce){
+  .portada.logo-enciende .video-portada,.portada.logo-interruptor .video-portada{animation:none}
+}

@@ -56,7 +56,7 @@ con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cad
 
 | Lámina | Qué hace | Teclas |
 |---|---|---|
-| 1 · Portada | Video del logo en loop, sin sonido; en el PPTX va su primer cuadro. | — |
+| 1 · Portada | Video del logo en loop, sin sonido. El logo de arriba late; al llegar se enciende, y con un clic en él o en el del video el interruptor se apaga y se vuelve a encender, junto con el video (versión una tinta blanco del kit de logo animado, `datos/logo-blanco.py`). En el PPTX van el primer cuadro del video y el logo fijo. | E enciende |
 | 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
 | 16 · Machine learning | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
 | 24 · ¿Cómo funciona? | «Viaje al interior»: un modelo de lenguaje real y diminuto (7.232 parámetros, entrenado con una lista de 1.357 nombres) predice la letra que sigue; el curso adivina antes, y luego genera nombres y dice si estaban en la lista o los inventó. | Enter revela · L una letra · G genera · R vuelve al comienzo |
