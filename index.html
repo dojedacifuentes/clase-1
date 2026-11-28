@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/exp-entrena.css">
 <link rel="stylesheet" href="css/exp-apertura.css">
 <link rel="stylesheet" href="css/exp-investigacion.css">
+<link rel="stylesheet" href="css/exp-interior.css">
 <link rel="stylesheet" href="css/exp-guillotina.css">
 <link rel="stylesheet" href="css/exp-multiverso.css">
 <link rel="stylesheet" href="css/exp-batalla.css">
@@ -29,6 +30,7 @@
 <script src="js/exp-entrena.js" defer></script>
 <script src="js/exp-apertura.js" defer></script>
 <script src="js/exp-investigacion.js" defer></script>
+<script src="js/exp-interior.js" defer></script>
 <script src="js/datos-gemini.js" defer></script>
 <script src="js/exp-guillotina.js" defer></script>
 <script src="js/exp-multiverso.js" defer></script>
@@ -337,7 +339,7 @@
       </div>
     </div>
   </div>
-  <aside class="notas"><p><b>Apertura de unos 12 segundos:</b> haz clic o presiona Enter para despertar la red (si no tocas nada, despierta sola a los 3 segundos); S la salta y A la repite.</p><p>Ya armada, cada clic o Enter envía una señal que termina en el punto fucsia: la palabra que la máquina elige.</p><p>Mientras se arma, pregunta: «¿Cómo puede una máquina escribir como nosotros?», y deja la respuesta para «¿Cómo funciona?».</p></aside>
+  <aside class="notas"><p><b>Apertura de unos 12 segundos:</b> haz clic o presiona Enter para despertar la red (si no tocas nada, despierta sola a los 3 segundos); S la salta y A la repite.</p><p>Ya armada, cada clic o Enter envía una señal que termina en el punto fucsia, como la palabra que la máquina elige. Es una animación, no un modelo: uno real, diminuto, se ve por dentro en «¿Cómo funciona?».</p><p>Mientras se arma, pregunta: «¿Cómo puede una máquina escribir como nosotros?», y deja la respuesta para «¿Cómo funciona?».</p></aside>
 </section>
 
 <!-- 14 · Pregunta: ¿qué es la IA? -->
@@ -525,30 +527,42 @@
   <aside class="notas"><p>Lee la afirmación y haz clic en su reloj: tienen 15 segundos para votar en el chat con 👍 o 👎. Al terminar, la respuesta aparece sola (un clic en el reloj la muestra antes).</p></aside>
 </section>
 
-<!-- 24 · Cómo funciona -->
+<!-- 24 · Cómo funciona · experiencia «Viaje al interior» (js/exp-interior.js) -->
 <section class="slide" data-titulo="¿Cómo funciona?" data-parte="Tema 1 · Fundamentos de IA generativa">
-  <header class="cab"><p class="kicker">Tema 1 · ¿Cómo funciona?</p><h1>Predice la palabra más probable, una tras otra</h1></header>
-  <div class="dos-col crece">
-    <article class="card col anim" style="--d:1">
-      <div class="chat"><svg class="i"><use href="#i-message-circle"/></svg><span>Completa la frase en el chat</span></div>
-      <p class="frase-grande">«Hoy es lunes y tengo que ir al…»</p>
-      <div class="barras">
-        <div class="barra top" style="--w:88%"><p class="b-pal">trabajo</p><div class="b-pista"><i></i></div><p class="b-et">muy probable</p></div>
-        <div class="barra" style="--w:44%;--d:1"><p class="b-pal">médico</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
-        <div class="barra" style="--w:32%;--d:2"><p class="b-pal">banco</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
-        <div class="barra" style="--w:8%;--d:3"><p class="b-pal">gimnasio</p><div class="b-pista"><i></i></div><p class="b-et">poco probable 😅</p></div>
-      </div>
-    </article>
-    <ol class="pasos-v anim" style="--d:2">
-      <li><p><b>Aprendió</b> de millones de textos, antes de que tú le escribieras.</p></li>
-      <li><p><b>Recibe tu prompt:</b> lo que le pides, con lo que tú le das.</p></li>
-      <li><p><b>Predice</b> la palabra más probable, una tras otra.</p></li>
-      <li><p><b>Entrega un borrador</b> que suena bien… aunque no siempre sea cierto.</p></li>
-      <li><p><b>Tú revisas</b> y decides qué se usa.</p></li>
-    </ol>
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Tema 1 · ¿Cómo funciona?</p><h1>Predice la palabra más probable, una tras otra</h1></header>
+    <div class="dos-col crece">
+      <article class="card col anim" style="--d:1">
+        <div class="chat"><svg class="i"><use href="#i-message-circle"/></svg><span>Completa la frase en el chat</span></div>
+        <p class="frase-grande">«Hoy es lunes y tengo que ir al…»</p>
+        <div class="barras">
+          <div class="barra top" style="--w:88%"><p class="b-pal">trabajo</p><div class="b-pista"><i></i></div><p class="b-et">muy probable</p></div>
+          <div class="barra" style="--w:44%;--d:1"><p class="b-pal">médico</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
+          <div class="barra" style="--w:32%;--d:2"><p class="b-pal">banco</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
+          <div class="barra" style="--w:8%;--d:3"><p class="b-pal">gimnasio</p><div class="b-pista"><i></i></div><p class="b-et">poco probable 😅</p></div>
+        </div>
+      </article>
+      <ol class="pasos-v anim" style="--d:2">
+        <li><p><b>Aprendió</b> de millones de textos, antes de que tú le escribieras.</p></li>
+        <li><p><b>Recibe tu prompt:</b> lo que le pides, con lo que tú le das.</p></li>
+        <li><p><b>Predice</b> la palabra más probable, una tras otra.</p></li>
+        <li><p><b>Entrega un borrador</b> que suena bien… aunque no siempre sea cierto.</p></li>
+        <li><p><b>Tú revisas</b> y decides qué se usa.</p></li>
+      </ol>
+    </div>
+    <p class="fuente">Las barras son un ejemplo ilustrativo. Fuente: OpenAI (2025), «Por qué alucinan los modelos de lenguaje».</p>
   </div>
-  <p class="fuente">Las barras son un ejemplo ilustrativo. Fuente: OpenAI (2025), «Por qué alucinan los modelos de lenguaje».</p>
-  <aside class="notas"><p>Pide que completen la frase en el chat antes de explicar las barras.</p><p>Elige palabras probables, no verdaderas: por eso puede sonar muy segura y estar equivocada. Es la parte «cómo funciona» de la entrega 1.</p></aside>
+  <div class="vista-exp" data-exp="interior">
+    <header class="cab"><p class="kicker">Tema 1 · Viaje al interior de un modelo real</p><h1>Predice una letra tras otra</h1></header>
+  </div>
+  <aside class="notas">
+    <p><b>Viaje al interior</b>, unos 3 o 4 minutos (Enter revela, L agrega una letra, G genera un nombre, R vuelve al comienzo). Es un modelo de lenguaje de verdad, pero diminuto: aprendió nombres en español y predice la letra que sigue, igual que Gemini o ChatGPT predicen el fragmento de palabra que sigue.</p>
+    <p><b>1. Adivina.</b> Parte con «mari», que ya viene elegido: pide en el chat la letra que sigue, lee dos o tres respuestas y presiona Enter. Las barras son las probabilidades que calcula el modelo; «fin del nombre» también es una opción. Puedes repetir con «jo» o con un comienzo que te den en el chat.</p>
+    <p><b>2. Genera.</b> G escribe un nombre completo y sortea cada letra con esas probabilidades, así que no siempre sale la más alta. Hazlo dos o tres veces: con «mari» a veces sale un nombre de la lista; con «fran» o «cata» casi siempre inventa. Di: «Suena a nombre, pero no estaba en la lista: predice lo probable, no lo verdadero». Eso es una alucinación. Con L avanzas de a una letra y el curso adivina cada paso.</p>
+    <p><b>3. Por dentro.</b> Señala el esquema de abajo: las letras entran como fichas de 16 números, pasan por dos bloques de 64 neuronas y salen como 28 probabilidades. Las luces y las barras son el cálculo real; las cajas y las flechas, un esquema.</p>
+    <p>Cierra con la nota del pie: Gemini o ChatGPT hacen lo mismo a una escala muchísimo mayor. Por eso pueden sonar muy seguros y estar equivocados. Es la parte «cómo funciona» de la entrega 1.</p>
+    <p>«Ver lámina original» muestra la versión sin interacción: pide que completen «Hoy es lunes y tengo que ir al…» en el chat antes de explicar las barras. Fuente: OpenAI (2025), «Por qué alucinan los modelos de lenguaje».</p>
+  </aside>
 </section>
 
 <!-- 25 · Desafíos -->

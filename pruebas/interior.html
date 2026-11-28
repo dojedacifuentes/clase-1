@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba · Viaje al interior</title>
+<meta name="description" content="Página de prueba de la experiencia «Viaje al interior» (lámina 24 del taller 1, «¿Cómo funciona?»).">
+<meta name="theme-color" content="#00060F">
+<link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/motor.css">
+<link rel="stylesheet" href="../css/clase.css">
+<link rel="stylesheet" href="../css/experiencias.css">
+<link rel="stylesheet" href="../css/exp-interior.css">
+<script src="../js/motor.js" defer></script>
+<script src="../js/experiencias.js" defer></script>
+<script src="../js/exp-interior.js" defer></script>
+</head>
+<body>
+<!-- Prueba de la experiencia «Viaje al interior» (js/exp-interior.js) con la lámina 24 del taller entre dos láminas vacías.
+     Se sirve con un servidor local (el import dinámico del modelo no funciona por file://):
+       npx --yes http-server@14.1.1 . -p 3123 -c-1   y abre  http://localhost:3123/pruebas/interior.html#2
+     La lámina del medio es la misma <section> que va en index.html (no lleva imágenes, así que no cambia ninguna ruta).
+     Abajo van solo los tres íconos que usa la lámina; index.html ya los trae en su colección. -->
+<script type="application/json" id="config-clase">
+{
+  "id": "prueba-interior",
+  "titulo": "Prueba · Viaje al interior",
+  "pie": {"logo": "../img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 1"},
+  "plan": [
+    {"bloque": "Tema 1 · Fundamentos de IA generativa", "min": 20, "corto": "Tema 1"}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Prueba: Viaje al interior">
+<div class="escenario" id="escenario">
+
+<!-- Lámina vacía (antes) -->
+<section class="slide" data-titulo="Lámina vacía antes" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Prueba</p><h1>Lámina vacía antes</h1></header>
+  <aside class="notas"><p>Lámina vacía de prueba. Avanza para ver «Viaje al interior».</p></aside>
+</section>
+
+<!-- 24 · Cómo funciona · experiencia «Viaje al interior» (js/exp-interior.js) -->
+<section class="slide" data-titulo="¿Cómo funciona?" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Tema 1 · ¿Cómo funciona?</p><h1>Predice la palabra más probable, una tras otra</h1></header>
+    <div class="dos-col crece">
+      <article class="card col anim" style="--d:1">
+        <div class="chat"><svg class="i"><use href="#i-message-circle"/></svg><span>Completa la frase en el chat</span></div>
+        <p class="frase-grande">«Hoy es lunes y tengo que ir al…»</p>
+        <div class="barras">
+          <div class="barra top" style="--w:88%"><p class="b-pal">trabajo</p><div class="b-pista"><i></i></div><p class="b-et">muy probable</p></div>
+          <div class="barra" style="--w:44%;--d:1"><p class="b-pal">médico</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
+          <div class="barra" style="--w:32%;--d:2"><p class="b-pal">banco</p><div class="b-pista"><i></i></div><p class="b-et"></p></div>
+          <div class="barra" style="--w:8%;--d:3"><p class="b-pal">gimnasio</p><div class="b-pista"><i></i></div><p class="b-et">poco probable 😅</p></div>
+        </div>
+      </article>
+      <ol class="pasos-v anim" style="--d:2">
+        <li><p><b>Aprendió</b> de millones de textos, antes de que tú le escribieras.</p></li>
+        <li><p><b>Recibe tu prompt:</b> lo que le pides, con lo que tú le das.</p></li>
+        <li><p><b>Predice</b> la palabra más probable, una tras otra.</p></li>
+        <li><p><b>Entrega un borrador</b> que suena bien… aunque no siempre sea cierto.</p></li>
+        <li><p><b>Tú revisas</b> y decides qué se usa.</p></li>
+      </ol>
+    </div>
+    <p class="fuente">Las barras son un ejemplo ilustrativo. Fuente: OpenAI (2025), «Por qué alucinan los modelos de lenguaje».</p>
+  </div>
+  <div class="vista-exp" data-exp="interior">
+    <header class="cab"><p class="kicker">Tema 1 · Viaje al interior de un modelo real</p><h1>Predice una letra tras otra</h1></header>
+  </div>
+  <aside class="notas">
+    <p><b>Viaje al interior</b>, unos 3 o 4 minutos (Enter revela, L agrega una letra, G genera un nombre, R vuelve al comienzo). Es un modelo de lenguaje de verdad, pero diminuto: aprendió nombres en español y predice la letra que sigue, igual que Gemini o ChatGPT predicen el fragmento de palabra que sigue.</p>
+    <p><b>1. Adivina.</b> Parte con «mari», que ya viene elegido: pide en el chat la letra que sigue, lee dos o tres respuestas y presiona Enter. Las barras son las probabilidades que calcula el modelo; «fin del nombre» también es una opción. Puedes repetir con «jo» o con un comienzo que te den en el chat.</p>
+    <p><b>2. Genera.</b> G escribe un nombre completo y sortea cada letra con esas probabilidades, así que no siempre sale la más alta. Hazlo dos o tres veces: con «mari» a veces sale un nombre de la lista; con «fran» o «cata» casi siempre inventa. Di: «Suena a nombre, pero no estaba en la lista: predice lo probable, no lo verdadero». Eso es una alucinación. Con L avanzas de a una letra y el curso adivina cada paso.</p>
+    <p><b>3. Por dentro.</b> Señala el esquema de abajo: las letras entran como fichas de 16 números, pasan por dos bloques de 64 neuronas y salen como 28 probabilidades. Las luces y las barras son el cálculo real; las cajas y las flechas, un esquema.</p>
+    <p>Cierra con la nota del pie: Gemini o ChatGPT hacen lo mismo a una escala muchísimo mayor. Por eso pueden sonar muy seguros y estar equivocados. Es la parte «cómo funciona» de la entrega 1.</p>
+    <p>«Ver lámina original» muestra la versión sin interacción: pide que completen «Hoy es lunes y tengo que ir al…» en el chat antes de explicar las barras. Fuente: OpenAI (2025), «Por qué alucinan los modelos de lenguaje».</p>
+  </aside>
+</section>
+
+<!-- Lámina vacía (después) -->
+<section class="slide" data-titulo="Lámina vacía después" data-parte="Tema 1 · Fundamentos de IA generativa">
+  <header class="cab"><p class="kicker">Prueba</p><h1>Lámina vacía después</h1></header>
+  <aside class="notas"><p>Lámina vacía de prueba. Vuelve con ← para ver la experiencia como quedó.</p></aside>
+</section>
+
+</div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol></svg>
+</body>
+</html>

@@ -59,16 +59,19 @@ con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cad
 | 1 · Portada | Video del logo en loop, sin sonido; en el PPTX va su primer cuadro. | — |
 | 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
 | 16 · Machine learning | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
+| 24 · ¿Cómo funciona? | «Viaje al interior»: un modelo de lenguaje real y diminuto (7.232 parámetros, entrenado con una lista de 1.357 nombres) predice la letra que sigue; el curso adivina antes, y luego genera nombres y dice si estaban en la lista o los inventó. | Enter revela · L una letra · G genera · R vuelve al comienzo |
 | 35 · Batalla de prompts | Dos respuestas reales de Gemini tapadas para votar antes de verlas; E marca lo que inventó la versión 1. | 1 y 2 destapan · E explica · R reinicia |
 | 52 · Temperatura | Laboratorio: la misma frase con temperatura de 0,1 a 2, con sorteo real sobre probabilidades de ejemplo. | G genera · V veinte veces · 1 2 3 ajustes · R reinicia |
 | 54 · Longitud | La respuesta larga real de Gemini cortada según el límite de tokens, frente a la de 50 palabras. | Q W ajustan · R reinicia |
 | 55 · Iteración | Tres respuestas reales al mismo pedido, sus diferencias y la versión ajustada. | G regenera · D diferencias · A ajusta · R reinicia |
 | 64 · Encuentra los errores | «Departamento de investigaciones de IA»: el curso clasifica cada fragmento del informe de Camila (caso ficticio) con ayuda de evidencias y al final se decide si el informe sale; autorizarlo sin corregir muestra las consecuencias (ficticias). | 1 a 5 clasifican · H revela el siguiente · T tres minutos · R reinicia · Esc vuelve |
 
-**Qué es real y qué es ilustrativo.** Las respuestas de Gemini son reales y se copiaron tal cual (Gemini, «Ayuda en tu
-día a día · 4 Hydrogen», 27-11-2026, cada una en una conversación nueva): están en `datos/gemini-respuestas.json` con
-su pedido y su enlace. El clasificador de la lámina 16 calcula de verdad. El informe de la lámina 64, sus evidencias y sus consecuencias son un caso armado para la clase. Las probabilidades del laboratorio de
-temperatura son un ejemplo armado para la clase y la lámina lo dice; el sorteo sí es real.
+**Qué es real y qué es ilustrativo.** Las respuestas de Gemini son reales y se copiaron tal cual (Gemini, «Ayuda en
+tu día a día · 4 Hydrogen», 27-11-2026, cada una en una conversación nueva): están en `datos/gemini-respuestas.json`
+con su pedido y su enlace. Calculan de verdad el clasificador de la lámina 16 y el mini-GPT de la lámina 24 (el modelo
+de `simulador-red-neuronal`, en `js/vendor/minigpt/`). Son ilustrativos, y lo dicen la lámina o sus notas: la red 3D de la lámina 13,
+las cajas y flechas del interior de la 24, las probabilidades del laboratorio de temperatura (el sorteo sí es real) y el
+caso de Camila de la lámina 64, con sus evidencias y consecuencias.
 
 ## Verla en local
 
@@ -107,7 +110,7 @@ Deja en `salida/` (fuera del repositorio) el PPTX, el PDF, las capturas y una ho
 | `js/experiencias.js` y `css/experiencias.css` | La base de las láminas interactivas: las monta al llegar a su lámina y deja la original para exportar. |
 | `js/exp-*.js` y `css/exp-*.css` | Una experiencia por lámina. |
 | `js/datos-gemini.js` | Las respuestas reales de Gemini; se genera con `python datos/a-js.py` desde `datos/gemini-respuestas.json`. |
-| `js/vendor/` | Three.js r187 (licencia MIT). |
+| `js/vendor/` | Three.js r187 (licencia MIT) y el mini-GPT de la lámina 24: modelo, pesos y lista de nombres. |
 | `video/` | La portada en WebM y MP4. |
 | `plantillas/` | Las cuatro plantillas de entrega en Word y su página de descarga (`plantillas/hacer_plantillas.py` las rehace). |
 | `datos/` y `pruebas/` | Respuestas de Gemini, scripts y páginas de prueba; no se publican. |

@@ -1,0 +1,160 @@
+/* =====================================================================
+   EXPERIENCIA · Viaje al interior (js/exp-interior.js)
+   Izquierda arriba: el comienzo del nombre, sus fichas grandes y los botones.
+   Izquierda abajo: el interior en esquema (letras → bloque 1 → bloque 2 →
+   salida) con los valores reales del modelo. Derecha: la letra siguiente,
+   cálculo real del modelo. Solo variables de marca.css.
+   ===================================================================== */
+.vi{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto minmax(0,1fr);gap:14px}
+.vi .inst{padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.vi-entrada{grid-column:1;grid-row:1}
+.vi-interior{grid-column:1;grid-row:2}
+.vi-salida{grid-column:2;grid-row:1 / span 2}
+
+/* ---------- Comienzo del nombre ---------- */
+.vi-comienzo{display:flex;align-items:center;gap:8px}
+.vi-comienzo .inst-et{white-space:nowrap;margin-right:2px}
+.vi-chips{display:flex;gap:6px;flex:none}
+.vi-chip{min-height:38px;padding:0 13px;font-size:16px}
+.vi-chip.activo{border-color:var(--acento);background:rgba(var(--acento-rgb),.16)}
+.vi-campo{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--linea);
+  background:rgba(var(--noche-rgb),.5);color:var(--tx);font:500 16px/1 var(--cuerpo);letter-spacing:.02em}
+.vi-campo::placeholder{color:var(--tx-3)}
+.vi-campo:focus{outline:2px solid var(--ce);outline-offset:1px;border-color:transparent}
+.vi-campo:disabled{opacity:.5}
+
+/* ---------- Fichas grandes del nombre ---------- */
+.vi-palabra{--tam:54px;display:flex;align-items:center;gap:6px;height:62px;flex:none}
+.vi-ficha{flex:none;display:grid;place-items:center;width:var(--tam);height:58px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(var(--ce-claro-rgb),.17),rgba(var(--ce-claro-rgb),.06));
+  border:1px solid rgba(var(--ce-claro-rgb),.3);font:400 34px/1 var(--titulo);color:var(--tx)}
+.vi-ficha.gen{background:linear-gradient(180deg,rgba(var(--fu-rgb),.3),rgba(var(--fr-rgb),.14));border-color:rgba(var(--fu-rgb),.65)}
+.vi-ficha.hueco{background:transparent;border:2px dashed rgba(var(--ce-rgb),.8);color:var(--ce)}
+.vi-ficha.vacia{color:var(--tx-3)}
+.vi-palabra .nueva{animation:vi-pop .34s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes vi-pop{0%{opacity:0;transform:translateY(10px) scale(.7)}100%{opacity:1;transform:none}}
+.vi-fin{flex:none;margin-left:4px;padding:7px 11px;border-radius:999px;border:1px solid rgba(var(--fu-rgb),.6);
+  background:rgba(var(--fu-rgb),.12);font:700 12.5px/1 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-tx)}
+
+/* ---------- Lo que pasó: pista, sorteo o veredicto ---------- */
+.vi-estado{min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.vi-estado b{display:flex;align-items:center;gap:8px;font:600 18px/1.2 var(--cuerpo);color:var(--tx)}
+.vi-estado span{font:400 14px/1.3 var(--cuerpo);color:var(--tx-2)}
+.vi-estado .i{width:20px;height:20px}
+.vi-estado.lista b{color:var(--ce-claro)}
+.vi-estado.inventado b{color:var(--fu-claro)}
+.vi-estado.error b{color:var(--rosa-tx)}
+
+.vi-acciones{display:flex;gap:8px;flex:none}
+.vi-acciones .btn-inst{min-height:42px;padding:0 14px;font-size:15px;white-space:nowrap}
+.vi-volver{padding:0 12px}
+
+/* ---------- Por dentro: esquema con valores reales ---------- */
+.vi-interior{gap:8px}
+.vi-int-cab{display:flex;align-items:center;gap:10px}
+.vi-rotulo{flex:none;padding:5px 9px;border-radius:999px;white-space:nowrap;
+  font:700 10.5px/1 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase}
+.vi-rotulo.real{color:var(--ce-claro);border:1px solid rgba(var(--ce-rgb),.65);background:rgba(var(--ce-rgb),.12)}
+.vi-rotulo.esquema{color:var(--tx-2);border:1px dashed rgba(var(--ce-claro-rgb),.55)}
+.vi-leyenda{margin-left:auto;font:400 12px/1.2 var(--cuerpo);color:var(--tx-2);white-space:nowrap}
+.vi-leyenda i{display:inline-block;width:9px;height:9px;margin:0 4px 0 1px;border-radius:50%;vertical-align:-1px}
+.vi-leyenda .mas{background:var(--fu)}
+.vi-leyenda .menos{background:var(--ce)}
+
+.vi-tren{flex:1;min-height:0;display:grid;align-items:stretch;
+  grid-template-columns:minmax(0,1.3fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr)}
+.vi-est{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;
+  padding:8px 6px 7px;border-radius:12px;border:1px solid var(--linea);background:rgba(var(--noche-rgb),.32)}
+.vi-est.pulso{animation:vi-pulso .6s ease-out}
+@keyframes vi-pulso{
+  0%{border-color:rgba(var(--ce-rgb),.95);box-shadow:0 0 0 2px rgba(var(--ce-rgb),.3),0 0 22px rgba(var(--ce-rgb),.35)}
+  100%{border-color:var(--linea);box-shadow:none}}
+.vi-est-t{font:700 11px/1 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-2);white-space:nowrap}
+.vi-est-c{font:400 11.5px/1.1 var(--cuerpo);color:var(--tx-3);text-align:center;white-space:nowrap}
+
+/* flecha del esquema y el punto que la recorre */
+.vi-flecha{position:relative;align-self:center;height:2px;margin:0 4px;background:rgba(var(--ce-claro-rgb),.3)}
+.vi-flecha::after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-4px;
+  border-top:2px solid rgba(var(--ce-claro-rgb),.55);border-right:2px solid rgba(var(--ce-claro-rgb),.55);transform:rotate(45deg)}
+.vi-flecha::before{content:"";position:absolute;left:-3px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;
+  background:var(--ce);box-shadow:0 0 10px var(--ce);opacity:0}
+.vi-flecha.pulso::before{animation:vi-viaje .34s linear}
+@keyframes vi-viaje{0%{opacity:1;transform:translateX(0)}100%{opacity:.15;transform:translateX(12px)}}
+
+/* letras como fichas y sus 16 números (letra + posición, tal como entran) */
+.vi-fichitas,.vi-numeros{display:grid;grid-template-columns:repeat(var(--n,1),11px);column-gap:2px;justify-content:center}
+.vi-fichitas b{display:grid;place-items:center;height:14px;border-radius:3px;background:rgba(var(--ce-claro-rgb),.12);
+  font:700 10.5px/1 var(--mono);color:var(--tx)}
+.vi-fichitas b.ini{color:var(--tx-3)}
+.vi-fichitas b.ult{background:rgba(var(--ce-rgb),.4)}
+.vi-numeros span{display:grid;grid-template-rows:repeat(16,3px);row-gap:1px}
+.vi-numeros i{display:block;border-radius:1px;background:rgba(var(--fu-rgb),var(--a,0))}
+.vi-numeros i.neg{background:rgba(var(--ce-rgb),var(--a,0))}
+
+/* 64 neuronas por bloque: la luz es la activación real en la última letra */
+.vi-luces{display:grid;grid-template-columns:repeat(8,8px);gap:2px}
+.vi-luces i{width:8px;height:8px;border-radius:50%;background:rgba(var(--fu-rgb),var(--a,0));
+  box-shadow:inset 0 0 0 1px rgba(var(--ce-claro-rgb),.14);transition:background-color .35s}
+.vi-luces i.neg{background:rgba(var(--ce-rgb),var(--a,0))}
+.vi-est.apagada .vi-luces i{background:transparent}
+
+/* salida: las 28 probabilidades (a–z, ñ y fin), en escala de 0 a 100 % */
+.vi-hist28{position:relative;display:flex;align-items:flex-end;gap:1px;width:112px;height:56px;
+  border-bottom:1px solid rgba(var(--ce-claro-rgb),.3)}
+.vi-hist28 i{flex:1;height:calc(var(--p,0) * 100%);border-radius:1px 1px 0 0;background:rgba(var(--ce-rgb),.8);transition:height .35s}
+.vi-hist28 i.marca{background:var(--fu)}
+.vi-hist28-q{position:absolute;inset:0;display:grid;place-items:center;font:400 30px/1 var(--titulo);color:var(--tx-3);opacity:0}
+.vi-est.apagada .vi-hist28 i{height:0}
+.vi-est.apagada .vi-hist28-q{opacity:1}
+
+/* ---------- Letra siguiente: cálculo real ---------- */
+.vi-salida{gap:8px}
+.vi-sal-cab{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vi-contexto{font:400 17px/1.25 var(--cuerpo);color:var(--tx-2);margin-top:-2px}
+.vi-contexto b{font-weight:600;color:var(--tx)}
+.vi-cuerpo{position:relative}
+.vi-lista{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.vi-fila{display:grid;grid-template-columns:128px minmax(0,1fr) 64px;align-items:center;gap:10px;height:28px;padding:0 6px;
+  border-radius:9px;transition:background .25s}
+.vi-sim{display:flex;align-items:center;gap:8px;min-width:0}
+.vi-letra-t{display:grid;place-items:center;width:30px;height:25px;border-radius:7px;background:rgba(var(--ce-claro-rgb),.1);
+  border:1px solid rgba(var(--ce-claro-rgb),.24);font:400 19px/1 var(--titulo);color:var(--tx)}
+.vi-fin-t{padding:6px 9px;border-radius:999px;border:1px solid rgba(var(--fu-rgb),.6);background:rgba(var(--fu-rgb),.12);
+  font:700 12.5px/1 var(--cuerpo);color:var(--rosa-tx);white-space:nowrap}
+.vi-sim small{font:500 11.5px/1 var(--cuerpo);color:var(--tx-3);white-space:nowrap}
+.vi-pista{height:14px;border-radius:999px;background:rgba(var(--ce-claro-rgb),.07);overflow:hidden}
+.vi-pista i{display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:linear-gradient(90deg,var(--ce-o),var(--ce));
+  transition:width .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0) * 40ms)}
+.vi-fila.top .vi-pista i{background:linear-gradient(90deg,var(--fr),var(--fu))}
+.vi-pct{text-align:right;font-size:14.5px}
+.vi-fila.sale{background:rgba(var(--fu-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--fu-rgb),.6)}
+.vi-fila.sale .vi-letra-t{border-color:var(--fu);background:rgba(var(--fu-rgb),.3)}
+.vi-fila.extra{margin-top:2px;box-shadow:inset 0 1px 0 var(--linea)}
+.vi-fila.extra.sale{box-shadow:inset 0 0 0 1px rgba(var(--fu-rgb),.6)}
+.vi-fila.extra.vacia{visibility:hidden}
+.vi-salida.oculta .vi-letra-t{color:var(--tx-3)}
+
+/* tapa mientras el curso adivina */
+.vi-tapa{position:absolute;inset:-4px;display:flex;align-items:center;justify-content:center;padding:0 4px;border-radius:12px;
+  background:rgba(var(--noche-2-rgb),.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.vi-salida.oculta .vi-tapa{opacity:1;visibility:visible}
+.vi-tapa .chat{background:rgba(var(--noche-3-rgb),.95)}
+.vi-tapa .chat span{font-size:17px}
+
+
+/* nombres que salieron */
+.vi-hist{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:10px;border-top:1px solid var(--linea)}
+.vi-hist .inst-et .lectura{font-size:12px;letter-spacing:0;text-transform:none;color:var(--tx-2)}
+.vi-hist-lista{display:flex;flex-wrap:wrap;gap:6px;height:28px;overflow:hidden;align-content:flex-start}
+.vi-nom{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 7px;border-radius:999px;
+  background:rgba(var(--ce-claro-rgb),.06);font:500 14px/1 var(--cuerpo);color:var(--tx-2)}
+.vi-nom .i{width:15px;height:15px}
+.vi-nom.lista .i{color:var(--ce)}
+.vi-nom.inventado .i{color:var(--fu-claro)}
+.vi-nom.nuevo{color:var(--tx);box-shadow:inset 0 0 0 1px rgba(var(--ce-rgb),.55)}
+.vi-nom.inventado.nuevo{box-shadow:inset 0 0 0 1px rgba(var(--fu-rgb),.65)}
+.vi-hist-vacio{font:400 13px/1.3 var(--cuerpo);color:var(--tx-3)}
+
+/* ---------- Nota de honestidad al pie ---------- */
+.vi-pie{flex:none;margin-top:-4px;font:400 14px/1.35 var(--cuerpo);color:var(--tx-2)}
+.vi-pie b{color:var(--tx)}
