@@ -936,7 +936,7 @@
   }
 
   function repetir(st) {
-    if (st.ctx.reducido()) return;
+    if (st.ctx.reducido() || st.fallo) return;   // sin WebGL queda la portadilla en HTML: no hay apertura que repetir
     detener(st);
     const el = st.el;
     el.classList.add('ap-seco');

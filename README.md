@@ -62,16 +62,20 @@ con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cad
 | 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
 | 16 · Machine learning | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
 | 24 · ¿Cómo funciona? | «Viaje al interior»: un modelo de lenguaje real y diminuto (7.232 parámetros, entrenado con una lista de 1.357 nombres) predice la letra que sigue; el curso adivina antes, y luego genera nombres y dice si estaban en la lista o los inventó. | Enter revela · L una letra · G genera · R vuelve al comienzo |
+| 28 · Portadilla del tema 2 | «Del caos al significado»: letras y fragmentos sueltos en 3D (el cursor los atrae) se ordenan en los cinco bloques de un prompt del curso (rol, contexto, tarea, formato y restricciones), un pulso lo recorre y entra el título. Unos 10 s. | Enter ordena (ya armada, repasa el pulso) · S salta · A repite |
 | 35 · Batalla de prompts | Dos respuestas reales de Gemini tapadas para votar antes de verlas; E marca lo que inventó la versión 1. | 1 y 2 destapan · E explica · R reinicia |
+| 37 · Portadilla de salas 1 | «La obra»: sobre una cuadrícula vacía se construyen dos estaciones de trabajo, la ficha de la entrega 1 y la plantilla de la entrega 2; los pulsos las encienden y entra el título. Unos 9 s. | Enter empieza (ya armada, recorre las estaciones) · 1 y 2 acercan cada una · Esc vuelve · S salta · A repite |
+| 48 · Portadilla del tema 3 | «La misma materia»: una esfera de 18.000 partículas vibra, se dispersa, cambia de forma y se reagrupa junto al título; después quedan tres ajustes (temperatura, longitud e iteración). Es una metáfora visual y la lámina lo dice. Unos 9 s. | Enter activa (ya armada, itera) · 1 temperatura · 2 longitud · 3 iteración · S salta · A repite |
 | 52 · Temperatura | Laboratorio: la misma frase con temperatura de 0,1 a 2, con sorteo real sobre probabilidades de ejemplo. | G genera · V veinte veces · 1 2 3 ajustes · R reinicia |
 | 54 · Longitud | La respuesta larga real de Gemini cortada según el límite de tokens, frente a la de 50 palabras. | Q W ajustan · R reinicia |
 | 55 · Iteración | Tres respuestas reales al mismo pedido, sus diferencias y la versión ajustada. | G regenera · D diferencias · A ajusta · R reinicia |
+| 60 · Portadilla del tema 4 | «La apariencia de verdad»: un cubo de cristal perfecto; el escáner revela su estructura y cuatro defectos, los cuatro errores del tema (alucinación, sesgo, desactualización y no sigue el texto). El cursor funciona como visor de rayos X. Unos 10 s. | Enter escanea · S salta · A repite |
 | 64 · Encuentra los errores | «Departamento de investigaciones de IA»: el curso clasifica cada fragmento del informe de Camila (caso ficticio) con ayuda de evidencias y al final se decide si el informe sale; autorizarlo sin corregir muestra las consecuencias (ficticias). | 1 a 5 clasifican · H revela el siguiente · T tres minutos · R reinicia · Esc vuelve |
 
 **Qué es real y qué es ilustrativo.** Las respuestas de Gemini son reales y se copiaron tal cual (Gemini, «Ayuda en
 tu día a día · 4 Hydrogen», 27-11-2026, cada una en una conversación nueva): están en `datos/gemini-respuestas.json`
 con su pedido y su enlace. Calculan de verdad el clasificador de la lámina 16 y el mini-GPT de la lámina 24 (el modelo
-de `simulador-red-neuronal`, en `js/vendor/minigpt/`). Son ilustrativos, y lo dicen la lámina o sus notas: la red 3D de la lámina 13,
+de `simulador-red-neuronal`, en `js/vendor/minigpt/`). Son ilustrativos, y lo dicen la lámina o sus notas: la red 3D de la lámina 13, las portadillas 28, 37, 48 y 60,
 las cajas y flechas del interior de la 24, las probabilidades del laboratorio de temperatura (el sorteo sí es real) y el
 caso de Camila de la lámina 64, con sus evidencias y consecuencias.
 

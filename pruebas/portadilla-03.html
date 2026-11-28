@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba · Portadilla 03 · La obra</title>
+<meta name="description" content="Página de prueba de la experiencia «La obra» (portadilla de salas 1, lámina 37 del taller 1).">
+<meta name="theme-color" content="#00060F">
+<link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/motor.css">
+<link rel="stylesheet" href="../css/clase.css">
+<link rel="stylesheet" href="../css/experiencias.css">
+<link rel="stylesheet" href="../css/exp-portadilla-03.css">
+<script src="../js/motor.js" defer></script>
+<script src="../js/experiencias.js" defer></script>
+<script src="../js/exp-portadilla-03.js" defer></script>
+</head>
+<body>
+<!-- Prueba de la experiencia «La obra» (js/exp-portadilla-03.js) con la lámina 37 del taller entre dos láminas vacías.
+     Se sirve con un servidor local (el import dinámico de Three.js no funciona por file://):
+       npx --yes http-server@14.1.1 . -p 3132 -c-1   y abre  http://localhost:3132/pruebas/portadilla-03.html#2
+     Diferencia con index.html: aquí las rutas llevan ../ (la imagen de la vista original y el logo del pie). -->
+<script type="application/json" id="config-clase">
+{
+  "id": "prueba-portadilla-03",
+  "titulo": "Prueba · Portadilla 03",
+  "pie": {"logo": "../img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 1"},
+  "plan": [
+    {"bloque": "Tema 2 · Prompts efectivos", "min": 20, "color": "p2", "corto": "Tema 2"},
+    {"bloque": "Salas 1 · Entregas 1 y 2", "min": 40, "color": "p3", "tipo": "actividad", "corto": "Salas 1"}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Prueba: portadilla 03">
+<div class="escenario" id="escenario">
+
+<!-- 1 · Lámina vacía (antes) -->
+<section class="slide" data-titulo="Lámina vacía antes" data-parte="Tema 2 · Prompts efectivos">
+  <aside class="notas"><p>Lámina vacía de prueba. Avanza para ver la portadilla 03.</p></aside>
+</section>
+
+<!-- 37 · Portadilla de salas 1 · experiencia «La obra» (js/exp-portadilla-03.js) -->
+<section class="slide seccion" data-titulo="Salas 1 · Entregas 1 y 2" data-parte="Salas 1 · Entregas 1 y 2">
+  <div class="vista-original">
+    <img class="fondo-img tenue" src="../img/actividad.jpg" alt="">
+    <div class="sec-cont">
+      <p class="sec-num no-pptx anim" aria-hidden="true">03</p>
+      <div class="sec-txt">
+        <p class="kicker anim" style="--d:1">Manos a la obra · En salas</p>
+        <h1 class="titulo-xl anim" style="--d:2">Entregas 1 y 2</h1>
+        <p class="lead anim" style="--d:3">Cada persona arma la suya; la sala ayuda</p>
+      </div>
+    </div>
+  </div>
+  <div class="vista-exp" data-exp="portadilla-03">
+    <div class="sec-cont">
+      <p class="sec-num p03-num" aria-hidden="true">03</p>
+      <div class="sec-txt">
+        <p class="kicker p03-kicker">Manos a la obra · En salas</p>
+        <h1 class="titulo-xl p03-titulo">Entregas 1 y 2</h1>
+        <p class="p03-frase">Es momento de construir</p>
+      </div>
+    </div>
+    <button type="button" class="p03-rot" data-n="1"><kbd>1</kbd>Entrega 1 · La ficha</button>
+    <button type="button" class="p03-rot" data-n="2"><kbd>2</kbd>Entrega 2 · La plantilla</button>
+    <div class="p03-detalle" data-n="1">
+      <p class="kicker">Entrega 1 · Primero</p>
+      <h2>Tres usos y dos límites en tu cargo</h2>
+      <p>Una ficha de una página: cómo funciona la IA generativa y qué tipos hay, con tus palabras, y una tabla con tres usos y dos límites de tu cargo.</p>
+    </div>
+    <div class="p03-detalle" data-n="2">
+      <p class="kicker">Entrega 2 · Después</p>
+      <h2>Una plantilla para la tarea que más repites</h2>
+      <p>Tu prompt en dos versiones, con [rol], [contexto], [tarea] y [formato] marcados, la respuesta final y dos líneas con lo que cambiaste.</p>
+    </div>
+  </div>
+  <aside class="notas"><p><b>Apertura de unos 9 segundos:</b> haz clic o presiona Enter para empezar a construir (si no tocas nada, empieza sola a los 3 segundos); S la salta y A la repite.</p><p>Mientras se arma, di: «De las ideas a la acción». A la izquierda se arma la entrega 1, la ficha con tres usos y dos límites; a la derecha, la entrega 2, la plantilla con [rol], [contexto], [tarea] y [formato]. Los pulsos las encienden: ahora le toca a cada persona.</p><p>Ya armada, Enter recorre las estaciones (también 1 y 2, o un clic en cada una) y muestra lo que pide cada entrega; Esc vuelve. Cierra con: «Cada persona arma la suya; la sala ayuda».</p></aside>
+</section>
+
+<!-- 2 · Lámina vacía (después) -->
+<section class="slide" data-titulo="Lámina vacía después" data-parte="Salas 1 · Entregas 1 y 2">
+  <aside class="notas"><p>Lámina vacía de prueba. Vuelve con ← para ver el estado final de la portadilla.</p></aside>
+</section>
+
+</div>
+</main>
+</body>
+</html>

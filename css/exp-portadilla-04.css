@@ -1,0 +1,101 @@
+/* =====================================================================
+   EXPERIENCIA · La misma materia (js/exp-portadilla-04.js)
+   Portadilla del tema 3: una esfera de partículas que vibra, se dispersa, cambia de forma,
+   vuelve a agruparse y queda a la derecha del título, con tres ajustes a la vista.
+   El texto usa las piezas de la portadilla (.sec-cont, .sec-num, .kicker, .titulo-xl)
+   y el mismo ritmo de la portadilla 01. La clase raíz es .p4m (no .p4: el motor ya pone .p4,
+   el color de la parte, en las láminas del tema 3).
+   ===================================================================== */
+.vista-exp[data-exp="portadilla-04"]{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;
+  gap:0;padding:52px 72px 74px}
+
+/* ---------- Capas: oscuridad, materia (canvas), velo y texto ---------- */
+.p4-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 78% 82% at 50% 48%,transparent 52%,rgba(0,0,0,.5) 100%),
+    radial-gradient(860px 540px at 50% 47%,rgba(var(--noche-2-rgb),.6),transparent 70%),
+    var(--noche);
+  transition:opacity 2.6s ease}
+.p4-lienzo{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+/* velo detrás del texto: la materia sigue a la vista, pero el título se lee limpio */
+.p4-velo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.2s ease;
+  background:radial-gradient(470px 210px at 43% 50%,rgba(var(--noche-rgb),.78),rgba(var(--noche-rgb),.5) 55%,rgba(var(--noche-rgb),0) 100%)}
+.p4-respaldo{display:none}
+.vista-exp[data-exp="portadilla-04"] .sec-cont{position:relative;z-index:3;pointer-events:none}
+.p4m .sec-txt{max-width:560px}
+.p4m.ve-fondo .p4-fondo{opacity:0}
+.p4m.ve-num .p4-velo{opacity:1}
+.p4m:not(.p4-final){cursor:pointer}
+
+/* ---------- La frase: dos oraciones, una bajo la otra ---------- */
+.p4-frase{max-width:560px;margin-top:4px;font:500 25px/1.38 var(--cuerpo);color:var(--ce-tx)}
+.p4-ora{display:block}
+.p4-ora + .p4-ora{color:var(--ce-claro)}
+
+/* ---------- El texto emerge: número, rótulo, título (palabra por palabra) y frase ---------- */
+.p4m .p4-num,.p4m .p4-kicker,.p4m .p4-pal,.p4m .p4-ora{
+  transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.p4m .p4-num{opacity:0;transform:scale(1.05);filter:blur(12px);transition-duration:1.8s,2s,1.8s}
+.p4m .p4-kicker{opacity:0;transform:translateX(-14px)}
+.p4m .p4-pal{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(10px);transition-delay:calc(var(--i,0) * 110ms)}
+.p4m .p4-ora{opacity:0;transform:translateY(10px);filter:blur(6px);transition-duration:1.5s,1.8s,1.5s;transition-delay:calc(var(--i,0) * 450ms)}
+.p4m.ve-num .p4-num,.p4m.ve-kicker .p4-kicker,.p4m.ve-titulo .p4-pal,.p4m.ve-frase .p4-ora{opacity:1;transform:none;filter:none}
+
+/* Saltar: todo llega en un instante · Repetir: vuelve a oscuras sin transición */
+.p4m.p4-rapido .p4-num,.p4m.p4-rapido .p4-kicker,.p4m.p4-rapido .p4-pal,.p4m.p4-rapido .p4-ora,
+.p4m.p4-rapido .p4-fondo,.p4m.p4-rapido .p4-velo,.p4m.p4-rapido .p4-pista,.p4m.p4-rapido .p4-metafora{transition-duration:.35s;transition-delay:0s}
+.p4m.p4-seco,.p4m.p4-seco *{transition:none !important;animation:none !important}
+
+/* ---------- Pista para activar ---------- */
+.p4-pista{position:absolute;left:50%;bottom:96px;z-index:3;margin:0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:600 12px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);
+  opacity:0;transition:opacity 1.2s ease}
+.p4-pista kbd{margin:0 2px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--tx-2)}
+.p4m.ve-pista:not(.p4-activa) .p4-pista{opacity:1}
+.p4m.p4-activa .p4-pista{transition-duration:.4s}
+
+/* ---------- «Metáfora visual»: rótulo discreto bajo la materia ---------- */
+.p4-metafora{position:absolute;left:1088px;top:540px;z-index:3;margin:0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:600 11px/1 var(--cuerpo);letter-spacing:.18em;text-transform:uppercase;color:var(--tx-3);opacity:0;transition:opacity 1.4s ease .6s}
+.p4m.p4-final .p4-metafora{opacity:.9}
+
+/* ---------- Repetir y Saltar al lado de «Ver lámina original»; los tres ajustes, en una fila encima
+   (a la izquierda: la barra de controles del motor, abajo a la derecha, no los tapa en pantallas chicas) ---------- */
+.p4-mando{position:absolute;left:var(--p4-izq,72px);bottom:22px;z-index:5;display:flex;gap:7px;transition:opacity .6s ease}
+.p4m:not(.p4-final) .p4-mando{opacity:.6}
+.p4m .p4-mando:hover,.p4m .p4-mando:focus-within{opacity:1}
+.p4-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(var(--noche-2-rgb),.85);color:var(--tx-2);font:600 12.5px/1 var(--cuerpo);letter-spacing:.02em;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s}
+.p4-btn:hover,.p4-btn:focus-visible{color:var(--tx);border-color:rgba(var(--ce-rgb),.6);outline:none}
+.p4-btn > span[aria-hidden]{color:var(--acento)}
+.p4-btn kbd{padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);font:600 10.5px/1 var(--mono);color:var(--tx-2)}
+.p4m.p4-final .p4-saltar{display:none}
+
+.p4-ajustes{position:absolute;left:72px;bottom:62px;z-index:5;display:flex;gap:7px}
+.p4-aj{display:none;padding-left:12px;padding-right:10px;gap:6px}
+.p4m.p4-final .p4-aj{display:inline-flex;animation:p4-aparece .9s ease both}
+.p4m.p4-final .p4-aj[data-aj="largo"]{animation-delay:.08s}
+.p4m.p4-final .p4-aj[data-aj="iter"]{animation-delay:.16s}
+@keyframes p4-aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.p4-aj-n{color:var(--tx-2)}
+.p4-aj-v{min-width:3.15em;font-weight:500;color:var(--ce-claro)}
+.p4-aj[data-aj="temp"][data-nivel="2"] .p4-aj-v{color:var(--fr-claro)}
+.p4m.p4-final .p4-aj.p4-pulso{animation:p4-pulso .7s ease}
+@keyframes p4-pulso{0%{border-color:rgba(var(--ce-claro-rgb),.95);background:rgba(var(--ce-rgb),.22)}100%{border-color:rgba(255,255,255,.16);background:rgba(var(--noche-2-rgb),.85)}}
+
+/* El pie de la lámina se apaga mientras dura la oscuridad y vuelve con las luces */
+.slide:has(> .vista-exp.p4m) > .pie{transition:opacity 1.6s ease}
+.slide:has(> .vista-exp.p4m:not(.ve-fondo)) > .pie{opacity:0}
+
+/* ---------- Sin WebGL: la portadilla final con la imagen de la lámina original ---------- */
+.p4m.p4-sin-3d .p4-respaldo{display:block}
+.p4m.p4-sin-3d .p4-fondo,.p4m.p4-sin-3d .p4-pista,.p4m.p4-sin-3d .p4-metafora,.p4m.p4-sin-3d .p4-ajustes,.p4m.p4-sin-3d .p4-repetir{display:none}
+.p4m.p4-sin-3d{cursor:auto}
+
+/* En «Todas las láminas» (copia sin la materia): la portadilla final con la imagen de fondo */
+.mini .clon .p4m .p4-fondo,.mini .clon .p4m .p4-velo,.mini .clon .p4m .p4-pista,.mini .clon .p4m .p4-mando,.mini .clon .p4m .p4-ajustes,
+.mini .clon .p4m .p4-metafora,.mini .clon .p4m .p4-lienzo{display:none}
+.mini .clon .p4m .p4-respaldo{display:block}
+.mini .clon .p4m .p4-num,.mini .clon .p4m .p4-kicker,.mini .clon .p4m .p4-pal,.mini .clon .p4m .p4-ora{opacity:1;transform:none;filter:none}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba · Portadilla 05 · La apariencia de verdad</title>
+<meta name="description" content="Página de prueba de la experiencia «La apariencia de verdad» (portadilla del tema 4, lámina 60 del taller 1).">
+<meta name="theme-color" content="#00060F">
+<link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/motor.css">
+<link rel="stylesheet" href="../css/clase.css">
+<link rel="stylesheet" href="../css/experiencias.css">
+<link rel="stylesheet" href="../css/exp-portadilla-05.css">
+<script src="../js/motor.js" defer></script>
+<script src="../js/experiencias.js" defer></script>
+<script src="../js/exp-portadilla-05.js" defer></script>
+</head>
+<body>
+<!-- Prueba de la experiencia «La apariencia de verdad» (js/exp-portadilla-05.js) con la lámina 60 del taller entre dos láminas vacías.
+     Se sirve con un servidor local (el import dinámico de Three.js no funciona por file://):
+       npx --yes http-server@14.1.1 . -p 3134 -c-1   y abre  http://localhost:3134/pruebas/portadilla-05.html#2
+     La lámina del medio es la misma <section> que va en index.html; aquí las rutas llevan ../ (la imagen de la
+     vista original y el logo del pie). El plan trae el bloque del tema 4 para que la lámina tome su color (p2). -->
+<script type="application/json" id="config-clase">
+{
+  "id": "prueba-portadilla-05",
+  "titulo": "Prueba · Portadilla del tema 4",
+  "pie": {"logo": "../img/etech-logo-blanco.svg", "alt": "Empoderatech", "texto": "IA generativa para entornos laborales · Módulo 1"},
+  "plan": [
+    {"bloque": "Tema 3 · Parámetros de generación", "min": 20, "color": "p4", "corto": "Tema 3"},
+    {"bloque": "Tema 4 · Validación de resultados", "min": 20, "color": "p2", "corto": "Tema 4"}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Prueba: portadilla del tema 4">
+<div class="escenario" id="escenario">
+
+<!-- 1 · Lámina vacía (antes) -->
+<section class="slide" data-titulo="Lámina vacía antes" data-parte="Tema 3 · Parámetros de generación">
+  <aside class="notas"><p>Lámina vacía de prueba. Avanza para ver la apertura del tema 4.</p></aside>
+</section>
+
+<!-- 60 · Portadilla del tema 4 · experiencia «La apariencia de verdad» (js/exp-portadilla-05.js) -->
+<section class="slide seccion" data-titulo="Tema 4 · Validación de resultados" data-parte="Tema 4 · Validación de resultados">
+  <div class="vista-original">
+    <img class="fondo-img tenue" src="../img/validacion.jpg" alt="">
+    <div class="sec-cont">
+      <p class="sec-num no-pptx anim" aria-hidden="true">05</p>
+      <div class="sec-txt">
+        <p class="kicker anim" style="--d:1">Tema 4 de 4 · Aprendizaje esperado 4</p>
+        <h1 class="titulo-xl anim" style="--d:2">Validación de resultados</h1>
+        <p class="lead anim" style="--d:3">Revisar con fuentes antes de usar lo que entrega la IA</p>
+      </div>
+    </div>
+  </div>
+  <div class="vista-exp" data-exp="portadilla-05">
+    <div class="sec-cont">
+      <p class="sec-num p05-num" aria-hidden="true">05</p>
+      <div class="sec-txt">
+        <p class="kicker p05-kicker">Tema 4 de 4 · Aprendizaje esperado 4</p>
+        <h1 class="titulo-xl p05-titulo">Validación de resultados</h1>
+        <p class="p05-frase">La apariencia de verdad no es evidencia</p>
+      </div>
+    </div>
+    <ul class="p05-tipos" aria-label="Cuatro errores que buscas">
+      <li data-tipo="alucinacion"><b>Alucinación</b><span>dato inventado</span></li>
+      <li data-tipo="sesgo"><b>Sesgo</b><span>una sola mirada</span></li>
+      <li data-tipo="desactualizacion"><b>Desactualización</b><span>dato que ya cambió</span></li>
+      <li data-tipo="nosigue"><b>No sigue el texto</b><span>cambia lo que le diste</span></li>
+    </ul>
+  </div>
+  <aside class="notas"><p><b>Apertura de unos 10 segundos:</b> haz clic o presiona Enter para escanear; si no tocas nada, parte sola a los 3 segundos (mientras mueves el cursor, espera). S la salta y A la repite.</p><p>Antes de escanear, pasa el cursor por el cubo: es un visor de rayos X que deja ver lo que el cristal esconde. Pregunta: «Se ve perfecto, ¿cierto? ¿Lo usarían tal cual?».</p><p>Mientras baja el escáner, nombra cada error que aparece: alucinación (dato inventado), sesgo (una sola mirada), desactualización (dato que ya cambió) y no sigue el texto (cambia lo que le diste). Se ven uno por uno en «Cuatro errores que buscas».</p><p>Cierra con la frase «La apariencia de verdad no es evidencia»: lo que entrega la IA se revisa con fuentes antes de usarlo. Es una metáfora visual, no un análisis real.</p></aside>
+</section>
+
+<!-- 2 · Lámina vacía (después) -->
+<section class="slide" data-titulo="Lámina vacía después" data-parte="Tema 4 · Validación de resultados">
+  <aside class="notas"><p>Lámina vacía de prueba. Vuelve con ← para ver el estado final de la apertura.</p></aside>
+</section>
+
+</div>
+</main>
+</body>
+</html>

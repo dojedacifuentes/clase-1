@@ -1,0 +1,106 @@
+/* =====================================================================
+   EXPERIENCIA · La obra (js/exp-portadilla-03.js)
+   Portadilla 03 «Salas 1 · Entregas 1 y 2»: de las ideas a la acción. El piso vacío,
+   la idea, dos estaciones que se arman, los pulsos y el título. La experiencia ocupa la
+   lámina entera; el texto usa las piezas de las portadillas (.sec-cont, .sec-num,
+   .kicker, .titulo-xl) para calzar con las demás, igual que la portadilla 01.
+   ===================================================================== */
+.vista-exp[data-exp="portadilla-03"]{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;
+  gap:0;padding:52px 72px 74px}
+
+/* ---------- Capas: penumbra, escena (canvas), velos y texto ---------- */
+.p03-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1100px 520px at 50% 70%,rgba(var(--noche-2-rgb),.5),transparent 72%),var(--noche);
+  transition:opacity 2.6s ease}
+.p03-foto{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:saturate(.8);pointer-events:none}
+.p03-lienzo{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+/* viñeta de cine mientras se arma; se va cuando vuelve el fondo de la lámina */
+.p03-vineta{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity 2.4s ease;
+  background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(var(--noche-rgb),0) 58%,rgba(var(--noche-rgb),.6) 100%)}
+.p03.ve-fondo .p03-vineta{opacity:0}
+/* velo detrás del título: la escena sigue de fondo, pero el texto se lee limpio */
+.p03-velo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.2s ease;
+  background:radial-gradient(560px 250px at 36% 50%,rgba(var(--noche-rgb),.8),rgba(var(--noche-rgb),.48) 55%,rgba(var(--noche-rgb),0) 100%)}
+/* velo de la izquierda cuando se mira una estación de cerca */
+.vista-exp[data-exp="portadilla-03"]::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(var(--noche-rgb),.9) 0%,rgba(var(--noche-rgb),.72) 30%,rgba(var(--noche-rgb),0) 50%);
+  transition:opacity .9s ease}
+.vista-exp[data-exp="portadilla-03"] .sec-cont{position:relative;z-index:3;transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.p03.p03-sin-cursor{cursor:none}
+.p03.p03-sobre{cursor:pointer}
+.p03.ve-fondo .p03-fondo{opacity:0}
+.p03.ve-num .p03-velo{opacity:1}
+
+/* ---------- La frase ---------- */
+.p03-frase{max-width:760px;font:500 26px/1.35 var(--cuerpo);color:var(--ce-tx)}
+
+/* ---------- El texto emerge: número, rótulo, título (palabra por palabra) y frase ---------- */
+.p03 .p03-num,.p03 .p03-kicker,.p03 .p03-pal,.p03 .p03-frase{
+  transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.p03 .p03-num{opacity:0;transform:scale(1.05);filter:blur(12px);transition-duration:1.8s,2s,1.8s}
+.p03 .p03-kicker{opacity:0;transform:translateX(-14px)}
+.p03 .p03-pal{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(10px);transition-delay:calc(var(--i,0) * 110ms)}
+.p03 .p03-frase{opacity:0;transform:translateY(10px);filter:blur(6px);transition-duration:1.5s,1.8s,1.5s}
+.p03.ve-num .p03-num,.p03.ve-kicker .p03-kicker,.p03.ve-titulo .p03-pal,.p03.ve-frase .p03-frase{opacity:1;transform:none;filter:none}
+
+/* Saltar: todo llega en un instante · Repetir: vuelve a la penumbra sin transición */
+.p03.p03-rapido .p03-num,.p03.p03-rapido .p03-kicker,.p03.p03-rapido .p03-pal,.p03.p03-rapido .p03-frase,
+.p03.p03-rapido .p03-fondo,.p03.p03-rapido .p03-vineta,.p03.p03-rapido .p03-velo,.p03.p03-rapido .p03-pista,.p03.p03-rapido .p03-rot{transition-duration:.35s;transition-delay:0s}
+.p03.p03-seco,.p03.p03-seco *,.p03.p03-seco::before{transition:none !important}
+
+/* ---------- Pista para empezar ---------- */
+.p03-pista{position:absolute;left:50%;bottom:96px;z-index:3;margin:0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:600 12px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);
+  opacity:0;transition:opacity 1.2s ease}
+.p03-pista kbd,.p03-btn kbd{padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);font:600 10.5px/1 var(--mono);
+  letter-spacing:.02em;text-transform:none;color:var(--tx-2)}
+.p03-pista kbd{margin:0 2px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:11px}
+.p03.ve-pista .p03-pista{opacity:1}
+
+/* ---------- Saltar, Repetir y Vista general: al lado de «Ver lámina original» ---------- */
+.p03-mando{position:absolute;left:var(--p03-izq,72px);bottom:22px;z-index:5;display:flex;gap:8px;transition:opacity .6s ease}
+.p03:not(.p03-final) .p03-mando{opacity:.6}
+.p03 .p03-mando:hover,.p03 .p03-mando:focus-within{opacity:1}
+.p03-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(var(--noche-2-rgb),.85);color:var(--tx-2);font:600 12.5px/1 var(--cuerpo);letter-spacing:.02em;cursor:pointer;
+  transition:color .2s,border-color .2s,opacity .4s,visibility 0s}
+.p03-btn:hover,.p03-btn:focus-visible{color:var(--tx);border-color:rgba(var(--ce-rgb),.6);outline:none}
+.p03-btn span{color:var(--acento)}
+.p03.p03-sin-cursor .p03-btn{cursor:pointer}
+.p03.p03-final .p03-saltar{display:none}
+.p03-volver{display:none}
+.p03.p03-foco .p03-volver{display:inline-flex}
+.p03.p03-sin3d .p03-mando{display:none}
+
+/* ---------- Rótulos de las estaciones (en la composición final) ---------- */
+.p03-rot{position:absolute;left:0;top:0;z-index:4;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:9px;
+  margin:0;padding:5px 13px 5px 5px;border-radius:999px;border:1px solid rgba(var(--ce-claro-rgb),.2);background:rgba(var(--noche-rgb),.62);
+  color:var(--tx-2);font:600 11px/1 var(--cuerpo);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;cursor:pointer;
+  opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s,color .25s,border-color .25s,background .25s}
+.p03-rot[data-lado="izq"]{transform:translate(calc(-100% - 14px),-50%)}
+.p03-rot kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:rgba(var(--ce-rgb),.2);font:700 11px/1 var(--mono);letter-spacing:0;color:var(--ce-tx)}
+.p03.ve-rotulos:not(.p03-foco):not(.p03-sin3d) .p03-rot{opacity:1;visibility:visible;transition-delay:0s}
+.p03-rot:hover,.p03-rot:focus-visible,.p03[data-hover="1"] .p03-rot[data-n="1"],.p03[data-hover="2"] .p03-rot[data-n="2"]{
+  color:var(--tx);border-color:rgba(var(--ce-rgb),.7);background:rgba(var(--noche-2-rgb),.85);outline:none}
+
+/* ---------- Una estación de cerca: su texto a la izquierda ---------- */
+.p03-detalle{position:absolute;left:72px;top:50%;z-index:4;width:400px;transform:translate(-14px,-50%);display:flex;flex-direction:column;gap:14px;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
+.p03-detalle h2{font:400 36px/1.12 var(--titulo);color:#fff}
+.p03-detalle p:not(.kicker){font:400 18px/1.5 var(--cuerpo);color:var(--tx-2)}
+.p03.p03-foco[data-foco="1"] .p03-detalle[data-n="1"],.p03.p03-foco[data-foco="2"] .p03-detalle[data-n="2"]{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%);transition-delay:.45s,.45s,0s}
+.p03.p03-foco .sec-cont{opacity:0;transform:translateX(-24px);pointer-events:none}
+.p03.p03-foco .p03-velo{opacity:0}
+.vista-exp[data-exp="portadilla-03"].p03-foco::before{opacity:1}
+
+/* El pie de la lámina se apaga mientras dura la penumbra y vuelve con las luces */
+.slide:has(> .vista-exp.p03) > .pie{transition:opacity 1.6s ease}
+.slide:has(> .vista-exp.p03:not(.ve-fondo)) > .pie{opacity:0}
+
+/* En «Todas las láminas» (copia sin la escena): la portadilla final */
+.mini .clon .p03 .p03-fondo,.mini .clon .p03 .p03-vineta,.mini .clon .p03 .p03-velo,.mini .clon .p03 .p03-pista,.mini .clon .p03 .p03-mando,
+.mini .clon .p03 .p03-rot,.mini .clon .p03 .p03-detalle,.mini .clon .p03::before{display:none}
+.mini .clon .p03 .p03-num,.mini .clon .p03 .p03-kicker,.mini .clon .p03 .p03-pal,.mini .clon .p03 .p03-frase,
+.mini .clon .p03 .sec-cont{opacity:1;transform:none;filter:none}

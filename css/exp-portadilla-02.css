@@ -1,0 +1,92 @@
+/* =====================================================================
+   EXPERIENCIA · Del caos al significado (js/exp-portadilla-02.js)
+   Portadilla del tema 2: letras sueltas en el espacio que se ordenan en un prompt
+   de cinco piezas; un pulso lo lee y, con un cambio de foco, emerge el título.
+   La experiencia ocupa la lámina entera; el texto usa las piezas de la portadilla
+   (.sec-cont, .sec-num, .kicker, .titulo-xl) para calzar con las demás.
+   ===================================================================== */
+.vista-exp[data-exp="portadilla-02"]{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;
+  gap:0;padding:52px 72px 74px}
+
+/* ---------- Capas: oscuridad, letras (canvas), viñeta, velo y texto ---------- */
+.p02-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(820px 520px at 50% 47%,rgba(var(--noche-3-rgb),.5),transparent 68%),
+    radial-gradient(1100px 640px at 50% 50%,rgba(var(--noche-2-rgb),.55),transparent 74%),
+    var(--noche);
+  transition:opacity 2.6s ease}
+/* luz tenue detrás de la instrucción cuando se arma: se apaga con el cambio de foco */
+.p02-luz{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease;
+  background:radial-gradient(600px 300px at 50% 50%,rgba(var(--ce-rgb),.11),rgba(var(--ce-rgb),.04) 55%,transparent 75%)}
+.p02.ve-luz .p02-luz{opacity:1}
+.p02.ve-foco .p02-luz{opacity:0}
+.p02-lienzo{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;transition:filter 2.2s cubic-bezier(.45,0,.25,1)}
+/* cambio de foco al final: la instrucción (lo único que queda en el canvas) se desenfoca y el título entra nítido */
+.p02.ve-foco .p02-lienzo{filter:blur(3px)}
+/* viñeta de cine: oscurece las orillas mientras dura la apertura */
+.p02-vineta{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity 2.4s ease;
+  background:radial-gradient(120% 96% at 50% 48%,rgba(var(--noche-rgb),0) 58%,rgba(var(--noche-rgb),.62) 100%)}
+/* velo detrás del texto: la instrucción sigue de fondo, pero el título se lee limpio */
+.p02-velo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.2s ease;
+  background:radial-gradient(520px 210px at 60% 49%,rgba(var(--noche-rgb),.78),rgba(var(--noche-rgb),.5) 52%,rgba(var(--noche-rgb),0) 100%)}
+.vista-exp[data-exp="portadilla-02"] .sec-cont{position:relative;z-index:3}
+.p02.p02-sin-cursor{cursor:none}
+.p02.ve-fondo .p02-fondo,.p02.ve-fondo .p02-vineta{opacity:0}
+.p02.ve-num .p02-velo{opacity:1}
+
+/* ---------- Anillo del clic: se abre desde el cursor y se apaga ---------- */
+.p02-anillo{position:absolute;left:50%;top:50%;z-index:2;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;
+  border:1.5px solid rgba(var(--ce-claro-rgb),.6);opacity:0;transform:scale(.15);pointer-events:none}
+.p02-anillo.activo{animation:p02-anillo 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes p02-anillo{0%{opacity:.6;transform:scale(.15)}100%{opacity:0;transform:scale(3.2)}}
+
+/* ---------- La frase ---------- */
+.p02-frase{max-width:760px;font:500 26px/1.35 var(--cuerpo);color:var(--ce-tx)}
+
+/* ---------- El texto emerge: número, rótulo, título (palabra por palabra) y frase (como en la portadilla 01) ---------- */
+.p02 .p02-num,.p02 .p02-kicker,.p02 .p02-pal,.p02 .p02-frase{
+  transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.p02 .p02-num{opacity:0;transform:scale(1.05);filter:blur(12px);transition-duration:1.8s,2s,1.8s}
+.p02 .p02-kicker{opacity:0;transform:translateX(-14px)}
+.p02 .p02-pal{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(10px);transition-delay:calc(var(--i,0) * 110ms)}
+.p02 .p02-frase{opacity:0;transform:translateY(10px);filter:blur(6px);transition-duration:1.5s,1.8s,1.5s}
+.p02.ve-num .p02-num,.p02.ve-kicker .p02-kicker,.p02.ve-titulo .p02-pal,.p02.ve-frase .p02-frase{opacity:1;transform:none;filter:none}
+
+/* Saltar: todo llega en un instante · Repetir: vuelve a oscuras sin transición */
+.p02.p02-rapido .p02-num,.p02.p02-rapido .p02-kicker,.p02.p02-rapido .p02-pal,.p02.p02-rapido .p02-frase,
+.p02.p02-rapido .p02-fondo,.p02.p02-rapido .p02-vineta,.p02.p02-rapido .p02-velo,.p02.p02-rapido .p02-pista,
+.p02.p02-rapido .p02-lienzo,.p02.p02-rapido .p02-luz{transition-duration:.35s;transition-delay:0s}
+.p02.p02-seco,.p02.p02-seco *{transition:none !important}
+
+/* ---------- Pista para ordenar ---------- */
+.p02-pista{position:absolute;left:50%;bottom:96px;z-index:3;margin:0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:600 12px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);
+  opacity:0;transition:opacity 1.2s ease}
+.p02-pista kbd{margin:0 2px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--tx-2)}
+.p02.ve-pista .p02-pista{opacity:1}
+
+/* ---------- Saltar y Repetir: al lado de «Ver lámina original» ---------- */
+.p02-mando{position:absolute;left:var(--p02-izq,72px);bottom:22px;z-index:5;display:flex;gap:8px;transition:opacity .6s ease}
+.p02:not(.p02-final) .p02-mando{opacity:.6}
+.p02 .p02-mando:hover,.p02 .p02-mando:focus-within{opacity:1}
+.p02-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(var(--noche-2-rgb),.85);color:var(--tx-2);font:600 12.5px/1 var(--cuerpo);letter-spacing:.02em;cursor:pointer;
+  transition:color .2s,border-color .2s,opacity .4s,visibility 0s}
+.p02-btn:hover,.p02-btn:focus-visible{color:var(--tx);border-color:rgba(var(--ce-rgb),.6);outline:none}
+.p02-btn span{color:var(--acento)}
+.p02-btn kbd{padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);font:600 10.5px/1 var(--mono);color:var(--tx-2)}
+.p02.p02-sin-cursor .p02-btn{cursor:pointer}
+.p02.p02-final .p02-saltar{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s linear .4s}
+
+/* El pie de la lámina se apaga mientras dura la apertura y vuelve con las luces */
+.slide:has(> .vista-exp.p02) > .pie{transition:opacity 1.6s ease}
+.slide:has(> .vista-exp.p02:not(.ve-fondo)) > .pie{opacity:0}
+
+/* Sin la escena 3D (sin WebGL) o con movimiento reducido: la portadilla final, quieta y sin nada que repetir */
+.p02.p02-sin-3d .p02-lienzo,.p02.p02-sin-3d .p02-anillo,.p02.p02-sin-3d .p02-mando{display:none}
+@media (prefers-reduced-motion:reduce){.p02 .p02-mando,.p02 .p02-pista{display:none}}
+
+/* En «Todas las láminas» (copia sin las letras): la portadilla final */
+.mini .clon .p02 .p02-fondo,.mini .clon .p02 .p02-luz,.mini .clon .p02 .p02-vineta,.mini .clon .p02 .p02-velo,.mini .clon .p02 .p02-pista,.mini .clon .p02 .p02-mando{display:none}
+.mini .clon .p02 .p02-num,.mini .clon .p02 .p02-kicker,.mini .clon .p02 .p02-pal,.mini .clon .p02 .p02-frase{opacity:1;transform:none;filter:none}

@@ -1,0 +1,106 @@
+/* =====================================================================
+   EXPERIENCIA · La apariencia de verdad (js/exp-portadilla-05.js)
+   Portadilla del tema 4: un cubo de cristal, el escáner, los cuatro errores y el título.
+   La experiencia ocupa la lámina entera; el texto usa las piezas de la portadilla
+   (.sec-cont, .sec-num, .kicker, .titulo-xl) para calzar con las demás.
+   Celeste para la luz y el cristal; frambuesa solo para los defectos.
+   ===================================================================== */
+.vista-exp[data-exp="portadilla-05"]{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;
+  gap:0;padding:52px 72px 74px}
+
+/* ---------- Capas: estudio a oscuras, cristal (canvas), velo, guías y texto ---------- */
+.p05-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(560px 420px at 50% 50%,rgba(var(--noche-3-rgb),.5),transparent 72%),
+    radial-gradient(1100px 640px at 50% 48%,rgba(var(--noche-2-rgb),.55),transparent 72%),
+    var(--noche);
+  transition:opacity 2.4s ease}
+.p05-foto{display:none}
+.p05-lienzo{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%}
+/* velo detrás del texto: el cristal sigue de fondo, pero el título se lee limpio */
+.p05-velo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 2.2s ease;
+  background:radial-gradient(560px 230px at 50% 51%,rgba(var(--noche-rgb),.8),rgba(var(--noche-rgb),.5) 55%,rgba(var(--noche-rgb),0) 100%)}
+.vista-exp[data-exp="portadilla-05"] .sec-cont{position:relative;z-index:3}
+.p05.ve-fondo .p05-fondo{opacity:0}
+.p05.ve-num .p05-velo{opacity:1}
+
+/* ---------- La frase ---------- */
+.p05-frase{max-width:760px;font:500 26px/1.35 var(--cuerpo);color:var(--ce-tx)}
+
+/* ---------- El texto emerge: número, rótulo, título (palabra por palabra) y frase ---------- */
+.p05 .p05-num,.p05 .p05-kicker,.p05 .p05-pal,.p05 .p05-frase{
+  transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s ease}
+.p05 .p05-num{opacity:0;transform:scale(1.05);filter:blur(12px);transition-duration:1.8s,2s,1.8s}
+.p05 .p05-kicker{opacity:0;transform:translateX(-14px)}
+.p05 .p05-pal{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(10px);transition-delay:calc(var(--i,0) * 110ms)}
+.p05 .p05-frase{opacity:0;transform:translateY(10px);filter:blur(6px);transition-duration:1.5s,1.8s,1.5s}
+.p05.ve-num .p05-num,.p05.ve-kicker .p05-kicker,.p05.ve-titulo .p05-pal,.p05.ve-frase .p05-frase{opacity:1;transform:none;filter:none}
+
+/* ---------- Los cuatro errores: rótulos con su guía hasta el defecto ---------- */
+.p05-tipos{position:absolute;inset:0;z-index:3;margin:0;padding:0;list-style:none;pointer-events:none}
+.p05-tipos > li{position:absolute;left:0;top:0;width:250px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;
+  text-align:right;opacity:0;transition:opacity .55s ease}
+.p05-tipos > li.der{align-items:flex-start;text-align:left}
+.p05-tipos b{font:600 15px/20px var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-tx);white-space:nowrap}
+.p05-tipos span{font:400 15px/1.3 var(--cuerpo);color:var(--tx-2);white-space:nowrap}
+.p05-tipos > li.ve{opacity:1}
+.p05-guias{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;overflow:visible}
+.p05-guia{opacity:0;transition:opacity .5s ease}
+.p05-guia.ve{opacity:1}
+.p05-guia path{fill:none;stroke:rgba(var(--fr-claro-rgb),.72);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1) .12s}
+.p05-guia circle{fill:none;stroke:rgba(var(--fr-claro-rgb),.9);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset .4s ease}
+.p05-guia.ve path,.p05-guia.ve circle{stroke-dashoffset:0}
+
+/* ---------- Visor de rayos X (el cursor) ---------- */
+.p05-visor{position:absolute;left:0;top:0;z-index:4;width:164px;height:164px;border-radius:50%;pointer-events:none;opacity:0;
+  border:1.5px solid rgba(var(--ce-claro-rgb),.78);
+  box-shadow:0 0 0 1px rgba(var(--noche-rgb),.45),0 0 22px rgba(var(--ce-rgb),.2),inset 0 0 24px rgba(var(--ce-rgb),.14);
+  background:radial-gradient(circle,rgba(var(--ce-rgb),.05),rgba(var(--ce-rgb),0) 70%);
+  transition:opacity .35s ease}
+.p05-visor::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  background:rgba(var(--ce-claro-rgb),.9)}
+.p05.p05-con-lupa{cursor:none}
+.p05.p05-con-lupa .p05-visor{opacity:1}
+
+/* Saltar: todo llega en un instante · Repetir: vuelve a oscuras sin transición */
+.p05.p05-rapido .p05-num,.p05.p05-rapido .p05-kicker,.p05.p05-rapido .p05-pal,.p05.p05-rapido .p05-frase,
+.p05.p05-rapido .p05-fondo,.p05.p05-rapido .p05-velo,.p05.p05-rapido .p05-pista,
+.p05.p05-rapido .p05-tipos > li,.p05.p05-rapido .p05-guia{transition-duration:.35s;transition-delay:0s}
+.p05.p05-seco,.p05.p05-seco *{transition:none !important}
+
+/* ---------- Pista para escanear ---------- */
+.p05-pista{position:absolute;left:50%;bottom:96px;z-index:3;margin:0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font:600 12px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3);
+  opacity:0;transition:opacity 1.2s ease}
+.p05-pista kbd{margin:0 2px;padding:3px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--tx-2)}
+.p05.ve-pista .p05-pista{opacity:1}
+.p05.ve-escaneo .p05-pista{opacity:0;transition-duration:.4s}
+
+/* ---------- Saltar y Repetir: al lado de «Ver lámina original» ---------- */
+.p05-mando{position:absolute;left:var(--p05-izq,72px);bottom:22px;z-index:5;display:flex;gap:8px;transition:opacity .6s ease}
+.p05:not(.p05-final) .p05-mando{opacity:.6}
+.p05 .p05-mando:hover,.p05 .p05-mando:focus-within{opacity:1}
+.p05-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(var(--noche-2-rgb),.85);color:var(--tx-2);font:600 12.5px/1 var(--cuerpo);letter-spacing:.02em;cursor:pointer;
+  transition:color .2s,border-color .2s,opacity .4s,visibility 0s}
+.p05-btn:hover,.p05-btn:focus-visible{color:var(--tx);border-color:rgba(var(--ce-rgb),.6);outline:none}
+.p05-btn span{color:var(--acento)}
+.p05-btn kbd{padding:2px 5px;border-radius:4px;background:rgba(255,255,255,.1);font:600 10.5px/1 var(--mono);color:var(--tx-2)}
+.p05.p05-final .p05-saltar{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,visibility 0s linear .4s}
+
+/* El pie de la lámina se apaga mientras dura el estudio a oscuras y vuelve con las luces */
+.slide:has(> .vista-exp.p05) > .pie{transition:opacity 1.6s ease}
+.slide:has(> .vista-exp.p05:not(.ve-fondo)) > .pie{opacity:0}
+
+/* Sin WebGL: la portadilla final sobre la imagen de la lámina original */
+.p05.p05-sin-3d .p05-fondo{display:none}
+.p05.p05-sin-3d .p05-foto,.mini .clon .p05 .p05-foto{display:block;position:absolute;inset:0;z-index:0;width:100%;height:100%;
+  object-fit:cover;opacity:.2;filter:saturate(.8)}
+
+/* En «Todas las láminas» (copia sin la escena 3D): la portadilla final */
+.mini .clon .p05 .p05-fondo,.mini .clon .p05 .p05-lienzo,.mini .clon .p05 .p05-velo,.mini .clon .p05 .p05-guias,
+.mini .clon .p05 .p05-tipos,.mini .clon .p05 .p05-pista,.mini .clon .p05 .p05-mando,.mini .clon .p05 .p05-visor{display:none}
+.mini .clon .p05 .p05-num,.mini .clon .p05 .p05-kicker,.mini .clon .p05 .p05-pal,.mini .clon .p05 .p05-frase{opacity:1;transform:none;filter:none}
