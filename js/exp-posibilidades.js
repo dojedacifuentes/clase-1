@@ -154,37 +154,56 @@
         $('.pos-texto').innerHTML = t + '»';
       }
 
+      // Rendimiento (29-11-2026): antes se pintaba cada punto por separado (1.620 pinturas por cuadro). Ahora los
+      // puntos se agrupan por capa (los que siguen en juego, encima) y por transparencia, que ya depende de la
+      // profundidad: los lejanos, más tenues, se pintan primero. Son unas pocas pinturas por cuadro y se ve igual.
+      const TRAMOS = 12;
+      const grupos = new Map();
       function dibujar() {
         g.clearRect(0, 0, ANCHO, ALTO);
         const cx = ANCHO / 2, cy = ALTO / 2 + 6, foco = 620;
         const cosg = Math.cos(st.giro), sing = Math.sin(st.giro);
         const uno = el.classList.contains('pos-uno');
-        // los de atrás primero
-        const orden = puntos.filter((p) => p.op > 0.01).map((p) => {
+        grupos.forEach((lista) => { lista.length = 0; });
+        const destacados = [];
+        for (const p of puntos) {
+          if (p.op <= 0.01) continue;
           const x = p.x * cosg - p.z * sing;
           const z = p.x * sing + p.z * cosg;
-          return { p, x, y: p.y, z };
-        }).sort((a, b) => b.z - a.z);
-        for (const q of orden) {
-          const s = foco / (foco + q.z + 260);
-          const px = cx + q.x * s, py = cy + q.y * s;
-          const prof = Math.max(0.25, Math.min(1, 1.15 - (q.z + 200) / 600));
+          const s = foco / (foco + z + 260);
+          const px = cx + x * s, py = cy + p.y * s;
+          if (uno && p.vivo) { destacados.push(px, py); continue; }
+          const prof = Math.max(0.25, Math.min(1, 1.15 - (z + 200) / 600));
           let r = 1.5 * s + 0.4;
-          let col = CE;
-          let a = q.p.op * (q.p.vivo ? 0.9 : 0.55) * prof;
-          if (uno && q.p.vivo) { r = 9; col = FU; a = 1; }
-          else if (st.activos.size && q.p.vivo) { r += st.vivos <= 6 ? 3.2 : st.vivos <= 60 ? 1.6 : 0.7; a = Math.min(1, a + (st.vivos <= 60 ? 0.45 : 0.15)); }
+          let a = p.op * (p.vivo ? 0.9 : 0.55) * prof;
+          if (st.activos.size && p.vivo) { r += st.vivos <= 6 ? 3.2 : st.vivos <= 60 ? 1.6 : 0.7; a = Math.min(1, a + (st.vivos <= 60 ? 0.45 : 0.15)); }
+          const clave = (p.vivo ? 100 : 0) + Math.max(1, Math.round(a * TRAMOS));
+          let lista = grupos.get(clave);
+          if (!lista) { lista = []; grupos.set(clave, lista); }
+          lista.push(px, py, r);
+        }
+        [...grupos.keys()].sort((a, b) => a - b).forEach((clave) => {
+          const lista = grupos.get(clave);
+          if (!lista.length) return;
+          g.fillStyle = `rgba(${CE},${((clave % 100) / TRAMOS).toFixed(3)})`;
           g.beginPath();
-          g.fillStyle = `rgba(${col},${a.toFixed(3)})`;
-          g.arc(px, py, r, 0, Math.PI * 2);
-          g.fill();
-          if (uno && q.p.vivo) {
-            g.beginPath();
-            g.strokeStyle = `rgba(${FU},.35)`;
-            g.lineWidth = 2;
-            g.arc(px, py, 22, 0, Math.PI * 2);
-            g.stroke();
+          for (let i = 0; i < lista.length; i += 3) {
+            g.moveTo(lista[i] + lista[i + 2], lista[i + 1]);
+            g.arc(lista[i], lista[i + 1], lista[i + 2], 0, Math.PI * 2);
           }
+          g.fill();
+        });
+        for (let i = 0; i < destacados.length; i += 2) {
+          const px = destacados[i], py = destacados[i + 1];
+          g.beginPath();
+          g.fillStyle = `rgba(${FU},1)`;
+          g.arc(px, py, 9, 0, Math.PI * 2);
+          g.fill();
+          g.beginPath();
+          g.strokeStyle = `rgba(${FU},.35)`;
+          g.lineWidth = 2;
+          g.arc(px, py, 22, 0, Math.PI * 2);
+          g.stroke();
         }
       }
 

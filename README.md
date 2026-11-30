@@ -12,16 +12,16 @@ sigue en `main`). Las imágenes son las definitivas, hechas con Flow para esta c
 | Hora | Bloque | Min | Láminas |
 |---|---|---|---|
 | 18:00 | Apertura: bienvenida, aula, dinámica, reglas, normas y Gemini | 15 | 1–12 |
-| 18:15 | Tema 1 · Fundamentos de IA generativa | 20 | 13–30 |
-| 18:35 | Tema 2 · Prompts efectivos | 20 | 31–41 |
-| 18:55 | Salas 1 · Entregas 1 y 2 (una sola cuenta de 40 min) | 40 | 42–49 |
-| 19:35 | Plenaria 1 | 10 | 50–51 |
-| 19:45 | Receso | 20 | 52 |
-| 20:05 | Tema 3 · Parámetros de generación | 20 | 53–65 |
-| 20:25 | Tema 4 · Validación de resultados | 20 | 66–78 |
-| 20:45 | Salas 2 · Entregas 3 y 4 (una sola cuenta de 45 min) | 45 | 79–84 |
-| 21:30 | Plenaria 2 | 15 | 85–86 |
-| 21:45 | Cierre: síntesis, lo que queda del módulo, próxima clase y ticket | 15 | 87–94 |
+| 18:15 | Tema 1 · Fundamentos de IA generativa | 25 | 13–30 |
+| 18:40 | Tema 2 · Prompts efectivos | 20 | 31–41 |
+| 19:00 | Salas 1 · Entregas 1 y 2 (una sola cuenta de 40 min) | 40 | 42–49 |
+| 19:40 | Plenaria 1 | 10 | 50–51 |
+| 19:50 | Receso | 20 | 52 |
+| 20:10 | Tema 3 · Parámetros de generación | 20 | 53–65 |
+| 20:30 | Tema 4 · Validación de resultados | 20 | 66–78 |
+| 20:50 | Salas 2 · Entregas 3 y 4 (una sola cuenta de 45 min) | 45 | 79–84 |
+| 21:35 | Plenaria 2 | 15 | 85–86 |
+| 21:50 | Cierre: síntesis, lo que queda del módulo, próxima clase y ticket | 10 | 87–94 |
 
 Los temas 1 y 2 son las láminas de la clase de muestra «IA generativa y prompts efectivos» (17-11-2026), con sus
 imágenes y notas. Los temas 3 y 4 siguen la misma estructura con el contenido del aula. La actividad 2 usa la
@@ -125,7 +125,8 @@ Deja en `salida/` (fuera del repositorio) el PPTX, el PDF, las capturas y una ho
 | `css/motor.css` y `js/motor.js` | El motor de la presentación: no se editan por clase. |
 | `css/clase.css` | Estilos propios de esta clase: láminas de entrega, hojas de ejemplo y portada en video. |
 | `css/reparos.css` | Estilos de las láminas agregadas o rehechas con los reparos del 29-11 (`datos/paso-reparos.py`). |
-| `js/experiencias.js` y `css/experiencias.css` | La base de las láminas interactivas: las monta al llegar a su lámina y deja la original para exportar. |
+| `css/rendimiento.css` | Quita el desenfoque de fondo (backdrop-filter) de tarjetas y barras fijas: la tarjeta gráfica lo recalculaba en cada cuadro de cada cambio de lámina. Va al final de la cabecera para pisar a `motor.css` sin editarlo. |
+| `js/experiencias.js` y `css/experiencias.css` | La base de las láminas interactivas: las monta al llegar a su lámina y deja la original para exportar. Desde el 29-11 arma en segundo plano, una lámina antes, las escenas 3D y el mini-GPT (portadillas, «El despertar», «¿Cómo funciona?») y decodifica las imágenes de la lámina siguiente, para que el cambio no se trabe. |
 | `js/exp-*.js` y `css/exp-*.css` | Una experiencia por lámina. |
 | `js/datos-gemini.js` | Las respuestas reales de Gemini; se genera con `python datos/a-js.py` desde `datos/gemini-respuestas.json`. |
 | `js/vendor/` | Three.js r187 (licencia MIT) y el mini-GPT de la lámina 24: modelo, pesos y lista de nombres. |

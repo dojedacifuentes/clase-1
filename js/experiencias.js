@@ -92,6 +92,48 @@
       revisar();
     });
 
+    /* Precarga (29-11-2026, «la presentación se ve lenta»): las escenas 3D tardan en armarse (bajar Three.js,
+       crear la geometría y compilar los sombreadores) y, si eso pasa al llegar a su lámina, el cambio se traba
+       uno o dos segundos. Mientras una lámina está a la vista, se arma en segundo plano la experiencia pesada
+       de la siguiente (queda quieta: arranca recién en entrar) y se decodifican sus imágenes. Así el trabajo
+       pasa mientras se habla sobre la lámina anterior (antes de la portadilla del tema 3, en el receso). */
+    const PESADAS = new Set(['apertura', 'portadilla-02', 'portadilla-03', 'portadilla-04', 'portadilla-05', 'interior']);
+    const laminas = Array.from(document.querySelectorAll('.escenario > .slide'));
+    let ultima = null;
+    let tPrecarga = 0;
+    function precargar(activa) {
+      if (flujo.matches || !activa.classList.contains('activa')) return;
+      const i = laminas.indexOf(activa);
+      [laminas[i + 1]].forEach((sig) => {
+        if (!sig) return;
+        sig.querySelectorAll('img').forEach((im) => {
+          if (im.dataset.decodificada || !im.decode) return;
+          im.dataset.decodificada = '1';
+          im.decode().catch(() => {});
+        });
+        if (sig.classList.contains('ver-original')) return;
+        vivas.forEach((v) => {
+          if (v.ctx.slide !== sig || v.ctx.montada || !PESADAS.has(v.el.dataset.exp)) return;
+          try { v.def.montar && v.def.montar(v.el, v.ctx); } catch (err) { console.error(`No se pudo precargar ${v.el.dataset.exp}`, err); }
+          v.ctx.montada = Date.now();
+        });
+      });
+    }
+    const alCambiar = () => {
+      const activa = laminas.find((l) => l.classList.contains('activa'));
+      if (!activa || activa === ultima) return;
+      ultima = activa;
+      clearTimeout(tPrecarga);
+      // después de la entrada de la lámina y cuando el navegador esté libre
+      tPrecarga = setTimeout(() => {
+        const ir = () => precargar(activa);
+        if ('requestIdleCallback' in window) requestIdleCallback(ir, { timeout: 2500 }); else ir();
+      }, 1400);
+    };
+    const obsLaminas = new MutationObserver(alCambiar);
+    laminas.forEach((l) => obsLaminas.observe(l, { attributes: true, attributeFilter: ['class'] }));
+    alCambiar();
+
     /* Teclas propias de la experiencia activa: se atienden antes que el motor */
     document.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;

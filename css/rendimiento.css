@@ -1,0 +1,15 @@
+/* =====================================================================
+   RENDIMIENTO (29-11-2026) · «la presentación se ve lenta»
+   El desenfoque de fondo (backdrop-filter) obliga a la tarjeta gráfica a recalcular, en cada cuadro de la
+   transición entre láminas, todo lo que hay detrás de cada tarjeta y de las barras fijas (reloj, cuenta y
+   controles), y el reloj cambia cada segundo. Sobre el fondo oscuro casi no se nota: se quita, y las barras
+   y las filas que van sobre una foto quedan un poco más opacas para que se lean igual.
+   Va al final de la cabecera para pisar a motor.css sin editarlo.
+   ===================================================================== */
+.card,.destacado,.sigla-fila,.controles,.reloj-clase,.cuenta-flotante,.panel-notas,.indice{
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.controles{background:rgba(var(--noche-2-rgb),.94)}
+.reloj-clase,.cuenta-flotante{background:rgba(var(--noche-2-rgb),.95)}
+.panel-notas{background:rgba(var(--noche-2-rgb),.97)}
+.indice{background:rgba(var(--noche-rgb),.98)}
+.sigla-fila{background:rgba(var(--noche-2-rgb),.9)}
