@@ -1,7 +1,7 @@
 # IA generativa y prompt básico · Taller 1 · Presentación web
 
 Presentación del taller 1 del curso *Inteligencia artificial (IA) generativa para entornos laborales* (Módulo 1,
-aprendizajes esperados 1 a 4, Empoderatech): 4 horas y 94 láminas, con reloj de clase, salas con cuenta regresiva y las
+aprendizajes esperados 1 a 4, Empoderatech): 4 horas y 95 láminas, con reloj de clase, salas con cuenta regresiva y las
 cuatro prácticas evaluadas del aula. Es un sitio estático: se publica en Vercel sin paso de compilación.
 
 Estado: **borrador con láminas interactivas**, en la rama `interactivos` hasta que se revise (la versión publicada
@@ -21,7 +21,7 @@ sigue en `main`). Las imágenes son las definitivas, hechas con Flow para esta c
 | 20:30 | Tema 4 · Validación de resultados | 20 | 66–78 |
 | 20:50 | Salas 2 · Entregas 3 y 4 (una sola cuenta de 45 min) | 45 | 79–84 |
 | 21:35 | Plenaria 2 | 15 | 85–86 |
-| 21:50 | Cierre: síntesis, lo que queda del módulo, próxima clase y ticket | 10 | 87–94 |
+| 21:50 | Cierre: síntesis, lo que queda del módulo, próxima clase y ticket | 10 | 87–95 |
 
 Los temas 1 y 2 son las láminas de la clase de muestra «IA generativa y prompts efectivos» (17-11-2026), con sus
 imágenes y notas. Los temas 3 y 4 siguen la misma estructura con el contenido del aula. La actividad 2 usa la
@@ -61,6 +61,7 @@ con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cad
 | 3 · ¿Dónde estamos? | El curso en un vistazo: los seis módulos, cada uno con un cuadrito por entrega, la regla «1 aprendizaje esperado = 1 entrega en el aula» y los totales (6 módulos, 22 aprendizajes esperados, 22 entregas), que se cuentan al llegar. Un clic en un módulo abre su banner del aula, la pregunta de su reto y sus aprendizajes esperados, cada uno unido con una flecha a su entrega (el nombre de su práctica evaluada en el aula); un clic en un aprendizaje muestra su enunciado completo. Datos del aula al 06-11-2026 (repo `curso-ia-generativa-laboral`). | 1 a 6 abren un módulo · Enter pasa al siguiente |
 | 8 · El aula: dónde está cada entrega | Cada paso abre una captura real del aula (formacion.empoderatech.com, vista de estudiante, 27-11-2026) en una ventana de navegador: módulo 1, tema 1, práctica evaluada, entrega y la nota con su comentario (de una entrega de prueba). | 1 a 5 abren · ← → cambian de paso · Esc cierra |
 | 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
+| 19 · Tipos de IA | Cada tipo (clasifica y predice, reconoce, recomienda, genera) se cliquea y, en vez del esquema, muestra ejemplos reales de uso diario: Gmail, Visa, Google Maps, Face ID, Google Lens, YouTube, TikTok, Netflix, Spotify, Gemini, Canva y otros, cada uno con su fuente oficial (revisadas el 30-11-2026). | 1 a 4 abren un tipo · Esc vuelve al esquema |
 | 18 · Entrena tu filtro | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
 | 27 · ¿Cómo funciona? | «Viaje al interior»: un modelo de lenguaje real y diminuto (7.232 parámetros, entrenado con una lista de 1.357 nombres) predice la letra que sigue; el curso adivina antes, y luego genera nombres y dice si estaban en la lista o los inventó. | Enter revela · L una letra · G genera · R vuelve al comienzo |
 | 31 · Portadilla del tema 2 | «Del caos al significado»: letras y fragmentos sueltos en 3D (el cursor los atrae) se ordenan en los cinco bloques de un prompt del curso (rol, contexto, tarea, formato y restricciones), un pulso lo recorre y entra el título. Unos 10 s. | Enter ordena (ya armada, repasa el pulso) · S salta · A repite |

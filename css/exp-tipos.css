@@ -1,0 +1,48 @@
+/* =====================================================================
+   EXPERIENCIA · Tipos de IA en tu día (js/exp-tipos.js)
+   Las cuatro tarjetas se cliquean; a la izquierda, en vez del esquema, aparecen
+   ejemplos reales de uso diario de ese tipo de IA.
+   ===================================================================== */
+.tip-izq{position:relative;align-self:stretch;display:flex;align-items:center;min-height:400px}
+.tip-diag{width:100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.tip.con-panel .tip-diag{opacity:0;transform:scale(.9);pointer-events:none}
+
+.tip-panel{position:absolute;inset:0;display:flex;flex-direction:column;gap:11px;padding:16px 16px 12px;border-radius:20px;
+  background:linear-gradient(160deg,rgba(var(--ce-rgb),.16),rgba(var(--noche-2-rgb),.96) 55%);border:1px solid rgba(var(--ce-rgb),.5);
+  box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tip-panel[hidden]{display:none}
+.tip-panel.gen{background:linear-gradient(160deg,rgba(var(--fu-rgb),.18),rgba(var(--noche-2-rgb),.96) 55%);border-color:rgba(var(--fu-rgb),.55)}
+.tip-et{display:flex;flex-direction:column;gap:4px}
+.tip-et small{font:700 11.5px/1 var(--cuerpo);letter-spacing:.14em;text-transform:uppercase;color:var(--ce-claro)}
+.tip-panel.gen .tip-et small{color:var(--rosa-tx)}
+.tip-et b{font:400 25px/1.15 var(--titulo);color:#fff}
+.tip-ejs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tip-ejs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.tip-emo{font-size:23px;line-height:1;text-align:center}
+.tip-ejs p{margin:0;font:400 15.5px/1.35 var(--cuerpo);color:var(--tx)}
+.tip-ejs b{font-weight:600;color:#fff}
+.tip-fuente{margin:auto 0 0;font:400 11px/1.35 var(--cuerpo);color:var(--tx-3)}
+
+/* las tarjetas son botones */
+.tip-card{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .25s,box-shadow .25s,opacity .25s,transform .2s}
+.tip-card:hover{border-color:rgba(var(--ce-rgb),.6);transform:translateY(-2px)}
+.tip-card:focus-visible{outline:2px solid var(--ce-claro);outline-offset:3px}
+.tip-card[aria-pressed="true"]{border-color:var(--ce);box-shadow:0 0 0 1px rgba(var(--ce-rgb),.5),0 20px 50px -18px rgba(var(--ce-rgb),.7)}
+.tip-card.clave[aria-pressed="true"]{border-color:var(--fu);box-shadow:0 0 0 1px rgba(var(--fu-rgb),.5),0 20px 50px -18px rgba(var(--fu-rgb),.7)}
+.tip.con-panel .tip-card[aria-pressed="false"]{opacity:.55}
+.tip-ver{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font:700 11.5px/1 var(--cuerpo);letter-spacing:.1em;text-transform:uppercase;color:var(--ce-claro)}
+.tip-card.clave .tip-ver{color:var(--rosa-tx)}
+.tip-ver kbd{font:600 11px/1 var(--mono);padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--tx-2)}
+
+/* movimiento: entran de a uno */
+.tip-panel.anima .tip-et{animation:tip-sube .4s cubic-bezier(.2,.8,.2,1) both}
+.tip-panel.anima li{animation:tip-fila .45s calc(90ms + var(--i) * 80ms) cubic-bezier(.2,.8,.2,1) both}
+.tip-panel.anima .tip-emo{animation:tip-pop .5s calc(150ms + var(--i) * 80ms) cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tip-sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tip-fila{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes tip-pop{from{transform:scale(.4)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .tip-panel.anima *,.tip-panel.anima .tip-et{animation:none!important}
+  .tip-diag,.tip-card{transition:none}
+}

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/reparos.css">
 <link rel="stylesheet" href="css/experiencias.css">
 <link rel="stylesheet" href="css/exp-temperatura.css">
+<link rel="stylesheet" href="css/exp-tipos.css">
 <link rel="stylesheet" href="css/exp-curso.css">
 <link rel="stylesheet" href="css/exp-entrena.css">
 <link rel="stylesheet" href="css/exp-apertura.css">
@@ -52,6 +53,7 @@
 <script src="js/motor.js" defer></script>
 <script src="js/experiencias.js" defer></script>
 <script src="js/exp-temperatura.js" defer></script>
+<script src="js/exp-tipos.js" defer></script>
 <script src="js/exp-curso.js" defer></script>
 <script src="js/exp-entrena.js" defer></script>
 <script src="js/exp-apertura.js" defer></script>
@@ -488,34 +490,39 @@
 
 <!-- 19 · Tipos de IA -->
 <section class="slide" data-titulo="Tipos de IA" data-parte="Tema 1 · Fundamentos de IA generativa">
-  <header class="cab"><p class="kicker">Tema 1 · Tipos de IA</p><h1>Tipos de IA, según lo que hacen</h1></header>
-  <div class="diagrama-lado crece">
-    <figure class="anidado anim" style="--d:1" aria-label="La IA generativa está dentro de las redes neuronales, que están dentro del machine learning, que está dentro de la inteligencia artificial">
-      <svg viewBox="0 0 440 440" role="img" aria-hidden="true">
-        <defs>
-          <radialGradient id="gGen" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--fu);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--fr);stop-opacity:.55"/></radialGradient>
-          <filter id="fBrillo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-        </defs>
-        <circle cx="220" cy="220" r="210" style="fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.28);stroke-width:1.5"/>
-        <circle cx="220" cy="264" r="166" style="fill:rgba(var(--ce-rgb),.06);stroke:rgba(var(--ce-rgb),.55);stroke-width:1.8"/>
-        <circle cx="220" cy="306" r="124" style="fill:rgba(var(--ce-rgb),.1);stroke:rgba(var(--ce-rgb),.9);stroke-width:2"/>
-        <circle class="an-c" cx="220" cy="346" r="84" fill="url(#gGen)" filter="url(#fBrillo)" opacity=".55"/>
-        <circle cx="220" cy="346" r="84" fill="url(#gGen)" style="stroke:var(--fu-claro);stroke-width:2"/>
-        <text class="an-t" x="220" y="62" font-size="19">Inteligencia artificial</text>
-        <text class="an-t" x="220" y="146" font-size="18">Machine learning</text>
-        <text class="an-t" x="220" y="228" font-size="17">Redes neuronales</text>
-        <text class="an-t" x="220" y="342" font-size="20">IA generativa</text>
-        <text class="an-t" x="220" y="372" font-size="20">✨</text>
-      </svg>
-    </figure>
-    <div class="grid-2 movil-2">
-      <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-filter"/></svg></span><h3>Clasifica y predice</h3><p>¿Es spam? ¿Cuánto venderemos en diciembre?</p></article>
-      <article class="card tarjeta-ico anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-scan-eye"/></svg></span><h3>Reconoce</h3><p>Rostros, voces y el texto de una foto.</p></article>
-      <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-thumbs-up"/></svg></span><h3>Recomienda</h3><p>La serie, la canción o el producto que te puede gustar.</p></article>
-      <article class="card tarjeta-ico clave anim" style="--d:5"><span class="pipe-ico"><svg class="i"><use href="#i-sparkles"/></svg></span><h3>Genera</h3><p>Textos, imágenes, audio y código nuevos.</p><p class="etiqueta">IA generativa · hoy nos enfocamos aquí</p></article>
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Tema 1 · Tipos de IA</p><h1>Tipos de IA, según lo que hacen</h1></header>
+    <div class="diagrama-lado crece">
+      <figure class="anidado anim" style="--d:1" aria-label="La IA generativa está dentro de las redes neuronales, que están dentro del machine learning, que está dentro de la inteligencia artificial">
+        <svg viewBox="0 0 440 440" role="img" aria-hidden="true">
+          <defs>
+            <radialGradient id="gGen" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--fu);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--fr);stop-opacity:.55"/></radialGradient>
+            <filter id="fBrillo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+          </defs>
+          <circle cx="220" cy="220" r="210" style="fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.28);stroke-width:1.5"/>
+          <circle cx="220" cy="264" r="166" style="fill:rgba(var(--ce-rgb),.06);stroke:rgba(var(--ce-rgb),.55);stroke-width:1.8"/>
+          <circle cx="220" cy="306" r="124" style="fill:rgba(var(--ce-rgb),.1);stroke:rgba(var(--ce-rgb),.9);stroke-width:2"/>
+          <circle class="an-c" cx="220" cy="346" r="84" fill="url(#gGen)" filter="url(#fBrillo)" opacity=".55"/>
+          <circle cx="220" cy="346" r="84" fill="url(#gGen)" style="stroke:var(--fu-claro);stroke-width:2"/>
+          <text class="an-t" x="220" y="62" font-size="19">Inteligencia artificial</text>
+          <text class="an-t" x="220" y="146" font-size="18">Machine learning</text>
+          <text class="an-t" x="220" y="228" font-size="17">Redes neuronales</text>
+          <text class="an-t" x="220" y="342" font-size="20">IA generativa</text>
+          <text class="an-t" x="220" y="372" font-size="20">✨</text>
+        </svg>
+      </figure>
+      <div class="grid-2 movil-2">
+        <article class="card tarjeta-ico anim" style="--d:2"><span class="pipe-ico"><svg class="i"><use href="#i-filter"/></svg></span><h3>Clasifica y predice</h3><p>¿Es spam? ¿Cuánto venderemos en diciembre?</p></article>
+        <article class="card tarjeta-ico anim" style="--d:3"><span class="pipe-ico"><svg class="i"><use href="#i-scan-eye"/></svg></span><h3>Reconoce</h3><p>Rostros, voces y el texto de una foto.</p></article>
+        <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-thumbs-up"/></svg></span><h3>Recomienda</h3><p>La serie, la canción o el producto que te puede gustar.</p></article>
+        <article class="card tarjeta-ico clave anim" style="--d:5"><span class="pipe-ico"><svg class="i"><use href="#i-sparkles"/></svg></span><h3>Genera</h3><p>Textos, imágenes, audio y código nuevos.</p><p class="etiqueta">IA generativa · hoy nos enfocamos aquí</p></article>
+      </div>
     </div>
   </div>
-  <aside class="notas"><p>La IA generativa es un tipo de IA: está dentro del machine learning y usa redes neuronales.</p><p>Hoy nos quedamos con la que genera.</p></aside>
+  <div class="vista-exp" data-exp="tipos">
+    <header class="cab"><p class="kicker">Tema 1 · Tipos de IA</p><h1>Tipos de IA, según lo que hacen</h1></header>
+  </div>
+  <aside class="notas"><p><b>La IA en tu día:</b> haz clic en cada tipo (o presiona 1 a 4) y, en vez del esquema, aparecen ejemplos reales de uso diario; otro clic o Esc vuelve al esquema. Antes de abrir cada uno, pregunta en el chat dónde lo han visto hoy.</p><p>Remate: antes de llegar a la pega ya usaste IA varias veces, en el correo, el banco, el celular y la tele. Hoy nos quedamos con la que genera.</p><p>La IA generativa es un tipo de IA: está dentro del machine learning y usa redes neuronales.</p><p>Hoy nos quedamos con la que genera.</p></aside>
 </section>
 
 <!-- 20 · Akita (solo la foto) -->
@@ -566,7 +573,7 @@
     <article class="card tarjeta-ico anim" style="--d:4"><span class="pipe-ico"><svg class="i"><use href="#i-layers"/></svg></span><h3>Multimodal</h3><p>Combina tipos: de la foto de una factura, una tabla.</p></article>
   </div>
   <div class="chat anim" style="--d:5"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Cuál has usado? Escríbelo en el chat.</span></div>
-  <p class="fuente">Fuentes: Miao y Holmes (2024), UNESCO; Google (s. f.-f), «¿Qué es la IA multimodal?».</p>
+  <p class="fuente">Fuentes: Miao y Holmes (2024), UNESCO; Google (s. f.-h), «¿Qué es la IA multimodal?».</p>
   <aside class="notas"><p>Es la parte «qué tipos hay» de la entrega 1: cada tipo, con lo que produce.</p><p>Muchas herramientas actuales son multimodales: reciben o entregan más de un tipo de contenido. Entra una foto de una factura y sale texto.</p></aside>
 </section>
 
@@ -600,7 +607,7 @@
     </span></button>
   </div>
   <div class="banda anim" style="--d:7"><span class="ico-b">💡</span><p><b>Genera algo nuevo:</b> texto, imagen, audio o código. Propone borradores; no es una persona, ni un buscador, ni infalible. <b>La IA propone, tú decides.</b></p></div>
-  <p class="fuente">Fuentes: Google (s. f.-f), «¿Qué es la IA multimodal?»; Miao y Holmes (2024), UNESCO; National Institute of Standards and Technology (2024).</p>
+  <p class="fuente">Fuentes: Google (s. f.-h), «¿Qué es la IA multimodal?»; Miao y Holmes (2024), UNESCO; National Institute of Standards and Technology (2024).</p>
   <aside class="notas"><p>Aplica lo del tema con casos de oficina. Para cada uno pide en el chat «sí», «IA pero no generativa» o «no es IA», y gira la tarjeta. Usa los tipos de la lámina «Tipos de IA»: clasifica, reconoce, recomienda o genera.</p><p>Cierra con lo que antes estaba en esta lámina: la IA generativa es un asistente para borradores (redactar, resumir, ordenar y reformular), como Gemini, ChatGPT o Copilot. No es una persona (no entiende ni tiene intenciones), no es un buscador (no siempre consulta fuentes), no es infalible (puede inventar con total seguridad) y no es tu reemplazo (no conoce tu oficina ni tu criterio). La IA propone, tú decides.</p></aside>
 </section>
 
@@ -897,7 +904,7 @@
       <p class="tag c-gr">Restricciones</p><p class="ej-tx">Tono cordial; no inventes datos que no te di.</p>
     </div>
   </article>
-  <p class="fuente">Fuentes: Google (s. f.-b), «Cómo escribir instrucciones eficaces»; Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot».</p>
+  <p class="fuente">Fuentes: Google (s. f.-c), «Cómo escribir instrucciones eficaces»; Microsoft (2026), «Introducción a la escritura de indicaciones en Microsoft Copilot».</p>
   <aside class="notas"><p>Recorre las cinco piezas con el ejemplo del corte de agua. Son las mismas casillas de la planilla.</p><p>La entrega 2 pide marcar cuatro: rol, contexto, tarea y formato, cada una con su nombre entre corchetes, así: [rol].</p></aside>
 </section>
 
@@ -1333,7 +1340,7 @@
       <p class="ite-pie">Te da lo que necesitas.</p>
     </div>
   </div>
-  <p class="fuente">Respuestas reales de Gemini (27-11-2026), cada una en una conversación nueva (se muestra el segundo párrafo de las tres primeras). Fuentes: Microsoft (2026); Google (s. f.-b).</p>
+  <p class="fuente">Respuestas reales de Gemini (27-11-2026), cada una en una conversación nueva (se muestra el segundo párrafo de las tres primeras). Fuentes: Microsoft (2026); Google (s. f.-c).</p>
   <aside class="notas"><p>Avanza con la flecha →. Primero, regenerar: tres respuestas reales al mismo pedido, cada una en una conversación nueva. El saludo y la fecha son casi iguales; cambia el segundo párrafo. Pide en el chat cuál enviarían.</p><p>Después, ajustar: se agregó una sola instrucción (día y hora arriba, dudas a Andrés) y la respuesta cambió justo ahí (lo marcado).</p><p>Ejemplo de Andrés (ficticio): tiene un buen prompt para el aviso de inventario. Regenera dos veces y se queda con la versión que pone la hora en la primera línea, porque su equipo lee el grupo en el celular.</p><p>Cada prueba, en una conversación nueva: así la respuesta anterior no influye. La versión anterior (el multiverso) está en js/exp-multiverso.js, sin usar.</p></aside>
 </section>
 
@@ -1364,7 +1371,7 @@
     </div>
   </div>
   <div class="banda anim" style="--d:4"><span class="ico-b">💡</span><p><b>En la cuenta gratuita, «Automático» elige por ti</b> el modelo y el razonamiento. Lo que siempre controlas: el prompt, el largo y la iteración.</p></div>
-  <p class="fuente">Fuentes: captura real de la app de Gemini (29-11-2026); Google (s. f.-a), «Acerca de los modelos de Gemini»; Google (s. f.-d), «Gemini thinking».</p>
+  <p class="fuente">Fuentes: captura real de la app de Gemini (29-11-2026); Google (s. f.-a), «Acerca de los modelos de Gemini»; Google (s. f.-f), «Gemini thinking».</p>
   <aside class="notas"><p>Además de temperatura, longitud e iteración, la app de Gemini tiene dos ajustes en el menú junto al cuadro de texto: el modelo y el nivel de razonamiento. La captura es de la cuenta del relator, con plan Pro: por eso Carbon aparece con candado (es del plan Ultra).</p><p>El modelo, según Google: Hydrogen es rápido y capaz, para el día a día; Neon, para análisis más profundos y trabajos complejos (planes Pro y Ultra); Carbon, el más potente, para programación avanzada y problemas difíciles y largos (Ultra). El nivel de razonamiento: en un modelo con razonamiento, Gemini razona internamente antes de responder. Bajo da respuestas rápidas y breves; Medio equilibra; Alto se toma su tiempo con pedidos complejos de varios pasos. Los modelos más avanzados y los niveles más altos gastan más del cupo de uso.</p><p>En la cuenta gratuita no se elige a mano: el chat muestra «Automático», que elige el modelo y el nivel según cada pedido. Para la entrega 3 cuentan temperatura, longitud o iteración, como pide el aula.</p></aside>
 </section>
 
@@ -1605,7 +1612,7 @@
     </ol>
   </div>
   <div class="banda anim" style="--d:5"><span class="ico-b">🔗</span><p><b>Un enlace no es una prueba hasta que lo abres:</b> Google advierte que Gemini puede equivocarse, incluso al citar sus fuentes.</p></div>
-  <p class="fuente">Fuentes: Google (s. f.-c), «Cómo ver las fuentes relacionadas de las Apps con Gemini»; Google (s. f.-e), «Información sobre las respuestas de las Apps con Gemini»; Wineburg y McGrew (2018).</p>
+  <p class="fuente">Fuentes: Google (s. f.-d), «Cómo ver las fuentes relacionadas de las Apps con Gemini»; Google (s. f.-g), «Información sobre las respuestas de las Apps con Gemini»; Wineburg y McGrew (2018).</p>
   <aside class="notas"><p>Atajo para la entrega 4: si le pides que use la Búsqueda de Google y que ponga el enlace de cada dato, verificas directo sobre esas páginas, con la lectura lateral. En Gemini, el botón «Fuentes», al final o dentro de la respuesta, abre los enlaces que usó; no todas las respuestas lo traen.</p><p>Tres pasos: abre cada enlace (¿existe?, ¿de quién es?); busca el dato en la página (¿dice lo mismo, con el mismo número y fecha?); y haz lectura lateral (¿quién está detrás?, ¿lo confirma otra fuente independiente?).</p><p>Google advierte que Gemini puede presentar datos imprecisos como hechos, incluso sobre cómo cita sus fuentes. El enlace ahorra la búsqueda, no la verificación.</p></aside>
 </section>
 
@@ -1897,35 +1904,52 @@
   <aside class="notas"><p>Agradece y recuerda subir las cuatro entregas al aula.</p></aside>
 </section>
 
-<!-- 92 · Referencias (1 de 3) -->
-<section class="slide" data-titulo="Referencias (1 de 3)" data-parte="Cierre">
-  <header class="cab"><p class="kicker">Fuentes · 1 de 3</p><h1>Referencias</h1></header>
+<!-- 92 · Referencias (1 de 4) -->
+<section class="slide" data-titulo="Referencias (1 de 4)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Fuentes · 1 de 4</p><h1>Referencias</h1></header>
   <ul class="refs">
     <li>Anthropic. (s. f.). <i>Mejores prácticas de prompting</i>. Claude Docs. https://platform.claude.com/docs/es/build-with-claude/prompt-engineering/claude-prompting-best-practices</li>
     <li>Anthropic. (2026). <i>Migrating to API version 2026-10-21</i>. Claude Docs. https://platform.claude.com/docs/en/api/migration-2026-10-21</li>
+    <li>Apple. (2021, 28 de julio). <i>Recognizing people in Photos through private on-device machine learning</i>. Apple Machine Learning Research. https://machinelearning.apple.com/research/recognizing-people-photos</li>
+    <li>Apple. (2026, 1 de octubre). <i>Acerca de la tecnología avanzada de Face ID</i>. Soporte de Apple. https://support.apple.com/es-cl/102381</li>
     <li>Associated Press. (2025, 7 de octubre). <i>Deloitte to partially refund Australian government for report with apparent AI-generated errors</i>. News4JAX. https://www.news4jax.com/business/2025/10/07/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/</li>
+    <li>Ben-Yair, S. (2023, 10 de mayo). Magic Editor en Google Fotos: nuevas funciones de edición de IA para reimaginar tus fotos. <i>Blog de Google</i>. https://blog.google/intl/es-419/actualizaciones-de-producto/magic-editor-en-google-fotos-nuevas-funciones-de-edicion-de-ia-para-reimaginar-tus-fotos/</li>
+    <li>Canva. (s. f.). <i>Usa Contenido Mágico para crear fotos, elementos gráficos, videos y diseños 3D</i>. Centro de Ayuda de Canva. https://www.canva.com/es_419/help/using-magic-media/</li>
     <li>Caulfield, M. (2019, 19 de junio). <i>SIFT (The four moves)</i>. Hapgood. https://hapgood.us/2019/06/19/sift-the-four-moves/</li>
     <li>Código del Trabajo. (2003, 16 de enero). <i>DFL 1, que fija el texto refundido, coordinado y sistematizado del Código del Trabajo</i>. Biblioteca del Congreso Nacional de Chile. https://www.bcn.cl/leychile/navegar?idNorma=207436</li>
     <li>Dirección del Trabajo. (s. f.-a). <i>¿En qué consiste el derecho al feriado progresivo?</i> Centro de consultas. https://www.dt.gob.cl/portal/1628/w3-article-60194.html</li>
     <li>Dirección del Trabajo. (s. f.-b). <i>¿Puede el trabajador solicitar hacer uso del feriado anual por los 15 días hábiles?</i> Centro de consultas. https://www.dt.gob.cl/portal/1628/w3-article-60183.html</li>
-    <li>Google. (s. f.-a). <i>Acerca de los modelos de Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/18648722?hl=es-419</li>
-    <li>Google. (s. f.-b). <i>Cómo escribir instrucciones eficaces</i>. Google Workspace. https://workspace.google.com/intl/es-419/resources/ai/writing-effective-prompts/</li>
-    <li>Google. (s. f.-c). <i>Cómo ver las fuentes relacionadas de las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/14143489?hl=es-419</li>
-    <li>Google. (s. f.-d). <i>Gemini thinking</i>. Google AI Studio. https://aistudio.google.com/docs/thinking</li>
-    <li>Google. (s. f.-e). <i>Información sobre las respuestas de las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/16279220?hl=es-419</li>
+    <li>Edwards, C. (2022, 28 de septiembre). Search On 2022: Busca y explora la información de nuevas maneras. <i>Blog de Google</i>. https://blog.google/intl/es-419/noticias-de-la-empresa/search-on-2022-busca-y-explora-la-informacion-de-nuevas-maneras/</li>
+    <li>Goodrow, C. (2021, 15 de septiembre). Sobre el sistema de recomendaciones de YouTube. <i>Blog oficial de YouTube</i>. https://blog.youtube/intl/es-419/inside-youtube/sobre-el-sistema-de-recomendaciones-de-youtube/</li>
   </ul>
 </section>
 
-<!-- 93 · Referencias (2 de 3) -->
-<section class="slide" data-titulo="Referencias (2 de 3)" data-parte="Cierre">
-  <header class="cab"><p class="kicker">Fuentes · 2 de 3</p><h1>Referencias</h1></header>
+<!-- 93 · Referencias (2 de 4) -->
+<section class="slide" data-titulo="Referencias (2 de 4)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Fuentes · 2 de 4</p><h1>Referencias</h1></header>
   <ul class="refs">
-    <li>Google. (s. f.-f). <i>¿Qué es la IA multimodal?</i> Google Cloud. https://cloud.google.com/use-cases/multimodal-ai?hl=es</li>
+    <li>Google. (s. f.-a). <i>Acerca de los modelos de Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/18648722?hl=es-419</li>
+    <li>Google. (s. f.-b). <i>Cómo crear borradores de correos electrónicos con Gemini en Gmail</i>. Ayuda de Gmail. https://support.google.com/mail/answer/13955415?hl=es-419</li>
+    <li>Google. (s. f.-c). <i>Cómo escribir instrucciones eficaces</i>. Google Workspace. https://workspace.google.com/intl/es-419/resources/ai/writing-effective-prompts/</li>
+    <li>Google. (s. f.-d). <i>Cómo ver las fuentes relacionadas de las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/14143489?hl=es-419</li>
+    <li>Google. (s. f.-e). <i>Configuración de seguridad y privacidad de Gmail para correos electrónicos</i>. Centro de Seguridad de Google. https://safety.google/intl/es-419/gmail/</li>
+    <li>Google. (s. f.-f). <i>Gemini thinking</i>. Google AI Studio. https://aistudio.google.com/docs/thinking</li>
+    <li>Google. (s. f.-g). <i>Información sobre las respuestas de las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/16279220?hl=es-419</li>
+    <li>Google. (s. f.-h). <i>¿Qué es la IA multimodal?</i> Google Cloud. https://cloud.google.com/use-cases/multimodal-ai?hl=es</li>
+    <li>Google. (s. f.-i). <i>Usa las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/13275745?hl=es-419</li>
     <li>Google. (2026a, 19 de noviembre). <i>Centro de privacidad de las Apps con Gemini</i>. Ayuda de Aplicaciones con Gemini. https://support.google.com/gemini/answer/13594961?hl=es-419</li>
     <li>Google. (2026b, 13 de octubre). <i>Estrategias de diseño de instrucciones</i>. Google AI for Developers. https://ai.google.dev/gemini-api/docs/prompting-strategies?hl=es-419</li>
     <li>Google. (2026c, 11 de abril). <i>Glosario sobre aprendizaje automático</i>. Google for Developers. https://developers.google.com/machine-learning/glossary?hl=es-419</li>
     <li>Google. (2026d, 27 de enero). <i>¿Qué es el aprendizaje automático?</i> Google for Developers. https://developers.google.com/machine-learning/intro-to-ml/what-is-ml?hl=es-419</li>
+  </ul>
+</section>
+
+<!-- 94 · Referencias (3 de 4) -->
+<section class="slide" data-titulo="Referencias (3 de 4)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Fuentes · 3 de 4</p><h1>Referencias</h1></header>
+  <ul class="refs">
     <li>Kranzberg, M. (1986). Technology and history: «Kranzberg's laws». <i>Technology and Culture, 27</i>(3), 544–560. https://doi.org/10.2307/3105385</li>
+    <li>Lau, J. (2020, 3 de septiembre). El ABC de Google Maps: cómo usamos inteligencia artificial para predecir el tránsito y determinar rutas. <i>Blog de Google</i>. https://blog.google/intl/es-419/actualizaciones-de-producto/informacion/el-abc-de-google-maps-como-usamos/</li>
     <li>Legg, S. y Hutter, M. (2007). A collection of definitions of intelligence. En B. Goertzel y P. Wang (Eds.), <i>Advances in artificial general intelligence: Concepts, architectures and algorithms</i> (pp. 17–24). IOS Press. https://doi.org/10.48550/arXiv.0706.3639</li>
     <li>Ley 17.336. (1970, 2 de octubre). <i>Sobre propiedad intelectual</i>. Biblioteca del Congreso Nacional de Chile. https://www.bcn.cl/leychile/navegar?idNorma=28933</li>
     <li>Mata v. Avianca, Inc. (2023, 22 de junio). <i>Opinion and order on sanctions</i> (22-cv-1461 [PKC]). Tribunal de Distrito de los Estados Unidos para el Distrito Sur de Nueva York.</li>
@@ -1933,21 +1957,26 @@
     <li>Miao, F. y Holmes, W. (2024). <i>Guía para el uso de IA generativa en educación e investigación</i>. UNESCO. https://unesdoc.unesco.org/ark:/48223/pf0000389227_spa</li>
     <li>Microsoft. (2026). <i>Introducción a la escritura de indicaciones en Microsoft Copilot</i>. Microsoft Support. https://support.microsoft.com/es-es/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot</li>
     <li>Microsoft. (2026, 13 de mayo). <i>Técnicas de ingeniería de indicaciones</i>. Microsoft Learn. https://learn.microsoft.com/es-es/azure/ai-foundry/openai/concepts/prompt-engineering</li>
+    <li>National Institute of Standards and Technology. (2024). <i>Artificial intelligence risk management framework: Generative artificial intelligence profile</i> (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1</li>
+    <li>Netflix. (s. f.). <i>Cómo funciona el sistema de recomendaciones de Netflix</i>. Centro de ayuda de Netflix. https://help.netflix.com/es/node/100639</li>
+    <li>Noticias ONU. (2024, 7 de marzo). <i>La inteligencia artificial ya reproduce estereotipos de género</i>. https://news.un.org/es/story/2024/03/1528182</li>
   </ul>
 </section>
 
-<!-- 94 · Referencias (3 de 3) -->
-<section class="slide" data-titulo="Referencias (3 de 3)" data-parte="Cierre">
-  <header class="cab"><p class="kicker">Fuentes · 3 de 3</p><h1>Referencias</h1></header>
+<!-- 95 · Referencias (4 de 4) -->
+<section class="slide" data-titulo="Referencias (4 de 4)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Fuentes · 4 de 4</p><h1>Referencias</h1></header>
   <ul class="refs">
-    <li>National Institute of Standards and Technology. (2024). <i>Artificial intelligence risk management framework: Generative artificial intelligence profile</i> (NIST AI 600-1). https://doi.org/10.6028/NIST.AI.600-1</li>
-    <li>Noticias ONU. (2024, 7 de marzo). <i>La inteligencia artificial ya reproduce estereotipos de género</i>. https://news.un.org/es/story/2024/03/1528182</li>
     <li>OpenAI. (s. f.-a). <i>API reference: Create chat completion</i>. OpenAI API Docs. https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create</li>
     <li>OpenAI. (s. f.-b). <i>Prompt engineering</i>. OpenAI API Docs. https://developers.openai.com/api/docs/guides/prompt-engineering</li>
     <li>OpenAI. (2025, 5 de septiembre). <i>Por qué alucinan los modelos de lenguaje</i>. https://openai.com/es-419/index/why-language-models-hallucinate/</li>
     <li>OpenAI. (2026). <i>¿Dice ChatGPT la verdad?</i> OpenAI Help Center. https://help.openai.com/es-es/articles/8313428-does-chatgpt-tell-the-truth</li>
+    <li>Schalkwyk, J. (2019, 12 de marzo). An all-neural on-device speech recognizer. <i>Google Research Blog</i>. https://research.google/blog/an-all-neural-on-device-speech-recognizer/</li>
+    <li>Spotify. (2024, 17 de julio). <i>Spotify presenta AI DJ en español para los fans de la música en todo el mundo</i>. Spotify Newsroom. https://newsroom.spotify.com/2024-07-17/ai-dj-espanol-livi/</li>
+    <li>TikTok. (s. f.). <i>Introducción al sistema de recomendaciones de TikTok</i>. Centro de Seguridad de TikTok. https://www.tiktok.com/safety/es/policies-and-engagement/recommendation-system</li>
     <li>U.S. Copyright Office. (2025). <i>Copyright and artificial intelligence, part 2: Copyrightability</i>. https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf</li>
     <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. y Polosukhin, I. (2017). Attention is all you need. En <i>Advances in Neural Information Processing Systems 30</i> (pp. 5998–6008). https://arxiv.org/abs/1706.03762</li>
+    <li>Visa. (2023, 30 de noviembre). <i>La IA aplicada por Visa ayudó a evitar un fraude estimado de 25.000 millones de euros en 2022</i> [Comunicado de prensa]. https://www.visa.es/sobre-la-corporacion-visa/sala-de-prensa-de-visa/press-releases.3290235.html</li>
     <li>Wineburg, S. y McGrew, S. (2018). <i>Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information</i>. Stanford Digital Repository. https://purl.stanford.edu/yk133ht8603</li>
     <li>Imágenes: generadas con Google Flow (Nano Banana) para esta clase y para la clase de muestra; video de la portada generado con Gemini. Salvo el logo de Empoderatech y la captura del artículo de Vaswani y otros (2017). Capturas reales del aula del curso y del selector de Gemini (cuenta del relator).</li>
   </ul>
