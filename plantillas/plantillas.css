@@ -1,0 +1,190 @@
+/* =====================================================================
+   Plantillas de entrega: índice y formularios en línea.
+   Colores y letras de ../css/marca.css (Empoderatech).
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;background-color:var(--noche);color:var(--tx);font:400 16px/1.55 var(--cuerpo);
+  background-image:var(--arcos);background-repeat:no-repeat;background-position:right top;background-size:340px}
+a{color:var(--ce-claro);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--ce-claro);outline-offset:3px}
+.vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+[hidden]{display:none!important}
+
+.pagina{max-width:920px;margin:0 auto;padding:22px 22px 64px}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.barra .logo{display:block;border-radius:6px}
+.barra .logo img{display:block;height:28px;width:auto}
+.volver{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:600 14.5px/1.2 var(--cuerpo);
+  color:var(--ce-claro);text-decoration:none;border-radius:6px}
+.volver:hover{text-decoration:underline}
+
+.kicker{font:700 12.5px/1.4 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--ce)}
+h1{font:400 34px/1.15 var(--titulo);color:#fff;margin:10px 0 10px;text-wrap:balance}
+.bajada{color:var(--tx-2);max-width:64ch}
+.privacidad{margin-top:14px;padding-left:14px;border-left:3px solid rgba(var(--ce-rgb),.7);font-size:14.5px;color:var(--ce-tx)}
+.en-blanco{margin-top:10px;font-size:14.5px;color:var(--tx-2)}
+.en-blanco a{font-weight:600}
+
+/* ---------- Botones ---------- */
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;
+  border:0;cursor:pointer;text-decoration:none;font:600 16.5px/1.15 var(--cuerpo);color:#fff;
+  background:linear-gradient(135deg,var(--fr),var(--fu));
+  box-shadow:0 12px 30px rgba(var(--fu-rgb),.28),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{color:#fff;transform:translateY(-1px);box-shadow:0 16px 36px rgba(var(--fu-rgb),.42),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:active{transform:translateY(0)}
+.btn .i{width:20px;height:20px;flex:none}
+.btn.sec{background:rgba(var(--ce-rgb),.14);color:var(--ce-tx-2);box-shadow:inset 0 0 0 1px rgba(var(--ce-rgb),.75)}
+.btn.sec:hover{background:rgba(var(--ce-rgb),.24)}
+.btn.peligro{background:var(--fr);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.btn.peligro:hover{background:rgb(var(--fr-claro-rgb))}
+.btn-borrar{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(var(--fr-claro-rgb),.7);background:none;
+  color:var(--rosa-tx);font:600 14.5px/1.2 var(--cuerpo);cursor:pointer}
+.btn-borrar:hover{background:rgba(var(--fr-claro-rgb),.12)}
+
+/* ---------- Avisos ---------- */
+.aviso{padding:12px 16px;border-radius:12px;border:1px solid rgba(var(--fu-rgb),.45);background:rgba(var(--fu-rgb),.08);
+  color:var(--rosa-tx-claro);font-size:14.5px}
+
+/* ---------- Formulario ---------- */
+.formulario{margin-top:32px;display:grid;gap:30px}
+.persona{border:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo label{display:block;font:600 15.5px/1.3 var(--cuerpo);color:#fff;margin-bottom:8px}
+.parte-titulo{font:600 18px/1.35 var(--cuerpo);color:#fff}
+.parte-titulo label{cursor:pointer}
+.nota{margin-top:3px;font-size:14.5px;color:var(--tx-2)}
+.parte > textarea,.tabla-marco{margin-top:12px}
+
+input[type=text],textarea,select{display:block;width:100%;font:400 16px/1.5 var(--cuerpo);color:var(--tx);
+  background-color:rgba(255,255,255,.05);border:1px solid rgba(185,197,213,.55);border-radius:12px;padding:11px 14px;
+  transition:border-color .15s,box-shadow .15s,background-color .15s}
+input[type=text]{min-height:50px}
+textarea{resize:none;min-height:56px}
+textarea.crece{overflow-y:hidden}
+input[type=text]:hover,textarea:hover,select:hover{border-color:rgba(185,197,213,.85)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--ce);background-color:rgba(var(--ce-rgb),.09);
+  box-shadow:0 0 0 3px rgba(var(--ce-rgb),.5)}
+::placeholder{color:var(--tx-3);opacity:1}
+select{min-height:50px;cursor:pointer;-webkit-appearance:none;appearance:none;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none'%3E%3Cpath d='M1 1.5 7 7.5l6-6' stroke='%239FD0FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+select option{background:var(--noche-2);color:var(--tx)}
+@media (forced-colors:active){
+  input[type=text]:focus,textarea:focus,select:focus{outline:2px solid CanvasText;outline-offset:2px}
+}
+
+/* Tablas: en pantalla ancha, como en la plantilla; en el celular, cada fila pasa a ser una tarjeta */
+.tabla{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.tabla thead th{text-align:left;vertical-align:bottom;padding:0 6px 8px;font:600 14px/1.3 var(--cuerpo);color:var(--tx-2)}
+.tabla td{padding:5px;vertical-align:top}
+.tabla .rotulo-fila{text-align:left;vertical-align:top;padding:17px 10px 0 0;font:700 15px/1.3 var(--cuerpo);color:#fff;
+  overflow-wrap:anywhere}
+.tabla .fila-nombre{display:none}
+.rotulo-celda{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Descargar ---------- */
+.cierre{margin-top:40px;padding:24px;border-radius:20px;background:var(--vidrio);border:1px solid var(--linea)}
+.cierre-titulo{font:400 26px/1.2 var(--titulo);color:#fff;margin-bottom:14px}
+.cierre .botones{margin-top:18px}
+.paginas{margin-top:14px;font-size:14.5px;color:var(--tx-2)}
+.paginas.alerta,.alerta{color:var(--alerta-tx)}
+.anuncio{margin-top:6px;font-size:14.5px;color:var(--ce-tx)}
+.anuncio:empty{display:none}
+.guardado{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--linea);font-size:14px;color:var(--tx-3)}
+.confirmar{margin-top:14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(var(--fu-rgb),.55);background:rgba(var(--fu-rgb),.09)}
+.confirmar p{color:#fff;font-weight:600}
+.confirmar .botones{margin-top:12px}
+
+/* ---------- Dónde se sube ---------- */
+.donde{margin-top:44px}
+.donde h2{font:400 26px/1.2 var(--titulo);color:#fff}
+.pasos{list-style:none;counter-reset:paso;margin-top:16px;display:grid;gap:10px}
+.pasos li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.pasos li::before{content:counter(paso);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font:400 17px/1 var(--titulo);color:#fff;background:rgba(var(--ce-rgb),.16);border:1px solid rgba(var(--ce-rgb),.6)}
+.pasos li > span{padding-top:5px}
+.pasos b{color:#fff;font-weight:600}
+.captura{margin-top:22px}
+.captura-marco{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:#fff}
+.captura img{display:block;width:100%;height:auto}
+.marca-boton{position:absolute;left:27.2%;top:79.9%;width:8.3%;height:5.6%;border:3px solid var(--fu);border-radius:10px;
+  box-shadow:0 0 0 4px rgba(var(--fu-rgb),.25)}
+.captura figcaption{margin-top:8px;font-size:14px;color:var(--tx-3)}
+
+/* ---------- Entre entregas ---------- */
+.otras{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:20px;border-top:1px solid var(--linea)}
+.otras a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:4px;border-radius:8px;text-decoration:none;max-width:48%}
+.otras a span{font-size:13.5px;color:var(--ce-claro)}
+.otras a b{font-weight:600;color:var(--tx)}
+.otras a:hover b{text-decoration:underline}
+.otras .sig{text-align:right;margin-left:auto}
+
+/* ---------- Índice ---------- */
+.indice{max-width:780px}
+.indice .logo-grande{display:block;height:28px;width:auto;margin-bottom:28px}
+.lista-entregas{list-style:none;display:grid;gap:14px;margin-top:26px}
+.tarjeta{position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:6px 14px;align-items:center;padding:16px 18px;
+  border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,background .2s}
+.tarjeta:hover,.tarjeta:focus-within{border-color:rgba(var(--ce-rgb),.8);background:rgba(var(--ce-rgb),.08)}
+.tarjeta .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 22px/1 var(--titulo);color:#fff;
+  background:linear-gradient(120deg,var(--fr),var(--fu))}
+.tarjeta h2{font:600 16.5px/1.35 var(--cuerpo)}
+.tarjeta-enlace{color:#fff;text-decoration:none}
+.tarjeta-enlace:hover{color:#fff}
+.tarjeta-enlace::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:18px}   /* toda la tarjeta abre el formulario */
+.tarjeta-enlace:focus-visible{outline:none}
+.tarjeta-enlace:focus-visible::after{outline:3px solid var(--ce-claro);outline-offset:2px}
+.tarjeta .t p{font-size:14px;color:var(--tx-2)}
+.tarjeta .t .progreso{margin-top:3px;font-size:13.5px;color:var(--ce-tx)}
+.acciones-tarjeta{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.tarjeta .ir{font:600 14px/1.2 var(--cuerpo);color:var(--ce-claro);white-space:nowrap}
+.tarjeta .blanco{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:40px;font-size:13.5px;
+  color:var(--tx-2);white-space:nowrap;border-radius:6px}
+.tarjeta .blanco:hover{color:#fff}
+.indice .aviso{margin-top:22px}
+
+/* ---------- Celular ---------- */
+@media (max-width:640px){
+  .pagina{padding:16px 16px 52px}
+  .barra{margin-bottom:22px}
+  h1{font-size:28px}
+  .formulario{gap:26px}
+  .persona{grid-template-columns:1fr}
+  .cierre{padding:20px 16px}
+  .cierre .botones .btn{flex:1 1 100%}
+  .confirmar .botones .btn{flex:1 1 auto}
+  .tabla,.tabla tbody,.tabla tr,.tabla td,.tabla th{display:block;width:auto}
+  .tabla thead{display:none}
+  .tabla tr{margin-top:12px;padding:12px 14px 14px;border-radius:14px;border:1px solid var(--linea);background:rgba(255,255,255,.03)}
+  .tabla tr:first-child{margin-top:0}
+  .tabla td{padding:0}
+  .tabla .rotulo-fila,.tabla .fila-nombre{display:block;padding:0 0 2px;text-align:left;font:700 15.5px/1.3 var(--cuerpo);color:#fff}
+  .tabla .rotulo-celda{position:static;width:auto;height:auto;margin:10px 0 6px;overflow:visible;clip:auto;white-space:normal;
+    display:block;font:600 14px/1.3 var(--cuerpo);color:var(--tx-2)}
+  .otras{flex-direction:column}
+  .otras a{max-width:none}
+  .tarjeta{grid-template-columns:40px 1fr;padding:14px 14px 6px;align-items:start}
+  .tarjeta .n{width:40px;height:40px;font-size:20px}
+  .acciones-tarjeta{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.tarjeta,input[type=text],textarea,select{transition:none}
+  .btn:hover{transform:none}
+}
+
+/* ---------- Impresión (respaldo: el PDF se descarga con su botón) ---------- */
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .barra,.privacidad,.en-blanco,.cierre,.donde,.otras{display:none!important}
+  h1,.parte-titulo,.campo label,.tabla .rotulo-fila{color:#000}
+  .kicker{color:#BE3455}
+  .bajada,.nota,.tabla thead th{color:#444}
+  input[type=text],textarea,select{color:#000;background:#fff;border:1px solid #777;box-shadow:none}
+  ::placeholder{color:#999}
+  .parte{break-inside:avoid}
+}

@@ -1,7 +1,7 @@
 # IA generativa y prompt básico · Taller 1 · Presentación web
 
 Presentación del taller 1 del curso *Inteligencia artificial (IA) generativa para entornos laborales* (Módulo 1,
-aprendizajes esperados 1 a 4, Empoderatech): 4 horas y 86 láminas, con reloj de clase, salas con cuenta regresiva y las
+aprendizajes esperados 1 a 4, Empoderatech): 4 horas y 94 láminas, con reloj de clase, salas con cuenta regresiva y las
 cuatro prácticas evaluadas del aula. Es un sitio estático: se publica en Vercel sin paso de compilación.
 
 Estado: **borrador con láminas interactivas**, en la rama `interactivos` hasta que se revise (la versión publicada
@@ -12,16 +12,16 @@ sigue en `main`). Las imágenes son las definitivas, hechas con Flow para esta c
 | Hora | Bloque | Min | Láminas |
 |---|---|---|---|
 | 18:00 | Apertura: bienvenida, aula, dinámica, reglas, normas y Gemini | 15 | 1–12 |
-| 18:15 | Tema 1 · Fundamentos de IA generativa | 20 | 13–27 |
-| 18:35 | Tema 2 · Prompts efectivos | 20 | 28–36 |
-| 18:55 | Salas 1 · Entregas 1 (15 min) y 2 (25 min) | 40 | 37–44 |
-| 19:35 | Plenaria 1 | 10 | 45–46 |
-| 19:45 | Receso | 20 | 47 |
-| 20:05 | Tema 3 · Parámetros de generación | 20 | 48–59 |
-| 20:25 | Tema 4 · Validación de resultados | 20 | 60–71 |
-| 20:45 | Salas 2 · Entregas 3 (20 min) y 4 (25 min) | 45 | 72–77 |
-| 21:30 | Plenaria 2 | 15 | 78–79 |
-| 21:45 | Cierre: síntesis, lo que queda del módulo, próxima clase y ticket | 15 | 80–86 |
+| 18:15 | Tema 1 · Fundamentos de IA generativa | 20 | 13–30 |
+| 18:35 | Tema 2 · Prompts efectivos | 20 | 31–41 |
+| 18:55 | Salas 1 · Entregas 1 y 2 (una sola cuenta de 40 min) | 40 | 42–49 |
+| 19:35 | Plenaria 1 | 10 | 50–51 |
+| 19:45 | Receso | 20 | 52 |
+| 20:05 | Tema 3 · Parámetros de generación | 20 | 53–65 |
+| 20:25 | Tema 4 · Validación de resultados | 20 | 66–78 |
+| 20:45 | Salas 2 · Entregas 3 y 4 (una sola cuenta de 45 min) | 45 | 79–84 |
+| 21:30 | Plenaria 2 | 15 | 85–86 |
+| 21:45 | Cierre: síntesis, lo que queda del módulo, próxima clase y ticket | 15 | 87–94 |
 
 Los temas 1 y 2 son las láminas de la clase de muestra «IA generativa y prompts efectivos» (17-11-2026), con sus
 imágenes y notas. Los temas 3 y 4 siguen la misma estructura con el contenido del aula. La actividad 2 usa la
@@ -61,25 +61,34 @@ con el botón «Ver lámina original» (abajo a la izquierda). Las teclas de cad
 | 3 · ¿Dónde estamos? | El curso en un vistazo: los seis módulos, cada uno con un cuadrito por entrega, la regla «1 aprendizaje esperado = 1 entrega en el aula» y los totales (6 módulos, 22 aprendizajes esperados, 22 entregas), que se cuentan al llegar. Un clic en un módulo abre su banner del aula, la pregunta de su reto y sus aprendizajes esperados, cada uno unido con una flecha a su entrega (el nombre de su práctica evaluada en el aula); un clic en un aprendizaje muestra su enunciado completo. Datos del aula al 06-11-2026 (repo `curso-ia-generativa-laboral`). | 1 a 6 abren un módulo · Enter pasa al siguiente |
 | 8 · El aula: dónde está cada entrega | Cada paso abre una captura real del aula (formacion.empoderatech.com, vista de estudiante, 27-11-2026) en una ventana de navegador: módulo 1, tema 1, práctica evaluada, entrega y la nota con su comentario (de una entrega de prueba). | 1 a 5 abren · ← → cambian de paso · Esc cierra |
 | 13 · Portadilla del tema 1 | «El despertar»: una chispa que, con un clic, se convierte en una red neuronal en 3D (Three.js) y termina en la portadilla. Dura unos 12 s; es un esquema, no un modelo. | Enter despierta y envía señales · S salta · A repite |
-| 16 · Machine learning | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
-| 24 · ¿Cómo funciona? | «Viaje al interior»: un modelo de lenguaje real y diminuto (7.232 parámetros, entrenado con una lista de 1.357 nombres) predice la letra que sigue; el curso adivina antes, y luego genera nombres y dice si estaban en la lista o los inventó. | Enter revela · L una letra · G genera · R vuelve al comienzo |
-| 28 · Portadilla del tema 2 | «Del caos al significado»: letras y fragmentos sueltos en 3D (el cursor los atrae) se ordenan en los cinco bloques de un prompt del curso (rol, contexto, tarea, formato y restricciones), un pulso lo recorre y entra el título. Unos 10 s. | Enter ordena (ya armada, repasa el pulso) · S salta · A repite |
-| 30 · ¿Qué es un prompt? | «El espacio de posibilidades»: «Agéndame con ellos la próxima semana» deja 1.620 maneras de entenderlo (ejemplo ilustrativo: 6 personas o grupos × 5 días × 9 horas × 3 formatos × 2 duraciones). Con cada detalle que propone el curso, los puntos que no calzan se van, hasta que queda la reunión que querías. | 1 a 5 ponen o quitan un detalle · Enter agrega el siguiente · R vuelve |
-| 35 · Batalla de prompts | Dos respuestas reales de Gemini tapadas para votar antes de verlas; E marca lo que inventó la versión 1. | 1 y 2 destapan · E explica · R reinicia |
-| 37 · Portadilla de salas 1 | «La obra»: sobre una cuadrícula vacía se construyen dos estaciones de trabajo, la ficha de la entrega 1 y la plantilla de la entrega 2; los pulsos las encienden y entra el título. Unos 9 s. | Enter empieza (ya armada, recorre las estaciones) · 1 y 2 acercan cada una · Esc vuelve · S salta · A repite |
-| 48 · Portadilla del tema 3 | «La misma materia»: una esfera de 18.000 partículas vibra, se dispersa, cambia de forma y se reagrupa junto al título; después quedan tres ajustes (temperatura, longitud e iteración). Es una metáfora visual y la lámina lo dice. Unos 9 s. | Enter activa (ya armada, itera) · 1 temperatura · 2 longitud · 3 iteración · S salta · A repite |
-| 52 · Temperatura | Laboratorio: la misma frase con temperatura de 0,1 a 2, con sorteo real sobre probabilidades de ejemplo. | G genera · V veinte veces · 1 2 3 ajustes · R reinicia |
-| 54 · Longitud | La respuesta larga real de Gemini cortada según el límite de tokens, frente a la de 50 palabras. | Q W ajustan · R reinicia |
-| 55 · Iteración | Tres respuestas reales al mismo pedido, sus diferencias y la versión ajustada. | G regenera · D diferencias · A ajusta · R reinicia |
-| 60 · Portadilla del tema 4 | «La apariencia de verdad»: un cubo de cristal perfecto; el escáner revela su estructura y cuatro defectos, los cuatro errores del tema (alucinación, sesgo, desactualización y no sigue el texto). El cursor funciona como visor de rayos X. Unos 10 s. | Enter escanea · S salta · A repite |
-| 64 · Encuentra los errores | «Departamento de investigaciones de IA»: el curso clasifica cada fragmento del informe de Camila (caso ficticio) con ayuda de evidencias y al final se decide si el informe sale; autorizarlo sin corregir muestra las consecuencias (ficticias). | 1 a 5 clasifican · H revela el siguiente · T tres minutos · R reinicia · Esc vuelve |
+| 18 · Entrena tu filtro | «Entrena tu filtro»: un clasificador real (Bayes ingenuo) aprende de las etiquetas del grupo y clasifica correos nuevos; con sesgo, cambia de opinión. | S sesgo · R reinicia |
+| 27 · ¿Cómo funciona? | «Viaje al interior»: un modelo de lenguaje real y diminuto (7.232 parámetros, entrenado con una lista de 1.357 nombres) predice la letra que sigue; el curso adivina antes, y luego genera nombres y dice si estaban en la lista o los inventó. | Enter revela · L una letra · G genera · R vuelve al comienzo |
+| 31 · Portadilla del tema 2 | «Del caos al significado»: letras y fragmentos sueltos en 3D (el cursor los atrae) se ordenan en los cinco bloques de un prompt del curso (rol, contexto, tarea, formato y restricciones), un pulso lo recorre y entra el título. Unos 10 s. | Enter ordena (ya armada, repasa el pulso) · S salta · A repite |
+| 35 · Lo que no le dices, lo adivina | «El espacio de posibilidades»: «Agéndame con ellos la próxima semana» deja 1.620 maneras de entenderlo (ejemplo ilustrativo: 6 personas o grupos × 5 días × 9 horas × 3 formatos × 2 duraciones). Con cada detalle que propone el curso, los puntos que no calzan se van, hasta que queda la reunión que querías. | 1 a 5 ponen o quitan un detalle · Enter agrega el siguiente · R vuelve |
+| 40 · Batalla de prompts | Dos respuestas reales de Gemini tapadas para votar antes de verlas; E marca lo que inventó la versión 1. | 1 y 2 destapan · E explica · R reinicia |
+| 42 · Portadilla de salas 1 | «La obra»: sobre una cuadrícula vacía se construyen dos estaciones de trabajo, la ficha de la entrega 1 y la plantilla de la entrega 2; los pulsos las encienden y entra el título. Unos 9 s. | Enter empieza (ya armada, recorre las estaciones) · 1 y 2 acercan cada una · Esc vuelve · S salta · A repite |
+| 53 · Portadilla del tema 3 | «La misma materia»: una esfera de 18.000 partículas vibra, se dispersa, cambia de forma y se reagrupa junto al título; después quedan tres ajustes (temperatura, longitud e iteración). Es una metáfora visual y la lámina lo dice. Unos 9 s. | Enter activa (ya armada, itera) · 1 temperatura · 2 longitud · 3 iteración · S salta · A repite |
+| 57 · Temperatura | Laboratorio: la misma frase con temperatura de 0,1 a 2, con sorteo real sobre probabilidades de ejemplo. | G genera · V veinte veces · 1 2 3 ajustes · R reinicia |
+| 59 · Longitud | Paso a paso: el mismo aviso real de Gemini pedido en 25, 60 y 100 palabras (salieron 23, 47 y 73) y, al final, cómo corta el tope de salida de AI Studio. Reemplaza a «La guillotina» (`js/exp-guillotina.js`, que queda sin usar). | → muestra el paso siguiente |
+| 60 · Iteración | Paso a paso: tres versiones reales del mismo pedido (regenerar) y la versión con un ajuste, con lo que cambió marcado. Reemplaza a «El multiverso» (`js/exp-multiverso.js`, sin usar). | → muestra el paso siguiente |
+| 66 · Portadilla del tema 4 | «La apariencia de verdad»: un cubo de cristal perfecto; el escáner revela su estructura y cuatro defectos, los cuatro errores del tema (alucinación, sesgo, desactualización y no sigue el texto). El cursor funciona como visor de rayos X. Unos 10 s. | Enter escanea · S salta · A repite |
+| 70 · Encuentra los errores | «Departamento de investigaciones de IA»: el curso clasifica cada fragmento del informe de Camila (caso ficticio) con ayuda de evidencias y al final se decide si el informe sale; autorizarlo sin corregir muestra las consecuencias (ficticias). | 1 a 5 clasifican · H revela el siguiente · T tres minutos · R reinicia · Esc vuelve |
 
 **Qué es real y qué es ilustrativo.** Las respuestas de Gemini son reales y se copiaron tal cual (Gemini, «Ayuda en
 tu día a día · 4 Hydrogen», 27-11-2026, cada una en una conversación nueva): están en `datos/gemini-respuestas.json`
-con su pedido y su enlace. Calculan de verdad el clasificador de la lámina 16 y el mini-GPT de la lámina 24 (el modelo
-de `simulador-red-neuronal`, en `js/vendor/minigpt/`). Son ilustrativos, y lo dicen la lámina o sus notas: la red 3D de la lámina 13, las portadillas 28, 37, 48 y 60,
-las cajas y flechas del interior de la 24, las probabilidades del laboratorio de temperatura (el sorteo sí es real) y el
-caso de Camila de la lámina 64, con sus evidencias y consecuencias.
+con su pedido y su enlace. Calculan de verdad el clasificador de la lámina 18 y el mini-GPT de la lámina 27 (el modelo
+de `simulador-red-neuronal`, en `js/vendor/minigpt/`). Son ilustrativos, y lo dicen la lámina o sus notas: la red 3D de la lámina 13, las portadillas 31, 42, 53 y 66,
+las cajas y flechas del interior de la 27, las probabilidades del laboratorio de temperatura (el sorteo sí es real) y el
+caso de Camila de la lámina 70, con sus evidencias y consecuencias.
+
+**Reparos del relator (29-11-2026).** Se agregaron o rehicieron, con `datos/paso-reparos.py` y `css/reparos.css`:
+la lámina 15 plantea que la inteligencia es difícil de definir (tarjetas que giran; Legg y Hutter, 2007); la 16 dice que,
+en sentido técnico, la IA de hoy es machine learning (era la antigua 15); la 17 lo explica en un esquema antes del
+laboratorio; la 24 aplica los tipos de IA a casos de oficina (antes, «qué es y qué no es»); la 25 trae afirmaciones menos
+obvias; la 26 cuenta cómo se creó el mini-GPT (cifras de su entrenamiento y de su cálculo); la 33 define el prompt con
+una conversación real y la 34 trae la imagen del colega nuevo; la 59 y la 60 pasan a paso a paso; la 61 muestra el
+selector real de Gemini (modelo y nivel de razonamiento, captura del 29-11-2026); la 74 enseña a pedir el enlace de cada
+dato; la 48 y la 83 dicen dónde se sube cada entrega, y cada ronda de salas tiene una sola cuenta (40 y 45 minutos).
 
 ## Verla en local
 
@@ -115,12 +124,13 @@ Deja en `salida/` (fuera del repositorio) el PPTX, el PDF, las capturas y una ho
 | `css/marca.css` | Colores, letras y arcos de la marca. |
 | `css/motor.css` y `js/motor.js` | El motor de la presentación: no se editan por clase. |
 | `css/clase.css` | Estilos propios de esta clase: láminas de entrega, hojas de ejemplo y portada en video. |
+| `css/reparos.css` | Estilos de las láminas agregadas o rehechas con los reparos del 29-11 (`datos/paso-reparos.py`). |
 | `js/experiencias.js` y `css/experiencias.css` | La base de las láminas interactivas: las monta al llegar a su lámina y deja la original para exportar. |
 | `js/exp-*.js` y `css/exp-*.css` | Una experiencia por lámina. |
 | `js/datos-gemini.js` | Las respuestas reales de Gemini; se genera con `python datos/a-js.py` desde `datos/gemini-respuestas.json`. |
 | `js/vendor/` | Three.js r187 (licencia MIT) y el mini-GPT de la lámina 24: modelo, pesos y lista de nombres. |
 | `video/` | La portada en WebM y MP4. |
-| `plantillas/` | Las cuatro plantillas de entrega en Word y su página de descarga (`plantillas/hacer_plantillas.py` las rehace). |
+| `plantillas/` | Las cuatro entregas para completar en línea (`entrega-1.html` a `entrega-4.html`, con su índice en `index.html`): lo escrito queda solo en el navegador y se descarga en Word (`word.js`) o en PDF (`pdf.js`), sin librerías externas; cada página dice dónde se sube en el aula. Los textos están en `entregas.js` y deben coincidir con `hacer_plantillas.py`, que rehace las plantillas de Word en blanco (`entrega-N.docx`). |
 | `datos/` y `pruebas/` | Respuestas de Gemini, scripts y páginas de prueba; no se publican. |
 | `img/` | Imágenes de la clase, logos y QR. |
 | `IMAGENES.md` | El pedido con que se hizo cada imagen, para rehacerla. |
@@ -130,7 +140,8 @@ Deja en `salida/` (fuera del repositorio) el PPTX, el PDF, las capturas y una ho
 
 - Imágenes: generadas con Google Flow (Nano Banana) para esta clase y para la clase de muestra, salvo el logo de
   Empoderatech y la captura del artículo de Vaswani y otros (2017). El video de la portada se generó con Gemini. Los
-  banners de los módulos (lámina 3) son los del aula del curso, sacados de los clips de Flow de los videos de módulo.
+  banners de los módulos (lámina 3) son los del aula del curso, sacados de los clips de Flow de los videos de módulo. Las
+  capturas del aula (láminas 8, 48 y 83) y del selector de Gemini (lámina 61) son reales.
 - Íconos de [Lucide](https://lucide.dev) (licencia ISC).
 - Marca Empoderatech: noche `#00060F`, frambuesa `#BE3455`, celeste `#3D9BE9` y grafito `#40444B`; títulos en Varela
   Round y texto en Montserrat.

@@ -3,6 +3,7 @@
     python plantillas/hacer_plantillas.py      # deja entrega-1.docx … entrega-4.docx en esta carpeta
 
 Las partes siguen el «Lo que entregas» de cada práctica evaluada del aula (curso-ia-generativa-laboral/actividades/M1-AE*.md).
+Las mismas partes están en entregas.js (formulario en línea que descarga Word y PDF): si cambias una, cambia la otra.
 """
 from pathlib import Path
 

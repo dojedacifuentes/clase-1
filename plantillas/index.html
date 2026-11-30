@@ -1,47 +1,95 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plantillas de entrega · Taller 1 · IA generativa para entornos laborales</title>
+<meta name="description" content="Las cuatro entregas del módulo 1: complétalas en línea y descárgalas en Word o PDF, o usa la plantilla en blanco.">
 <meta name="theme-color" content="#00060F">
 <link rel="icon" href="../img/etech-isotipo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/marca.css">
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{min-height:100vh;background:var(--noche);color:var(--tx);font:400 16px/1.5 var(--cuerpo);
-    background-image:var(--arcos);background-repeat:no-repeat;background-position:right top;background-size:340px}
-  main{max-width:760px;margin:0 auto;padding:40px 22px 56px}
-  .logo{height:28px;margin-bottom:28px;display:block}
-  .kicker{font:700 12.5px/1 var(--cuerpo);letter-spacing:.16em;text-transform:uppercase;color:var(--ce)}
-  h1{font:400 34px/1.15 var(--titulo);color:#fff;margin:10px 0 8px}
-  .bajada{color:var(--tx-2);margin-bottom:26px}
-  ol{list-style:none;display:grid;gap:12px}
-  li a{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;
-    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--tx);text-decoration:none}
-  li a:hover,li a:focus-visible{border-color:var(--ce);background:rgba(var(--ce-rgb),.1);outline:none}
-  .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 22px/1 var(--titulo);color:#fff;
-    background:linear-gradient(120deg,var(--fr),var(--fu))}
-  .t b{display:block;color:#fff;font-weight:600}
-  .t span{font-size:14px;color:var(--tx-2)}
-  .f{font:600 13px/1 var(--cuerpo);color:var(--ce-claro);white-space:nowrap}
-  .aviso{margin-top:22px;padding:12px 16px;border-radius:12px;border:1px solid rgba(var(--fu-rgb),.4);background:rgba(var(--fu-rgb),.08);
-    color:var(--rosa-tx-claro);font-size:14.5px}
-</style>
+<link rel="stylesheet" href="plantillas.css">
+<script>
+  /* Enlaces compartidos: /plantillas/#entrega-3 abre directo el formulario de la entrega 3 */
+  (function () {
+    function ir() {
+      var m = /^#entrega-([1-4])$/.exec(location.hash);
+      if (m) location.replace('entrega-' + m[1] + '.html');
+    }
+    ir();
+    window.addEventListener('hashchange', ir);
+  })();
+</script>
 </head>
 <body>
-<main>
-  <img class="logo" src="../img/etech-logo-blanco.svg" alt="Empoderatech">
+<main class="pagina indice">
+  <img class="logo-grande" src="../img/etech-logo-blanco.svg" alt="Empoderatech" width="101" height="28">
   <p class="kicker">Taller 1 · Módulo 1</p>
   <h1>Plantillas de entrega</h1>
-  <p class="bajada">Una por práctica evaluada, de una página. Ábrela en Word o en Google Docs, complétala y súbela en PDF o Word en «Entrega y revisión docente» de su tema.</p>
-  <ol>
-    <li><a href="entrega-1.docx" download><span class="n">1</span><span class="t"><b>Tres usos y dos límites en tu cargo</b><span>Tema 1 · Fundamentos de IA generativa</span></span><span class="f">Word</span></a></li>
-    <li><a href="entrega-2.docx" download><span class="n">2</span><span class="t"><b>Una plantilla para la tarea que más repites</b><span>Tema 2 · Prompts efectivos</span></span><span class="f">Word</span></a></li>
-    <li><a href="entrega-3.docx" download><span class="n">3</span><span class="t"><b>La configuración de una tarea de tu cargo</b><span>Tema 3 · Parámetros de generación</span></span><span class="f">Word</span></a></li>
-    <li><a href="entrega-4.docx" download><span class="n">4</span><span class="t"><b>Valida antes de usarlo en tu trabajo</b><span>Tema 4 · Validación de resultados</span></span><span class="f">Word</span></a></li>
+  <p class="bajada">Una por práctica evaluada, de una página. Complétala aquí y descárgala en Word o PDF, o baja la plantilla
+    en blanco. Luego súbela al aula en «Entrega y revisión docente» de su tema.</p>
+  <p class="privacidad">Lo que escribes queda solo en este navegador: no se envía a ninguna parte.</p>
+  <ol class="lista-entregas">
+    <li class="tarjeta" id="entrega-1">
+      <span class="n" aria-hidden="true">1</span>
+      <div class="t">
+        <h2><a class="tarjeta-enlace" href="entrega-1.html">Tres usos y dos límites en tu cargo<span class="vh">: completar en línea</span></a></h2>
+        <p>Tema 1 · Fundamentos de IA generativa</p>
+        <p class="progreso" data-entrega="1" hidden>Tienes respuestas guardadas en este navegador</p>
+      </div>
+      <div class="acciones-tarjeta">
+        <span class="ir" aria-hidden="true">Completar en línea →</span>
+        <a class="blanco" href="entrega-1.docx" download>Plantilla en blanco (Word)<span class="vh">: entrega 1</span></a>
+      </div>
+    </li>
+    <li class="tarjeta" id="entrega-2">
+      <span class="n" aria-hidden="true">2</span>
+      <div class="t">
+        <h2><a class="tarjeta-enlace" href="entrega-2.html">Una plantilla para la tarea que más repites<span class="vh">: completar en línea</span></a></h2>
+        <p>Tema 2 · Prompts efectivos</p>
+        <p class="progreso" data-entrega="2" hidden>Tienes respuestas guardadas en este navegador</p>
+      </div>
+      <div class="acciones-tarjeta">
+        <span class="ir" aria-hidden="true">Completar en línea →</span>
+        <a class="blanco" href="entrega-2.docx" download>Plantilla en blanco (Word)<span class="vh">: entrega 2</span></a>
+      </div>
+    </li>
+    <li class="tarjeta" id="entrega-3">
+      <span class="n" aria-hidden="true">3</span>
+      <div class="t">
+        <h2><a class="tarjeta-enlace" href="entrega-3.html">La configuración de una tarea de tu cargo<span class="vh">: completar en línea</span></a></h2>
+        <p>Tema 3 · Parámetros de generación</p>
+        <p class="progreso" data-entrega="3" hidden>Tienes respuestas guardadas en este navegador</p>
+      </div>
+      <div class="acciones-tarjeta">
+        <span class="ir" aria-hidden="true">Completar en línea →</span>
+        <a class="blanco" href="entrega-3.docx" download>Plantilla en blanco (Word)<span class="vh">: entrega 3</span></a>
+      </div>
+    </li>
+    <li class="tarjeta" id="entrega-4">
+      <span class="n" aria-hidden="true">4</span>
+      <div class="t">
+        <h2><a class="tarjeta-enlace" href="entrega-4.html">Valida antes de usarlo en tu trabajo<span class="vh">: completar en línea</span></a></h2>
+        <p>Tema 4 · Validación de resultados</p>
+        <p class="progreso" data-entrega="4" hidden>Tienes respuestas guardadas en este navegador</p>
+      </div>
+      <div class="acciones-tarjeta">
+        <span class="ir" aria-hidden="true">Completar en línea →</span>
+        <a class="blanco" href="entrega-4.docx" download>Plantilla en blanco (Word)<span class="vh">: entrega 4</span></a>
+      </div>
+    </li>
   </ol>
   <p class="aviso">Antes de subir: cambia nombres, RUT, montos y documentos por datos inventados. Con datos reales, la entrega queda en 0 puntos y se reenvía.</p>
 </main>
+<script>
+  /* Marca las entregas que ya tienen respuestas guardadas en este navegador */
+  (function () {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('.progreso'), function (el) {
+        if (localStorage.getItem('plantillas-taller1-entrega-' + el.getAttribute('data-entrega'))) el.hidden = false;
+      });
+    } catch (e) { /* sin almacenamiento local */ }
+  })();
+</script>
 </body>
 </html>

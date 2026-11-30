@@ -40,7 +40,7 @@
     montar(el, ctx) {
       const slide = ctx.slide;
       el.insertAdjacentHTML('beforeend', `
-<p class="pos-lead">Es lo que le escribes a la IA: <b>tu pedido o instrucción</b>. Lo que no dices, lo adivina.</p>
+<p class="pos-lead">Un pedido vago deja todo por adivinar: <b>cada detalle que agregas</b> descarta maneras de entenderlo.</p>
 <div class="pos">
   <div class="pos-izq">
     <div class="inst pos-pedido">
