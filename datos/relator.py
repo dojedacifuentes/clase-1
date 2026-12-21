@@ -2,7 +2,7 @@
 
 1. Lámina de espera al inicio: solo EMPO en grande, «Empezamos en breve» (img/empo-empezamos-en-breve.webp).
 2. Portada: título del relator y sus enlaces (LinkedIn, GitHub, correo e Instagram de EVA).
-3. Lámina del equipo: ficha del relator, la primera.
+3. Lámina del equipo: ficha del relator con su foto (img/equipo-diego.jpg), la primera.
 
 Se puede aplicar más de una vez. Uso directo:  python datos/relator.py   (parcha index.html)
 Desde un armador:  import relator; html = relator.aplicar(html)
@@ -57,12 +57,17 @@ def espera(s):
     return re.sub(r'\s*<figure class="v7-cafe[^>]*>.*?</figure>', '', s, count=1, flags=re.S)
 
 
+MONO = '<span class="eq-mono" aria-hidden="true">DO</span>'   # ficha del 21-12 por la mañana, antes de tener la foto
+FOTO = '<img src="img/equipo-diego.jpg" alt="Diego Ojeda, relator">'
+
+
 def equipo(s):
+    s = s.replace(MONO, FOTO)
     if 'eq-p rel' in s or 'class="eq ' not in s:
         return s
     m = re.search(r'<div class="eq ([^"]*)">\s*', s)
     v3 = ' v3-eq' if 'eq-p v3-eq' in s else ''
-    ficha = (f'<figure class="eq-p rel{v3} anim" style="--d:1.5"><span class="eq-foto"><span class="eq-mono" aria-hidden="true">DO</span></span>'
+    ficha = (f'<figure class="eq-p rel{v3} anim" style="--d:1.5"><span class="eq-foto"><img src="img/equipo-diego.jpg" alt="Diego Ojeda, relator"></span>'
              '<figcaption><b>Diego Ojeda</b><span class="eq-rol">Relator</span></figcaption></figure>')
     s = s[:m.start()] + f'<div class="eq eq-6 {m.group(1)}">' + s[m.start() + len(f'<div class="eq {m.group(1)}">'):m.end()] + ficha + s[m.end():]
     for a, b in [('Presenta al equipo: Natalia y Liss, coordinación;', 'Preséntate como relator y presenta al equipo: Natalia y Liss, coordinación;'),
